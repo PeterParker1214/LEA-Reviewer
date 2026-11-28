@@ -127,7 +127,7 @@ var NAV_SRC = (document.currentScript && document.currentScript.src) || '';
   // "Back" may step up or across, but never back down into a page you
   // already left from below — that was the loop where a subject's Back
   // reopened the quiz you had just finished.
-  var DEPTH = { home: 0, run: 2, reminders: 2 };
+  var DEPTH = { home: 0, run: 2, reminders: 2, cards: 2 };
   function depthOf(u) { var n = pageName(u); return DEPTH.hasOwnProperty(n) ? DEPTH[n] : 1; }
   function okToStepBack(url) {
     try { if (!url || new URL(url).origin !== location.origin) return false; } catch (e) { return false; }

@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flashcards — LEA Reviewer</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/sb-client.js?v=113"></script>
+<script src="assets/sb-client.js?v=114"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Architects+Daughter&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -111,13 +111,13 @@
       linear-gradient(rgba(214,72,72,.7), rgba(214,72,72,.7)) 0 var(--head) / 100% 1.5px no-repeat,
       var(--stock) var(--grain);
     --head:clamp(58px, 21%, 84px); --rule:clamp(26px, 9.4%, 34px);}
-  .back .name{height:var(--head); display:flex; align-items:flex-end; padding-bottom:6px;
-    font-family:var(--font-hand); font-size:clamp(20px, 5.2vw, 30px); line-height:1.08; color:#1d2a44;}
-  .back .ln{display:flex; align-items:flex-end; gap:10px; height:var(--rule);}
-  .back .ln small{flex:0 0 auto; font-family:var(--font-mono); font-size:9.5px; letter-spacing:.06em; text-transform:uppercase; color:#7a7a72; padding-bottom:5px;}
-  .back .ln b{font-family:var(--font-hand); font-weight:400; font-size:clamp(15px, 4vw, 20px); line-height:1.1; color:#1d2a44; padding-bottom:2px;
-    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
-  .back .ln.first{margin-top:4px;}
+  .back .name{height:var(--head); flex:0 0 auto; display:flex; align-items:flex-end; padding-bottom:6px; overflow:hidden;
+    font-family:var(--font-hand); font-size:clamp(20px, 5.2vw, 30px); line-height:1.08; color:#1d2a44; overflow-wrap:break-word;}
+  /* rows wrap onto the next ruled line: one text line = one rule */
+  .back .ln{display:flex; align-items:flex-start; gap:10px; min-height:var(--rule);}
+  .back .ln small{flex:0 0 auto; font-family:var(--font-mono); font-size:9.5px; letter-spacing:.06em; text-transform:uppercase; color:#7a7a72; line-height:var(--rule);}
+  .back .ln b{min-width:0; font-family:var(--font-hand); font-weight:400; font-size:clamp(15px, 4vw, 20px); line-height:var(--rule); color:#1d2a44; overflow-wrap:break-word;}
+  .back .ln.first{margin-top:1px;}
   .back .credit{margin-top:auto; padding:0 0 7px; font-family:var(--font-mono); font-size:9px; line-height:1.35; color:#7a7a72;}
 
   /* slide between cards (transform + opacity only) */
@@ -187,17 +187,18 @@
     .burst{display:none;}
   }
 </style>
-<script src="assets/module-progress.js?v=113"></script>
-<script src="assets/offline.js?v=113"></script>
-<script src="assets/srs.js?v=113"></script>
-<script src="assets/sfx.js?v=113"></script>
-<script src="assets/icons.js?v=113"></script>
-<script src="assets/theme.js?v=113" data-alt-class="light-mode" data-default-is="dark"></script>
+<script src="assets/module-progress.js?v=114"></script>
+<script src="assets/offline.js?v=114"></script>
+<script src="assets/srs.js?v=114"></script>
+<script src="assets/nav.js?v=114"></script>
+<script src="assets/sfx.js?v=114"></script>
+<script src="assets/icons.js?v=114"></script>
+<script src="assets/theme.js?v=114" data-alt-class="light-mode" data-default-is="dark"></script>
 </head>
 <body>
 <div class="wrap">
   <div class="bar">
-    <a class="icon-btn" id="back" href="index.html" aria-label="Back to subject">
+    <a class="icon-btn" id="back" href="index.html" aria-label="Back to subject" data-back>
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 18l-6-6 6-6"/></svg>
     </a>
     <h1 id="title">Flashcards<small id="subtitle"></small></h1>
@@ -376,6 +377,7 @@ function nextCard(skip){
       '</div>' +
       '<div class="hint"><span class="kb">Space flips · 1–4 rates</span><span class="touch">Tap to flip · swipe left for Again, right for Good</span></div>' +
     '</div>';
+  fitName();
   const img = $('img');
   img.onload = () => { img.parentNode.style.setProperty('--r', img.naturalWidth / img.naturalHeight); img.classList.add('ready'); };
   img.src = cur.src;
@@ -387,6 +389,17 @@ function nextCard(skip){
   const peek = LEASrs.next(deck.cards, blob.cards, now, { newLeft: newLeft(), weak: blob.prefs.weak, skip: cur.id });
   if (peek) (new Image()).src = peek.src;
 }
+
+// Long names wrap; if they still overflow the header strip, step the size down.
+function fitName(){
+  const el = document.querySelector('.back .name');
+  if (!el) return;
+  el.style.fontSize = '';
+  let px = parseFloat(getComputedStyle(el).fontSize);
+  while (el.scrollHeight > el.clientHeight + 1 && px > 13) { px -= 1; el.style.fontSize = px + 'px'; }
+}
+window.addEventListener('resize', fitName);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitName);
 
 // Turns the card either way. The rating buttons appear the first time the
 // answer is seen and stay until a rating moves on to the next card.
@@ -454,7 +467,7 @@ function renderDone(){
   $('main').innerHTML = '<div class="done"><h2>' + title + '</h2><p>' + esc(text) + '</p><div class="row">' +
     (!blob.prefs.weak && weakN ? '<button class="chip" id="goWeak" type="button">Study ' + weakN + ' weak cards</button>' : '') +
     '<button class="chip" id="more" type="button">Add 10 more new cards today</button>' +
-    '<a class="chip" href="' + esc($('back').href) + '" style="text-decoration:none">Back to subject</a></div></div>';
+    '<a class="chip" href="' + esc($('back').href) + '" style="text-decoration:none" data-back>Back to subject</a></div></div>';
   if ($('goWeak')) $('goWeak').onclick = () => { blob.prefs.weak = true; $('weak').setAttribute('aria-pressed', 'true'); saveBlob(); nextCard(); };
   $('more').onclick = () => { blob.news[today()] = (blob.news[today()] || 0) - 10; saveBlob(); nextCard(); };
   if (soon) waitTimer = setTimeout(() => nextCard(), Math.max(1000, soon - now + 500));
