@@ -1,22 +1,44 @@
-# Flashcard images — Architectural Buildings and Sites
+# Flashcards — Architectural Buildings and Sites: images and facts
 
-Deck: 434 cards built from module 01 (Identify the Structure), architect from the notes or module 02. 195 bank entries skipped.
+Deck: 492 cards from module 01 (Identify the Structure). 137 bank entries skipped (no architect or proponent anywhere).
+Year shown on 290 cards, place on 365; 202 cards show "—" for year.
 
-## Source and licence
+## Where the facts come from
 
-Every card uses the picture already attached to its question in `subjects/architectural-sites-proponents-styles/quizzes/img/`. CREDITS.md records this 629-file bank as the project's own work, so each card carries the credit "LEA Reviewer image bank" and the licence "Own work (see CREDITS.md)" from the deck entry in `data/subjects.json`. A row can override both with its own `credit` and `license` fields. No image is hotlinked: all are files in the repo, cached by the service worker.
+- **Name and picture:** the question bank (module 01).
+- **Architect / proponent:** the bank first (the note in module 01, or the "Who designed X?" answer in module 02). Only where the bank had none was one taken from Wikidata (property P84 architect, else creator, founder, or commissioner, which the card names in brackets). 58 cards joined the deck this way.
+- **Year:** Wikidata P571 (inception), else P1619 (official opening). Inception is usually the start of construction or founding, so read it as "begun", not "completed".
+- **Place:** Wikidata P131 (located in) and P17 (country).
+- Each matched row in 01.json carries its Wikidata id (`wd`), shown in small print on the card back (370 cards). Fields added to the bank: `yr`, `place`, `wd`, and `architect` where it was missing.
+
+Matching: each bank name was searched on English Wikipedia (full name and the name before the comma), the linked Wikidata item taken, and every match read by hand against the bank name and the item's description. 468 of 629 were kept; the rest pointed at a person, a city, a company, an institution rather than its building, or a different building, and were left blank rather than guessed.
+
+## Values left out on purpose
+
+Years dropped because Wikidata dates the institution or an earlier building on the site, not the one pictured:
+
+q0068 (Midland Grand Hotel, London: 2011), q0122 (Red Banner Textile Factory: 1855), q0148 (Städtisches Museum Abteiberg, Germany: 1902), q0056 (British Museum, London: 1753), q0305 (Imperial Hotel, Tokyo: 1890), q0306 (Solomon R. Guggenheim Museum: 1937), q0342 (Cranbrook Educational Community: 1904), q0353 (St. Louis Lambert International Airport: 1910), q0367 (Louvre Pyramid (Grand Louvre): 1981), q0405 (Louvre Abu Dhabi: 2007), q0274 (Ninoy Aquino International Airport: 1948), q0415 (Shenzhen Bao'an International Airport: 1991), q0069 (Palace of Westminster, London: 1342), q0016 (Sant'Ambrogio, Milan: 3rd century), q0128 (Royal National Theatre, London: 1963), q0300 (Park Güell: 1926), q0457 (Beijing Capital International Airport: 1958), q0592 (Parc de la Villette, Paris: 1979), q0465 (Osaka’s National Museum of Art: 1977), q0510 (Our Lady of Montserrat Abbey: 1895), q0512 (Don Roman Santos Building: 1894)
+
+Architects dropped as later restorers or wrongly labelled:
+
+q0015 (St. Mark's Basilica, Venice: Domenico I Contarini), q0026 (Worms Cathedral, Germany: Ignaz Opfermann & Johann Peter Jäger & Karl Hofmann), q0035 (Amalfi Cathedral, Italy: Enrico Alvino), q0044 (Cologne Cathedral, Germany: Andreas von Everdingen & Arnold Wolff & Barbara Schock-Werner), q0069 (Palace of Westminster, London: Charles Barry, Jr. & Augustus Pugin), q0534 (Angkor Wat: Jayavaraman II & Khmer Empire), q0562 (Dubai Frame: Hyder Consulting), q0566 (Statue of Liberty: Eugène Viollet-le-Duc)
+
+## Source and licence of the pictures
+
+Every card uses the picture already attached to its question in `subjects/architectural-sites-proponents-styles/quizzes/img/`. CREDITS.md records this bank as the project's own work, so each card carries "LEA Reviewer image bank · Own work (see CREDITS.md)". A row can override with its own `credit` and `license`. No image is hotlinked.
 
 ## Pictures to check
 
 | Card | Building | Issue |
 | --- | --- | --- |
 | q0161 | Richmond Riverside, London | visible "Copyright friendsofdarch" watermark — licence doubtful |
-| q0229 | Old Cotabato City Hall (Now Museum) | travel-site watermark in the corner — licence doubtful |
-| q0278 | Tanghalang Francisco Balagtas | logo watermark top right — licence doubtful |
+| q0229 | Old Cotabato City Hall | travel-site watermark — licence doubtful |
+| q0278 | Tanghalang Francisco Balagtas | logo watermark — licence doubtful |
+| q0620 | Fort San Pedro, Cebu | the fort's own sign in the photo names it — an in-scene hint on the front |
 
 ## Could not confirm (72)
 
-Each picture was viewed beside its name. These look plausible but I could not recognise the building with confidence, so they are unconfirmed, not wrong. No picture was found to show the wrong building.
+Each picture was viewed beside its name. These look plausible but I could not recognise the building with confidence. No picture was found to show the wrong building.
 
 - q0094 — Second Leiter Building, Chicago
 - q0107 — Törten Estate, Dessau, Germany
@@ -93,20 +115,15 @@ Each picture was viewed beside its name. These look plausible but I could not re
 
 ## Cleaned in place
 
-- White margins baked into the files were trimmed from all 434 deck pictures, so the photo fills the card instead of sitting in a white box.
-- q0577 (Westminster Abbey) had the caption "Henry Yevele" printed under the photo, which named the architect on the front; the caption strip was cropped off.
-
 These are the same files the "Identify the Structure" quiz uses, so the quiz shows the cleaned pictures too.
 
-## Turned upright (61)
+- Turned upright (stored sideways): 79 — q0067, q0074, q0089, q0093, q0095, q0113, q0115, q0119, q0134, q0137, q0140, q0153, q0158, q0159, q0217, q0235, q0236, q0252, q0265, q0275, q0280, q0303, q0328, q0329, q0341, q0343, q0356, q0357, q0358, q0360, q0370, q0372, q0380, q0382, q0395, q0397, q0399, q0409, q0414, q0418, q0439, q0452, q0471, q0472, q0473, q0478, q0481, q0487, q0492, q0493, q0495, q0525, q0552, q0553, q0554, q0556, q0557, q0580, q0582, q0589, q0599, q0020, q0025, q0033, q0034, q0036, q0037, q0043, q0065, q0207, q0524, q0526, q0527, q0528, q0529, q0543, q0576, q0586, q0617.
+- White margins trimmed from all 492 deck pictures.
+- Captions cropped off because they gave the answer away: q0577 (Westminster Abbey, "Henry Yevele"), q0584 (St. Peter's, a list of its architects), q0617 (Metrobank Center, "tallest building in the Philippines").
 
-These files were stored sideways (no rotation tag, the pixels themselves were turned). They were rotated 90° clockwise in place, which also fixes them in the quiz.
+## Skipped: no architect or proponent (137)
 
-q0067, q0074, q0089, q0093, q0095, q0113, q0115, q0119, q0134, q0137, q0140, q0153, q0158, q0159, q0217, q0235, q0236, q0252, q0265, q0275, q0280, q0303, q0328, q0329, q0341, q0343, q0356, q0357, q0358, q0360, q0370, q0372, q0380, q0382, q0395, q0397, q0399, q0409, q0414, q0418, q0439, q0452, q0471, q0472, q0473, q0478, q0481, q0487, q0492, q0493, q0495, q0525, q0552, q0553, q0554, q0556, q0557, q0580, q0582, q0589, q0599
-
-## Skipped: no architect or proponent in the bank (195)
-
-Each has a picture and a name; add an architect to its note ("…, designed by X") or a "Who designed X?" question in module 02 and it joins the deck with no code change.
+Each has a picture and a name. Add an architect to its note ("…, designed by X"), an `architect` field, or a "Who designed X?" question in module 02, and it joins the deck with no code change.
 
 - q0001 — Newgrange
 - q0002 — City of Jericho
@@ -114,53 +131,30 @@ Each has a picture and a name; add an architect to its note ("…, designed by X
 - q0004 — Stonehenge, Salisbury Plain, England
 - q0005 — Mudhif, Iraq
 - q0006 — Pyramids at Giza
-- q0007 — Step Pyramid of Djoser
-- q0008 — Bent Pyramid of Sneferu, Dahshur, Egypt
-- q0009 — The Red Pyramid
 - q0010 — Palace of Sargon
 - q0011 — Temple of Isis, Philae
 - q0012 — Temple of Amun-Ra, Karnak
-- q0013 — Church of the Holy Sepulchre
 - q0014 — San Vitale, Ravenna
 - q0015 — St. Mark's Basilica, Venice
-- q0016 — Sant'Ambrogio, Milan
 - q0017 — San Fedele Church, Como, Italy
 - q0018 — San Michele Maggiore, Pavia
 - q0019 — Baptistery of St. John, Florence
-- q0020 — Pisa Cathedral Baptistery
 - q0021 — Cefalù Cathedral, Sicily
-- q0022 — Monreale Cathedral, Sicily
 - q0023 — Sainte-Madeleine, Vézelay, France
 - q0024 — Basilica of St. Denis, Paris
-- q0025 — Aachen Cathedral, Germany
 - q0026 — Worms Cathedral, Germany
 - q0027 — San Martín de Frómista, Palencia
-- q0028 — Santa Maria de Poblet Monastery
 - q0029 — Norwich Cathedral
 - q0030 — St Albans Cathedral, England
 - q0031 — Peterborough Cathedral
 - q0032 — Durham Cathedral, England
-- q0033 — Notre-Dame de Paris, France
-- q0034 — Amiens Cathedral, Somme, France
 - q0035 — Amalfi Cathedral, Italy
-- q0036 — Reims Cathedral, France
-- q0037 — St. Elizabeth's Church, Marburg, Germany
-- q0038 — Burgos Cathedral, Spain
 - q0039 — Seville Cathedral, Spain
-- q0041 — Milan Cathedral, Italy
-- q0043 — Ulm Minster, Germany
 - q0044 — Cologne Cathedral, Germany
-- q0055 — Spencer House
-- q0060 — Palais Bourbon (National Assembly), Paris
 - q0062 — Vendôme Column, Paris
-- q0065 — St. Giles Catholic Church
 - q0069 — Palace of Westminster, London
-- q0079 — Grand Central Terminal
-- q0081 — Broadleys, Windermere, England
-- q0082 — Hôtel Tassel, Brussels
 - q0085 — Glasgow School of Art
 - q0106 — Houses 5–9, Weissenhof Estate, Stuttgart
-- q0121 — Narkomfin Building, Moscow
 - q0163 — Bontoc House
 - q0164 — Ifugao House
 - q0165 — JinJin (Ivatan)
@@ -204,22 +198,17 @@ Each has a picture and a name; add an architect to its note ("…, designed by X
 - q0204 — Lazi Church, Siquijor
 - q0205 — Jasaan Church, Misamis Oriental
 - q0206 — Jimenez Church, Misamis Occidental
-- q0207 — San Agustin Church, Intramuros
 - q0208 — Taal Basilica, Batangas
 - q0209 — Dimaukom Mosque
 - q0210 — Marawi Grand Mosque
-- q0211 — Sultan Haji Hassanal Bolkiah Mosque
 - q0212 — Masjid al-Haram (Great Mosque of Mecca)
-- q0213 — Dome of the Rock
 - q0214 — Grand Çamlıca Mosque, Turkey
 - q0258 — Philippine Pavilion, 1964 New York World's Fair
 - q0260 — Manila International Airport, Pasay
 - q0274 — Ninoy Aquino International Airport
 - q0277 — St. Alphonsus Mary de Liguori Parish
-- q0325 — UNESCO Headquarters
 - q0340 — Tribune Tower entry, 1922 (unbuilt)
 - q0490 — University of Santo Tomas Main Building
-- q0494 — San Sebastian Church, Manila
 - q0496 — Malacañang Palace
 - q0497 — Baguio Convention and Cultural Center
 - q0499 — Las Piñas Church
@@ -238,51 +227,24 @@ Each has a picture and a name; add an architect to its note ("…, designed by X
 - q0517 — Pasig Cathedral
 - q0518 — San Guillermo Parish Church
 - q0519 — Sunken Shrine of Our Lady of Lourdes
-- q0520 — Les Espaces d'Abraxas
-- q0521 — Louvre Palace
-- q0523 — Taj Mahal
-- q0524 — Abraj Al Bait Clock Tower, Mecca
-- q0526 — Taipei 101
-- q0527 — Merdeka 118, Kuala Lumpur
-- q0528 — Shanghai Tower
-- q0529 — Shanghai World Financial Center
 - q0531 — Golden Temple
 - q0533 — Chakri Maha Prasat, Grand Palace, Bangkok
 - q0534 — Angkor Wat
 - q0535 — Prambanan
-- q0536 — Borobudur
-- q0537 — Himeji Castle
-- q0538 — Kinkaku-ji
 - q0539 — Chureito Pagoda
-- q0540 — Forbidden City
 - q0541 — Potala Palace
 - q0542 — The Temple of Heaven
-- q0543 — Ryugyong Hotel
 - q0544 — Tikal, Guatemala
 - q0545 — Pyramid of the Moon in Teotihuacan
 - q0546 — Chichen Itza, Mexico
 - q0547 — Machu Picchu, Peru
-- q0548 — Alhambra
 - q0549 — Mont-Saint-Michel
-- q0555 — Saint Basil's Cathedral
-- q0558 — Buckingham Palace
 - q0560 — Great Mosque of Djenné
 - q0562 — Dubai Frame
 - q0564 — Al-Khazneh (The Treasury), Petra
-- q0565 — Berlin Cathedral, Germany
 - q0566 — Statue of Liberty
 - q0567 — Paro Taktsang (Tiger’s Nest)
-- q0568 — Tower of London
-- q0569 — Windsor Castle
-- q0572 — Moscow Kremlin
-- q0574 — Chartres Cathedral
-- q0575 — Beauvais Cathedral, France
-- q0576 — St. Martin Church, Landshut, Bavaria
 - q0578 — York Minster Cathedral, North Yorkshire, England
-- q0579 — Canterbury Cathedral, England
-- q0584 — St. Peter's Basilica, Vatican
-- q0585 — Monticello, Virginia, USA
-- q0586 — Palazzo della Civiltà Italiana, Rome
 - q0600 — "The Notch" BEST Product Showroom, Sacramento, California
 - q0607 — Apayao House
 - q0608 — Badjao House
@@ -294,16 +256,9 @@ Each has a picture and a name; add an architect to its note ("…, designed by X
 - q0614 — Daraga Church, Albay
 - q0615 — Tabaco Church, Albay
 - q0616 — The Grand Hyatt Manila
-- q0617 — Metrobank Center, Bonifacio Global City, Taguig
-- q0620 — Fort San Pedro, Cebu
 - q0621 — Santuario del Santo Cristo, San Juan, Metro Manila
 - q0624 — Temple of Hatshepsut, Luxor, Egypt
 - q0625 — Androsphynx
 - q0626 — Treasury of Atreus, Mycenae
-- q0627 — Erechtheion, Athens
 - q0628 — Temple of Vesta, Rome
 - q0629 — San Paolo fuori le Mura, Rome
-
-## Year
-
-The bank has no year field. A card shows the year when its row has a `yr` value; today none do, so every card shows "—" in the Year row. Add `"yr": "1889"` to a row in 01.json to fill it.

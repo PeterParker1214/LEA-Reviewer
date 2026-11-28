@@ -28,6 +28,9 @@ assert.equal(new Set(deck.cards.map((c) => c.id)).size, deck.cards.length, 'card
 const byId = Object.fromEntries(deck.cards.map((c) => [c.id, c]));
 assert.equal(byId.q0042.architect, 'Arnolfo di Cambio', 'architect from module 02');
 assert.equal(byId.q0583.architect, 'Nicola Salvi', 'architect from the note');
+assert.equal(byId.q0040.year, '1196', 'year from Wikidata');
+assert.equal(byId.q0040.dataSrc, 'Wikidata Q282554', 'fact source carried to the card');
+assert.ok(byId.q0007 && /Imhotep/.test(byId.q0007.architect), 'missing architect filled from Wikidata');
 const report = read('data/architectural-sites-proponents-styles/flashcards-images.md');
 deck.skipped.forEach((s) => assert.ok(report.includes(s.id + ' —'), 'skip listed: ' + s.id));
 console.log('FLASHCARDS OK (' + deck.cards.length + ' cards, ' + deck.skipped.length + ' skipped)');

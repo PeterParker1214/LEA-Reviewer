@@ -48,7 +48,8 @@
       if (reason) { skipped.push({ id: id, name: name || '', reason: reason }); return; }
       cards.push({
         id: id, img: q.img, name: name, architect: architect,
-        year: q.yr ? String(q.yr) : '',
+        year: q.yr ? String(q.yr) : '', place: q.place || '',
+        dataSrc: q.wd ? 'Wikidata ' + q.wd : '',
         credit: q.credit || cfg.credit || '', license: q.license || cfg.license || ''
       });
     });

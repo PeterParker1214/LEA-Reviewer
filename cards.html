@@ -13,9 +13,9 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flashcards — LEA Reviewer</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/sb-client.js?v=111"></script>
+<script src="assets/sb-client.js?v=112"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Architects+Daughter&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
   :root{
     --ink:#eef1e9; --bg-deep:#0a1218; --bg-panel:#0e1c28; --bg-panel-2:#0a1520;
@@ -23,7 +23,7 @@
     --muted:#8b98a5; --good:#5fbf82; --bad:#e2604a;
     --line:rgba(111,168,207,0.20); --grid-line:rgba(111,168,207,0.09);
     --mat:#0c1822; --paper:#102231;
-    --font-display:'Big Shoulders Display',sans-serif; --font-body:'Space Grotesk',sans-serif; --font-mono:'IBM Plex Mono',monospace;
+    --font-display:'Big Shoulders Display',sans-serif; --font-hand:'Architects Daughter',cursive; --font-body:'Space Grotesk',sans-serif; --font-mono:'IBM Plex Mono',monospace;
     --ease:cubic-bezier(.2,.7,.2,1);
   }
   body.light-mode, :root.light-mode{
@@ -69,42 +69,56 @@
   .track{height:4px; background:var(--line); overflow:hidden; margin-bottom:20px;}
   .track i{display:block; height:100%; background:var(--gold); transform-origin:left; transform:scaleX(0); transition:transform .5s var(--ease);}
 
-  /* the card: blueprint family, square corners */
-  .stage{position:relative; perspective:1400px; touch-action:pan-y;}
-  .card{position:relative; display:block; width:100%; border:0; padding:0; background:none; cursor:pointer; text-align:left;
-    transform-style:preserve-3d; transition:transform .5s var(--ease);}
-  .card::after{content:''; position:absolute; inset:0; box-shadow:0 18px 40px -18px rgba(0,0,0,.6); opacity:0; transition:opacity .25s ease; pointer-events:none;}
-  .lift{transition:transform .25s var(--ease);}
-  @media (hover:hover){ .lift:hover{transform:translateY(-3px);} .lift:hover .card::after{opacity:1;} }
+  /* the card: a physical 5x3 index card on a short pile */
+  .stage{position:relative; perspective:1600px; touch-action:pan-y; padding:6px 4px 14px;}
+  .pile{position:absolute; left:4px; right:4px; top:6px; bottom:14px; pointer-events:none;}
+  .pile i{position:absolute; inset:0; border-radius:10px; background:var(--stock); box-shadow:0 1px 2px rgba(0,0,0,.25);}
+  .pile i:nth-child(1){transform:translate(5px,9px) rotate(1.6deg); filter:brightness(.9);}
+  .pile i:nth-child(2){transform:translate(-3px,5px) rotate(-1.1deg); filter:brightness(.95);}
+  .lift{position:relative; transition:transform .25s var(--ease);}
+  .card{position:relative; display:block; width:100%; aspect-ratio:5/3.4; border:0; padding:0; background:none; cursor:pointer; text-align:left;
+    transform-style:preserve-3d; transition:transform .5s var(--ease); color:#1d2430;}
+  .card::after{content:''; position:absolute; inset:0; border-radius:10px; box-shadow:0 22px 40px -16px rgba(0,0,0,.55); opacity:0; transition:opacity .25s ease; pointer-events:none;}
+  @media (hover:hover){ .lift:hover{transform:translateY(-4px) rotate(-.4deg);} .lift:hover .card::after{opacity:1;} }
   .lift:active{transform:translateY(-1px) scale(.995);}
   .card.flipped{transform:rotateY(180deg);}
-  .face{backface-visibility:hidden; -webkit-backface-visibility:hidden; border:1px solid var(--line); background:var(--mat);}
-  .back{position:absolute; inset:0; transform:rotateY(180deg); background:var(--paper); display:flex; flex-direction:column;}
+  .face{position:absolute; inset:0; border-radius:10px; overflow:hidden; backface-visibility:hidden; -webkit-backface-visibility:hidden;
+    background:var(--stock) var(--grain); box-shadow:0 1px 1px rgba(0,0,0,.18), 0 8px 18px -8px rgba(0,0,0,.45);}
+  .back{transform:rotateY(180deg);}
+  :root{ --stock:#f7f3e8;
+    --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .2 0 0 0 .09 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E"); }
 
-  /* front: the photo mounted on a mat with drafting crop marks */
-  .front{padding:18px;}
-  .photo{position:relative; aspect-ratio:4/3; overflow:hidden; background:var(--bg-panel-2);}
-  .photo img{position:absolute; inset:0; width:100%; height:100%; object-fit:contain; opacity:0; transition:opacity .35s ease;}
+  /* front: the picture, printed on the card */
+  .front{padding:14px 14px 30px; display:flex;}
+  .photo{position:relative; flex:1; min-height:0; overflow:hidden; display:flex; align-items:center; justify-content:center; container-type:size;}
+  .print{position:relative; width:min(100cqw, calc(100cqh * var(--r, 1.5))); aspect-ratio:var(--r, 1.5); box-shadow:0 0 0 1px rgba(0,0,0,.08);}
+  .photo img{display:block; width:100%; height:100%; opacity:0; transition:opacity .35s ease;}
   .photo img.ready{opacity:1;}
-  .photo .ph{position:absolute; inset:0; background:linear-gradient(110deg, transparent 30%, rgba(143,196,234,.08) 50%, transparent 70%);
+  .photo .ph{position:absolute; inset:0; background:linear-gradient(110deg, transparent 30%, rgba(0,0,0,.05) 50%, transparent 70%);
     animation:ph 1.4s linear infinite; transform:translateX(-100%);}
   @keyframes ph{to{transform:translateX(100%);}}
-  .crop{position:absolute; width:14px; height:14px; border-color:var(--blue); border-style:solid; opacity:.7;}
-  .crop.tl{top:8px; left:8px; border-width:1px 0 0 1px;} .crop.tr{top:8px; right:8px; border-width:1px 1px 0 0;}
-  .crop.bl{bottom:8px; left:8px; border-width:0 0 1px 1px;} .crop.br{bottom:8px; right:8px; border-width:0 1px 1px 0;}
+  .front .no{position:absolute; left:16px; right:16px; bottom:8px; display:flex; justify-content:space-between;
+    font-family:var(--font-hand); font-size:13px; color:#6b6a63;}
+  /* photocopy: grey, hard contrast, a little toner grit */
+  .xerox .photo img{filter:grayscale(1) contrast(1.7) brightness(1.1);}
+  .xerox .print::after{content:''; position:absolute; inset:0; pointer-events:none; mix-blend-mode:multiply; opacity:.28;
+    background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='t'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='2.2' numOctaves='1'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -2.4 1.55'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23t)'/%3E%3C/svg%3E");}
 
-  /* back: a drawing-sheet title block */
-  .band{flex:0 0 38%; position:relative; overflow:hidden; border-bottom:1px solid var(--line); background:var(--bg-panel-2);}
-  .band img{width:100%; height:100%; object-fit:cover; opacity:.9;}
-  .tb{flex:1; display:grid; grid-template-columns:1fr auto; grid-template-rows:1fr auto auto;}
-  .tb .name{grid-column:1 / -1; padding:16px 18px 12px; display:flex; align-items:flex-end;
-    font-family:var(--font-display); font-weight:800; font-size:clamp(26px, 7vw, 36px); line-height:1.02; text-transform:uppercase; letter-spacing:.005em;}
-  .cell{border-top:1px solid var(--line); padding:9px 18px 11px;}
-  .cell + .cell{border-left:1px solid var(--line);}
-  .cell small{display:block; font-family:var(--font-mono); font-size:10.5px; letter-spacing:.08em; text-transform:uppercase; color:var(--blue-bright); margin-bottom:3px;}
-  .cell .arch{font-size:17px; font-weight:600;}
-  .cell .yr{font-family:var(--font-mono); font-size:16px; font-weight:500;}
-  .credit{grid-column:1 / -1; border-top:1px solid var(--line); padding:6px 18px; font-family:var(--font-mono); font-size:10px; color:var(--muted);}
+  /* back: an index card, red head rule and blue lines, answer in pen */
+  .back{display:flex; flex-direction:column; padding:0 18px;
+    background:
+      repeating-linear-gradient(180deg, transparent 0 calc(var(--rule) - 1px), rgba(84,140,200,.45) calc(var(--rule) - 1px) var(--rule)) 0 calc(var(--head) + 1px) / 100% calc(100% - var(--head) - 1px) no-repeat,
+      linear-gradient(rgba(214,72,72,.7), rgba(214,72,72,.7)) 0 var(--head) / 100% 1.5px no-repeat,
+      var(--stock) var(--grain);
+    --head:clamp(58px, 21%, 84px); --rule:clamp(26px, 9.4%, 34px);}
+  .back .name{height:var(--head); display:flex; align-items:flex-end; padding-bottom:6px;
+    font-family:var(--font-hand); font-size:clamp(20px, 5.2vw, 30px); line-height:1.08; color:#1d2a44;}
+  .back .ln{display:flex; align-items:flex-end; gap:10px; height:var(--rule);}
+  .back .ln small{flex:0 0 auto; font-family:var(--font-mono); font-size:9.5px; letter-spacing:.06em; text-transform:uppercase; color:#7a7a72; padding-bottom:5px;}
+  .back .ln b{font-family:var(--font-hand); font-weight:400; font-size:clamp(15px, 4vw, 20px); line-height:1.1; color:#1d2a44; padding-bottom:2px;
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;}
+  .back .ln.first{margin-top:4px;}
+  .back .credit{margin-top:auto; padding:0 0 7px; font-family:var(--font-mono); font-size:9px; line-height:1.35; color:#7a7a72;}
 
   /* slide between cards (transform + opacity only) */
   .stage.out-1 .lift{transform:translateX(-115%) rotate(-6deg); opacity:0; transition:transform .28s ease-in, opacity .28s ease-in;}
@@ -162,6 +176,7 @@
     .card.flipped{transform:none;}
     .back{transform:none; opacity:0; transition:opacity .25s ease;}
     .front{transition:opacity .25s ease;}
+    .lift:hover{transform:none;}
     .card.flipped .back{opacity:1;}
     .card.flipped .front{opacity:0;}
     .lift, .lift:hover, .lift:active{transform:none;}
@@ -172,12 +187,12 @@
     .burst{display:none;}
   }
 </style>
-<script src="assets/module-progress.js?v=111"></script>
-<script src="assets/offline.js?v=111"></script>
-<script src="assets/srs.js?v=111"></script>
-<script src="assets/sfx.js?v=111"></script>
-<script src="assets/icons.js?v=111"></script>
-<script src="assets/theme.js?v=111" data-alt-class="light-mode" data-default-is="dark"></script>
+<script src="assets/module-progress.js?v=112"></script>
+<script src="assets/offline.js?v=112"></script>
+<script src="assets/srs.js?v=112"></script>
+<script src="assets/sfx.js?v=112"></script>
+<script src="assets/icons.js?v=112"></script>
+<script src="assets/theme.js?v=112" data-alt-class="light-mode" data-default-is="dark"></script>
 </head>
 <body>
 <div class="wrap">
@@ -202,7 +217,7 @@ const params = new URLSearchParams(location.search);
 const SID = params.get('s'), DID = params.get('d');
 
 const weakDone = new Set();   // weak mode: each card once per sitting
-let deck = null, cfg = null, uid = 'guest', blob = null, cur = null, flipped = false, easyRun = 0, busy = false, waitTimer = null;
+let deck = null, cfg = null, uid = 'guest', blob = null, cur = null, flipped = false, revealed = false, easyRun = 0, busy = false, waitTimer = null;
 
 // ---- sound ----
 const ICON_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M19 5a10 10 0 0 1 0 14"/></svg>';
@@ -224,8 +239,8 @@ function readLocal(){ try { return JSON.parse(localStorage.getItem(localKey()));
 function loadBlob(){
   const remote = window.LEAProgress ? LEASrs.forUser(LEAProgress.loadMeta(metaKey()), uid) : null;
   const b = LEASrs.merge(LEASrs.forUser(readLocal(), uid), remote) ||
-    { uid: uid, t: 0, cards: {}, log: {}, news: {}, prefs: { newPerDay: 10, shuffle: false, weak: false } };
-  b.prefs = Object.assign({ newPerDay: 10, shuffle: false, weak: false }, b.prefs);
+    { uid: uid, t: 0, cards: {}, log: {}, news: {}, prefs: { newPerDay: 10, shuffle: false, weak: false, xerox: true } };
+  b.prefs = Object.assign({ newPerDay: 10, shuffle: false, weak: false, xerox: true }, b.prefs);
   b.uid = uid;
   return b;
 }
@@ -295,11 +310,13 @@ function renderShell(){
     '<div class="opts">' +
       '<button class="chip" id="shuffle" type="button" aria-pressed="' + blob.prefs.shuffle + '">Shuffle</button>' +
       '<button class="chip" id="weak" type="button" aria-pressed="' + blob.prefs.weak + '">Weak cards only</button>' +
+      '<button class="chip" id="xerox" type="button" aria-pressed="' + blob.prefs.xerox + '">Photocopy look</button>' +
       '<label>New cards a day <select id="perday">' + [5,10,15,20,30,50].map(n =>
         '<option' + (n === blob.prefs.newPerDay ? ' selected' : '') + '>' + n + '</option>').join('') + '</select></label>' +
     '</div>';
   $('shuffle').onclick = () => { blob.prefs.shuffle = !blob.prefs.shuffle; $('shuffle').setAttribute('aria-pressed', blob.prefs.shuffle); saveBlob(); };
   $('weak').onclick = () => { blob.prefs.weak = !blob.prefs.weak; $('weak').setAttribute('aria-pressed', blob.prefs.weak); saveBlob(); nextCard(); };
+  $('xerox').onclick = () => { blob.prefs.xerox = !blob.prefs.xerox; $('xerox').setAttribute('aria-pressed', blob.prefs.xerox); saveBlob(); const st = $('stage'); if (st) st.classList.toggle('xerox', blob.prefs.xerox); };
   $('perday').onchange = (e) => { blob.prefs.newPerDay = +e.target.value; saveBlob(); paintStats(); if (!cur) nextCard(); };
 }
 
@@ -328,25 +345,25 @@ function nextCard(skip){
   cur = LEASrs.next(pool, blob.cards, now, { newLeft: newLeft(), weak: blob.prefs.weak, shuffle: blob.prefs.shuffle, skip: skip });
   if (!cur && skip && !blob.prefs.weak) cur = LEASrs.next(pool, blob.cards, now, { newLeft: newLeft(), shuffle: blob.prefs.shuffle });
   paintStats();
-  flipped = false;
+  flipped = false; revealed = false;
   if (!cur) return renderDone();
   const s = blob.cards[cur.id];
   const p = LEASrs.preview(s, now);
   $('main').innerHTML =
-    '<div class="stage in" id="stage">' +
+    '<div class="stage in' + (blob.prefs.xerox ? ' xerox' : '') + '" id="stage">' +
+      '<div class="pile" aria-hidden="true"><i></i><i></i></div>' +
       '<div class="lift" id="lift"><div class="glow" id="glow"></div>' +
-      '<button class="card" id="card" type="button" aria-label="Picture of a building. Press to show the answer.">' +
+      '<button class="card" id="card" type="button" aria-label="Picture of a building. Press to turn the card over.">' +
         '<div class="face front"><div class="photo"><div class="ph"></div>' +
-          '<img id="img" alt="Which building is this?" decoding="async"></div>' +
-          '<span class="crop tl"></span><span class="crop tr"></span><span class="crop bl"></span><span class="crop br"></span></div>' +
+          '<div class="print"><img id="img" alt="Which building is this?" decoding="async"></div></div>' +
+          '<div class="no"><span>' + esc(cfg.title) + '</span><span>No. ' + esc(cur.id.replace(/^q0*/, '')) + '</span></div></div>' +
         '<div class="face back" aria-hidden="true">' +
-          '<div class="band"><img src="' + esc(cur.src) + '" alt=""></div>' +
-          '<div class="tb">' +
-            '<div class="name">' + esc(cur.name) + '</div>' +
-            '<div class="cell"><small>Architect / proponent</small><div class="arch">' + esc(cur.architect) + '</div></div>' +
-            '<div class="cell"><small>Year</small><div class="yr">' + esc(cur.year || '—') + '</div></div>' +
-            '<div class="credit">Image: ' + esc(cur.credit) + ' · ' + esc(cur.license) + '</div>' +
-          '</div></div>' +
+          '<div class="name">' + esc(cur.name) + '</div>' +
+          '<div class="ln first"><small>Architect / proponent</small><b>' + esc(cur.architect) + '</b></div>' +
+          '<div class="ln"><small>Year</small><b>' + esc(cur.year || '—') + '</b></div>' +
+          (cur.place ? '<div class="ln"><small>Place</small><b>' + esc(cur.place) + '</b></div>' : '') +
+          '<div class="credit">Image: ' + esc(cur.credit) + ' · ' + esc(cur.license) + (cur.dataSrc ? ' · Facts: ' + esc(cur.dataSrc) : '') + '</div>' +
+      '</div>' +
       '</button></div></div>' +
     '<div class="actions" id="actions">' +
       '<button class="show" id="show" type="button">Show answer<span class="key">Space</span></button>' +
@@ -357,9 +374,9 @@ function nextCard(skip){
       '<div class="hint"><span class="kb">Space flips · 1–4 rates</span><span class="touch">Tap to flip · swipe left for Again, right for Good</span></div>' +
     '</div>';
   const img = $('img');
-  img.onload = () => img.classList.add('ready');
+  img.onload = () => { img.parentNode.style.setProperty('--r', img.naturalWidth / img.naturalHeight); img.classList.add('ready'); };
   img.src = cur.src;
-  $('card').onclick = () => { if (!flipped) flip(); };
+  $('card').onclick = flip;
   $('show').onclick = flip;
   $('rate').querySelectorAll('button').forEach(b => b.onclick = () => rate(+b.dataset.r));
   wireSwipe();
@@ -368,19 +385,25 @@ function nextCard(skip){
   if (peek) (new Image()).src = peek.src;
 }
 
+// Turns the card either way. The rating buttons appear the first time the
+// answer is seen and stay until a rating moves on to the next card.
 function flip(){
-  if (!cur || flipped) return;
-  flipped = true;
-  $('card').classList.add('flipped');
-  $('card').setAttribute('aria-label', cur.name + '. Architect or proponent: ' + cur.architect + '. Year: ' + (cur.year || 'not recorded'));
-  $('show').classList.add('hidden');
-  $('rate').classList.remove('hidden');
-  $('rate').querySelector('[data-r="3"]').focus({ preventScroll: true });
+  if (!cur || busy) return;
+  flipped = !flipped;
+  $('card').classList.toggle('flipped', flipped);
+  $('card').setAttribute('aria-label', flipped
+    ? cur.name + '. Architect or proponent: ' + cur.architect + '. Year: ' + (cur.year || 'not recorded') + '. Press to see the picture again.'
+    : 'Picture of a building. Press to turn the card over.');
   sfx('playFlip');
+  if (flipped && !revealed) {
+    revealed = true;
+    $('show').classList.add('hidden');
+    $('rate').classList.remove('hidden');
+  }
 }
 
 function rate(r){
-  if (!cur || !flipped || busy) return;
+  if (!cur || !revealed || busy) return;
   busy = true;
   const now = Date.now(), d = today();
   const before = blob.cards[cur.id];
@@ -437,18 +460,15 @@ function renderDone(){
 // ---- input ----
 document.addEventListener('keydown', (e) => {
   if (!cur || (e.target.closest && e.target.closest('select')) || e.metaKey || e.ctrlKey || e.altKey) return;
-  if (e.code === 'Space' || (e.key === 'Enter' && !flipped)) {
-    if (!flipped) { e.preventDefault(); flip(); }
-    else if (e.code === 'Space') e.preventDefault();
-    return;
-  }
-  if (flipped && e.key >= '1' && e.key <= '4') { e.preventDefault(); rate(+e.key); }
+  if (e.code === 'Space') { e.preventDefault(); flip(); return; }
+  if (e.key === 'Enter' && !revealed) { e.preventDefault(); flip(); return; }
+  if (revealed && e.key >= '1' && e.key <= '4') { e.preventDefault(); rate(+e.key); }
 });
 
 function wireSwipe(){
   const stage = $('stage'), lift = $('lift');
   let x0 = null, y0 = 0, dx = 0;
-  stage.addEventListener('pointerdown', (e) => { if (!flipped || e.pointerType === 'mouse') return; x0 = e.clientX; y0 = e.clientY; dx = 0; });
+  stage.addEventListener('pointerdown', (e) => { if (!revealed || e.pointerType === 'mouse') return; x0 = e.clientX; y0 = e.clientY; dx = 0; });
   stage.addEventListener('pointermove', (e) => {
     if (x0 === null) return;
     dx = e.clientX - x0;
