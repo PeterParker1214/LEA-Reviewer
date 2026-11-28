@@ -15,6 +15,7 @@
  *   { id, title, source, lookup?, lookupPattern?, notePattern?, credit, license }
  *   source  — a question-bank file whose rows carry img + the answer (o[c]).
  *   lookup  — optional second bank answering "Who designed X?" for the name.
+ *   kind    — "identify" for picture decks (name + group + source, no architect).
  * A new deck in the same shape is a manifest edit only.
  */
 (function (root) {
@@ -44,13 +45,15 @@
       var id = cardId(q, i);
       var m = q.n && note.exec(q.n);
       var architect = q.architect || (m && m[1].trim()) || (name && who[name]) || '';
-      var reason = !q.img ? 'no picture' : !name ? 'no name' : !architect ? 'no architect or proponent in the bank' : '';
+      var identify = cfg.kind === 'identify';   // "what is this?" decks need no architect
+      var reason = !q.img ? 'no picture' : !name ? 'no name' : (!architect && !identify) ? 'no architect or proponent in the bank' : '';
       if (reason) { skipped.push({ id: id, name: name || '', reason: reason }); return; }
       cards.push({
         id: id, img: q.img, name: name, architect: architect,
         year: q.yr ? String(q.yr) : '', place: q.place || '',
         dataSrc: q.wd ? 'Wikidata ' + q.wd : '',
-        credit: q.credit || cfg.credit || '', license: q.license || cfg.license || ''
+        credit: q.credit || cfg.credit || '', license: q.license || cfg.license || '',
+        kind: identify ? 'identify' : '', group: q.group || '', ask: q.ask || '', from: q.src || ''
       });
     });
     return { cards: cards, skipped: skipped };

@@ -13,7 +13,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Flashcards — LEA Reviewer</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/sb-client.js?v=112"></script>
+<script src="assets/sb-client.js?v=113"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Architects+Daughter&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -187,12 +187,12 @@
     .burst{display:none;}
   }
 </style>
-<script src="assets/module-progress.js?v=112"></script>
-<script src="assets/offline.js?v=112"></script>
-<script src="assets/srs.js?v=112"></script>
-<script src="assets/sfx.js?v=112"></script>
-<script src="assets/icons.js?v=112"></script>
-<script src="assets/theme.js?v=112" data-alt-class="light-mode" data-default-is="dark"></script>
+<script src="assets/module-progress.js?v=113"></script>
+<script src="assets/offline.js?v=113"></script>
+<script src="assets/srs.js?v=113"></script>
+<script src="assets/sfx.js?v=113"></script>
+<script src="assets/icons.js?v=113"></script>
+<script src="assets/theme.js?v=113" data-alt-class="light-mode" data-default-is="dark"></script>
 </head>
 <body>
 <div class="wrap">
@@ -353,15 +353,18 @@ function nextCard(skip){
     '<div class="stage in' + (blob.prefs.xerox ? ' xerox' : '') + '" id="stage">' +
       '<div class="pile" aria-hidden="true"><i></i><i></i></div>' +
       '<div class="lift" id="lift"><div class="glow" id="glow"></div>' +
-      '<button class="card" id="card" type="button" aria-label="Picture of a building. Press to turn the card over.">' +
+      '<button class="card" id="card" type="button" aria-label="Picture. Press to turn the card over.">' +
         '<div class="face front"><div class="photo"><div class="ph"></div>' +
-          '<div class="print"><img id="img" alt="Which building is this?" decoding="async"></div></div>' +
-          '<div class="no"><span>' + esc(cfg.title) + '</span><span>No. ' + esc(cur.id.replace(/^q0*/, '')) + '</span></div></div>' +
+          '<div class="print"><img id="img" alt="' + esc(cur.ask ? 'Figure: identify ' + cur.ask : 'What is this?') + '" decoding="async"></div></div>' +
+          '<div class="no"><span>' + esc(cur.ask ? 'Identify ' + cur.ask : cfg.title) + '</span><span>' + (cur.kind === 'identify' ? '' : 'No. ' + esc(cur.id.replace(/^q0*/, ''))) + '</span></div></div>' +
         '<div class="face back" aria-hidden="true">' +
           '<div class="name">' + esc(cur.name) + '</div>' +
-          '<div class="ln first"><small>Architect / proponent</small><b>' + esc(cur.architect) + '</b></div>' +
-          '<div class="ln"><small>Year</small><b>' + esc(cur.year || '—') + '</b></div>' +
-          (cur.place ? '<div class="ln"><small>Place</small><b>' + esc(cur.place) + '</b></div>' : '') +
+          (cur.kind === 'identify'
+            ? '<div class="ln first"><small>Group</small><b>' + esc(cur.group) + '</b></div>' +
+              '<div class="ln"><small>Source</small><b>' + esc(cur.from) + '</b></div>'
+            : '<div class="ln first"><small>Architect / proponent</small><b>' + esc(cur.architect) + '</b></div>' +
+              '<div class="ln"><small>Year</small><b>' + esc(cur.year || '—') + '</b></div>' +
+              (cur.place ? '<div class="ln"><small>Place</small><b>' + esc(cur.place) + '</b></div>' : '')) +
           '<div class="credit">Image: ' + esc(cur.credit) + ' · ' + esc(cur.license) + (cur.dataSrc ? ' · Facts: ' + esc(cur.dataSrc) : '') + '</div>' +
       '</div>' +
       '</button></div></div>' +
@@ -392,8 +395,8 @@ function flip(){
   flipped = !flipped;
   $('card').classList.toggle('flipped', flipped);
   $('card').setAttribute('aria-label', flipped
-    ? cur.name + '. Architect or proponent: ' + cur.architect + '. Year: ' + (cur.year || 'not recorded') + '. Press to see the picture again.'
-    : 'Picture of a building. Press to turn the card over.');
+    ? cur.name + (cur.kind === 'identify' ? '. ' + cur.group : '. Architect or proponent: ' + cur.architect + '. Year: ' + (cur.year || 'not recorded')) + '. Press to see the picture again.'
+    : 'Picture. Press to turn the card over.');
   sfx('playFlip');
   if (flipped && !revealed) {
     revealed = true;

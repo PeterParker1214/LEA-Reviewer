@@ -13,7 +13,7 @@ const S = globalThis.LEASrs;
 
 // ---- F1 deck from the bank ----
 const subjects = JSON.parse(read('data/subjects.json'));
-const subj = subjects.find((s) => s.decks && s.decks.length);
+const subj = subjects.find((s) => s.id === 'architectural-sites-proponents-styles');
 const cfg = subj.decks[0];
 const rows = JSON.parse(read(cfg.source));
 const deck = S.buildDeck(cfg, rows, JSON.parse(read(cfg.lookup)));
@@ -92,3 +92,17 @@ deck.cards.forEach((c) => assert.ok(c.credit && c.license, 'credit + licence on 
 assert.ok(/## Could not confirm/.test(report) && /## Pictures to check/.test(report));
 assert.ok(/\.credit/.test(page) && /\.license/.test(page), 'credit and licence shown on the card back');
 console.log('IMAGES OK');
+
+// ---- Building Tech picture deck ----
+const bt = subjects.find((s) => s.id === 'building-technology');
+const btCfg = bt && (bt.decks || []).find((d) => d.id === 'figures');
+assert.ok(btCfg && btCfg.kind === 'identify', 'BT deck declared');
+const btDeck = S.buildDeck(btCfg, JSON.parse(read(btCfg.source)), []);
+assert.equal(btDeck.skipped.length, 0, 'no BT rows skipped');
+assert.equal(new Set(btDeck.cards.map((c) => c.id)).size, btDeck.cards.length, 'BT ids unique');
+btDeck.cards.forEach((c) => {
+  assert.ok(c.name && c.group && c.from && c.credit && c.license, 'BT card complete: ' + c.id);
+  assert.ok(fs.existsSync(path.join(ROOT, 'data', 'building-technology', c.img)), 'BT picture exists: ' + c.id);
+});
+assert.ok(!btDeck.cards.some((c) => /^MST/.test(c.from) && !/CC|Public|No restrictions|CC0/i.test(c.license)), 'MST cards use open licences only');
+console.log('BT DECK OK (' + btDeck.cards.length + ' cards)');
