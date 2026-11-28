@@ -436,7 +436,7 @@ function renderDone(){
 
 // ---- input ----
 document.addEventListener('keydown', (e) => {
-  if (!cur || e.target.closest('select') || e.metaKey || e.ctrlKey || e.altKey) return;
+  if (!cur || (e.target.closest && e.target.closest('select')) || e.metaKey || e.ctrlKey || e.altKey) return;
   if (e.code === 'Space' || (e.key === 'Enter' && !flipped)) {
     if (!flipped) { e.preventDefault(); flip(); }
     else if (e.code === 'Space') e.preventDefault();
