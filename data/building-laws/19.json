@@ -1,0 +1,311 @@
+[
+ {
+  "s": "Formulas & definitions",
+  "q": "Which formula gives the Total Lot Area (TLA)?",
+  "o": [
+   "TLA = MACA + ISA",
+   "TLA = AMBF − TOSL",
+   "TLA = GFA × FLAR",
+   "TLA = AMBF + TOSL"
+  ],
+  "c": 3,
+  "n": "TLA = AMBF + TOSL = PSO + TOSL = PSO + ISA + USA = MACA + USA.",
+  "ref": "Development controls formula sheet (user-supplied), per PD 1096 Revised IRR Rules VII–VIII",
+  "img": "data/building-laws/img/development-controls-formulas.jpg"
+ },
+ {
+  "s": "Formulas & definitions",
+  "q": "TOSL (Total Open Space within the Lot) is made up of:",
+  "o": [
+   "PSO + USA",
+   "USA + ISA",
+   "TLA − USA",
+   "AMBF + ISA"
+  ],
+  "c": 1,
+  "n": "TOSL = min. USA + max. ISA, the unpaved and impervious open areas.",
+  "ref": "Development controls formula sheet (user-supplied), per PD 1096 Revised IRR Rules VII–VIII",
+  "img": "data/building-laws/img/development-controls-formulas.jpg"
+ },
+ {
+  "s": "Formulas & definitions",
+  "q": "MACA (Maximum Allowable Construction Area) equals:",
+  "o": [
+   "TOSL − USA",
+   "AMBF + ISA",
+   "AMBF + USA",
+   "TLA − ISA"
+  ],
+  "c": 1,
+  "n": "MACA = AMBF + max ISA = TLA − USA: everything except the unpaved area.",
+  "ref": "Development controls formula sheet (user-supplied), per PD 1096 Revised IRR Rules VII–VIII",
+  "img": "data/building-laws/img/development-controls-formulas.jpg"
+ },
+ {
+  "s": "Formulas & definitions",
+  "q": "Which formula gives the AMBF (Allowable Maximum Building Footprint)?",
+  "o": [
+   "AMBF = BHL × TLA",
+   "AMBF = TOSL − ISA",
+   "AMBF = TLA × FLAR",
+   "AMBF = PSO × TLA"
+  ],
+  "c": 3,
+  "n": "AMBF = PSO × TLA, or TLA − TOSL, or TLA minus setbacks plus permitted firewall.",
+  "ref": "Development controls formula sheet (user-supplied), per PD 1096 Revised IRR Rules VII–VIII",
+  "img": "data/building-laws/img/development-controls-formulas.jpg"
+ },
+ {
+  "s": "Formulas & definitions",
+  "q": "Which formula gives the Gross Floor Area (GFA)?",
+  "o": [
+   "GFA = AMBF × BHL",
+   "GFA = TLA − TOSL",
+   "GFA = PSO × TLA",
+   "GFA = TLA × FLAR"
+  ],
+  "c": 3,
+  "n": "GFA = TLA × FLAR, also the sum of all floor areas. So FLAR = GFA ÷ TLA.",
+  "ref": "Development controls formula sheet (user-supplied), per PD 1096 Revised IRR Rules VII–VIII",
+  "img": "data/building-laws/img/development-controls-formulas.jpg"
+ },
+ {
+  "s": "Formulas & definitions",
+  "q": "FLAR (Floor to Lot Area Ratio) equals:",
+  "o": [
+   "AMBF ÷ TLA",
+   "GFA ÷ TLA",
+   "TGFA ÷ AMBF",
+   "TLA ÷ GFA"
+  ],
+  "c": 1,
+  "n": "FLAR = GFA / TLA; allowed values come from Table VII.G.1.",
+  "ref": "Development controls formula sheet (user-supplied), per PD 1096 Revised IRR Rules VII–VIII",
+  "img": "data/building-laws/img/development-controls-formulas.jpg"
+ },
+ {
+  "s": "Formulas & definitions",
+  "q": "Which is one formula for TGFA on the sheet?",
+  "o": [
+   "TGFA = TLA × PSO",
+   "TGFA = GFA − ISA",
+   "TGFA = BHL × AMBF",
+   "TGFA = TOSL × BHL"
+  ],
+  "c": 2,
+  "n": "TGFA = BHL × AMBF = BHL × (PSO × TLA) = GFA × multiplier = TLA × FLAR × multiplier.",
+  "ref": "Development controls formula sheet (user-supplied), per PD 1096 Revised IRR Rules VII–VIII",
+  "img": "data/building-laws/img/development-controls-formulas.jpg"
+ },
+ {
+  "s": "Formulas & definitions",
+  "q": "AMBV (Allowable Maximum Building Volume) starts as:",
+  "o": [
+   "AMBF + BHL",
+   "TLA × FLAR × BHL",
+   "GFA × BHL",
+   "AMBF × BHL, less the volume cut by the angular plane from the RROW center"
+  ],
+  "c": 3,
+  "n": "AMBV = AMBF × BHL, minus the projection of the angular plane from the RROW center (Table VII.G.3).",
+  "ref": "Development controls formula sheet (user-supplied), per PD 1096 Revised IRR Rules VII–VIII",
+  "img": "data/building-laws/img/development-controls-formulas.jpg"
+ },
+ {
+  "s": "Formulas & definitions",
+  "q": "The PSO (Percentage of Site Occupancy) is found from:",
+  "o": [
+   "TOSL ÷ TLA",
+   "TLA ÷ AMBF",
+   "GFA ÷ TLA",
+   "AMBF ÷ TLA"
+  ],
+  "c": 3,
+  "n": "PSO = AMBF / TLA, or TLA − TOSL as a percentage.",
+  "ref": "Development controls formula sheet (user-supplied), per PD 1096 Revised IRR Rules VII–VIII",
+  "img": "data/building-laws/img/development-controls-formulas.jpg"
+ },
+ {
+  "s": "Formulas & definitions",
+  "q": "If TOSL is known, ISA equals:",
+  "o": [
+   "TOSL − USA",
+   "TLA − AMBF",
+   "TOSL + USA",
+   "MACA − AMBF − USA"
+  ],
+  "c": 0,
+  "n": "ISA = TOSL − USA = TLA − (USA + PSO) = TLA − (USA + AMBF).",
+  "ref": "Development controls formula sheet (user-supplied), per PD 1096 Revised IRR Rules VII–VIII",
+  "img": "data/building-laws/img/development-controls-formulas.jpg"
+ },
+ {
+  "s": "Worked example — 3-storey school",
+  "q": "A 3-storey school sits on a lot with TLA = 39,309.85 m², PSO = 50% and ISA = 20% (Institutional). What is the AMBF?",
+  "o": [
+   "27,516.895 m²",
+   "11,792.955 m²",
+   "7,861.97 m²",
+   "19,654.925 m²"
+  ],
+  "c": 3,
+  "n": "AMBF = PSO × TLA = 0.50 × 39,309.85 = 19,654.925 m².",
+  "ref": "Worked example: 3-storey school on a 39,309.85 m² lot (user-supplied), per PD 1096 Revised IRR Rules VII–VIII"
+ },
+ {
+  "s": "Worked example — 3-storey school",
+  "q": "A 3-storey school sits on a lot with TLA = 39,309.85 m², PSO = 50% and ISA = 20% (Institutional). What is the TOSL?",
+  "o": [
+   "39,309.85 m²",
+   "11,792.955 m²",
+   "19,654.925 m²",
+   "7,861.97 m²"
+  ],
+  "c": 2,
+  "n": "TOSL = TLA − AMBF = 39,309.85 − 19,654.925 = 19,654.925 m² (50% of the lot).",
+  "ref": "Worked example: 3-storey school on a 39,309.85 m² lot (user-supplied), per PD 1096 Revised IRR Rules VII–VIII"
+ },
+ {
+  "s": "Worked example — 3-storey school",
+  "q": "A 3-storey school sits on a lot with TLA = 39,309.85 m², PSO = 50% and ISA = 20% (Institutional). What is the ISA?",
+  "o": [
+   "19,654.925 m²",
+   "7,861.97 m²",
+   "3,930.985 m²",
+   "11,792.955 m²"
+  ],
+  "c": 1,
+  "n": "ISA = 20% of TLA = 0.20 × 39,309.85 = 7,861.97 m².",
+  "ref": "Worked example: 3-storey school on a 39,309.85 m² lot (user-supplied), per PD 1096 Revised IRR Rules VII–VIII"
+ },
+ {
+  "s": "Worked example — 3-storey school",
+  "q": "A 3-storey school sits on a lot with TLA = 39,309.85 m², PSO = 50% and ISA = 20% (Institutional). What is the USA?",
+  "o": [
+   "19,654.925 m²",
+   "7,861.97 m²",
+   "27,516.895 m²",
+   "11,792.955 m²"
+  ],
+  "c": 3,
+  "n": "USA = TOSL − ISA = 19,654.925 − 7,861.97 = 11,792.955 m² (30% of the lot).",
+  "ref": "Worked example: 3-storey school on a 39,309.85 m² lot (user-supplied), per PD 1096 Revised IRR Rules VII–VIII"
+ },
+ {
+  "s": "Worked example — 3-storey school",
+  "q": "A 3-storey school sits on a lot with TLA = 39,309.85 m², PSO = 50% and ISA = 20% (Institutional). What is the MACA?",
+  "o": [
+   "11,792.955 m²",
+   "19,654.925 m²",
+   "31,447.88 m²",
+   "27,516.895 m²"
+  ],
+  "c": 3,
+  "n": "MACA = AMBF + ISA = 19,654.925 + 7,861.97 = 27,516.895 m² (= TLA − USA).",
+  "ref": "Worked example: 3-storey school on a 39,309.85 m² lot (user-supplied), per PD 1096 Revised IRR Rules VII–VIII"
+ },
+ {
+  "s": "Worked example — 3-storey school",
+  "q": "A 3-storey school sits on a lot with TLA = 39,309.85 m², PSO = 50% and ISA = 20% (Institutional). With a 15 m BHL, what is the initial AMBV?",
+  "o": [
+   "98,274.625 m³",
+   "294,823.875 m³",
+   "294,825.875 m²",
+   "58,964.775 m³"
+  ],
+  "c": 1,
+  "n": "AMBV = AMBF × BHL = 19,654.925 × 15 = 294,823.875 m³. It is a volume, so cubic meters.",
+  "ref": "Worked example: 3-storey school on a 39,309.85 m² lot (user-supplied), per PD 1096 Revised IRR Rules VII–VIII"
+ },
+ {
+  "s": "Worked example — 3-storey school",
+  "q": "A 3-storey school sits on a lot with TLA = 39,309.85 m², PSO = 50% and ISA = 20% (Institutional). With a FLAR of 2.50, what is the GFA?",
+  "o": [
+   "98,274.625 m²",
+   "58,964.775 m²",
+   "78,619.70 m²",
+   "49,137.31 m²"
+  ],
+  "c": 0,
+  "n": "GFA = TLA × FLAR = 39,309.85 × 2.50 = 98,274.625 m².",
+  "ref": "Worked example: 3-storey school on a 39,309.85 m² lot (user-supplied), per PD 1096 Revised IRR Rules VII–VIII"
+ },
+ {
+  "s": "Worked example — 3-storey school",
+  "q": "A 3-storey school sits on a lot with TLA = 39,309.85 m², PSO = 50% and ISA = 20% (Institutional). Using TGFA = storeys × AMBF for 3 storeys, what is the TGFA?",
+  "o": [
+   "39,309.85 m²",
+   "58,964.775 m²",
+   "98,274.625 m²",
+   "78,619.70 m²"
+  ],
+  "c": 1,
+  "n": "TGFA = 3 × 19,654.925 = 58,964.775 m².",
+  "ref": "Worked example: 3-storey school on a 39,309.85 m² lot (user-supplied), per PD 1096 Revised IRR Rules VII–VIII"
+ },
+ {
+  "s": "Worked example — 3-storey school",
+  "q": "A 3-storey school sits on a lot with TLA = 39,309.85 m², PSO = 50% and ISA = 20% (Institutional). What share of the lot is left as USA?",
+  "o": [
+   "20%",
+   "30%",
+   "50%",
+   "70%"
+  ],
+  "c": 1,
+  "n": "Institutional: PSO 50% + ISA 20% + USA 30% = 100%.",
+  "ref": "PD 1096 Revised IRR (2004), Rule VIII, Table VIII.1 (PSO, ISA, USA, TOSL)"
+ },
+ {
+  "s": "Code checks",
+  "q": "Under Table VIII.1, an Institutional lot has what PSO, ISA and USA?",
+  "o": [
+   "PSO 75%, ISA 15%, USA 10%",
+   "PSO 50%, ISA 20%, USA 30%",
+   "PSO 50%, ISA 30%, USA 20%",
+   "PSO 60%, ISA 20%, USA 20%"
+  ],
+  "c": 1,
+  "n": "Institutional (without firewall): PSO 50%, ISA 20%, USA 30%, TOSL 50%.",
+  "ref": "PD 1096 Revised IRR (2004), Rule VIII, Table VIII.1 (PSO, ISA, USA, TOSL)"
+ },
+ {
+  "s": "Code checks",
+  "q": "A lot facing a 20 m RROW on one side and a 30 m RROW on the opposite side is a:",
+  "o": [
+   "Interior lot",
+   "Inside lot",
+   "Through lot",
+   "Corner lot"
+  ],
+  "c": 2,
+  "n": "A lot with frontage on two parallel streets is a through lot. An inside lot fronts only one street.",
+  "ref": "PD 1096 Revised IRR (2004), Rule VIII, lot types (Figs. VIII.2–VIII.8) and Rule VII occupancy groups"
+ },
+ {
+  "s": "Code checks",
+  "q": "An institutional building fronting a 30 m RROW needs which setbacks under Table VIII.3?",
+  "o": [
+   "Front 8.00 m, side 5.00 m, rear 5.00 m",
+   "Front 6.00 m, side 3.00 m, rear 3.00 m",
+   "Front 5.00 m, side 3.00 m, rear 3.00 m",
+   "Front 5.00 m, side 2.00 m, rear 2.00 m"
+  ],
+  "c": 0,
+  "n": "30 m and wider RROW: 8 / 5 / 5 m. A 20–24 m RROW gives 5 / 3 / 3 m; 5 / 2 / 2 m applies only below 20 m.",
+  "ref": "PD 1096 Revised IRR (2004), Rule VIII, Table VIII.3 Setbacks for Commercial, Industrial, Institutional and Recreational Buildings"
+ },
+ {
+  "s": "Code checks",
+  "q": "Under Rule VII of PD 1096, an educational building (school) falls under:",
+  "o": [
+   "Group D, Division D-3",
+   "Group C, Division C-1",
+   "Group B, Division B-1",
+   "Group E, Division E-2"
+  ],
+  "c": 1,
+  "n": "Group C covers education and recreation; schools fall under C-1.",
+  "ref": "PD 1096 Revised IRR (2004), Rule VIII, lot types (Figs. VIII.2–VIII.8) and Rule VII occupancy groups"
+ }
+]
