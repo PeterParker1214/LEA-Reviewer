@@ -27,16 +27,55 @@
  },
  {
   "s": "Applicability by building type",
-  "q": "Which building type has the highest Green Building Code threshold among hotels, schools, hospitals, offices and malls?",
+  "q": "Which building type has the highest Green Building Code threshold?",
   "o": [
    "Office (10,000 m²)",
-   "Hospital (10,000 m²)",
    "Mall (15,000 m²)",
+   "Residential condominium (20,000 m²)",
    "School (10,000 m²)"
   ],
   "c": 2,
-  "n": "Malls start at 15,000 m²; the others at 10,000 m².",
+  "n": "Condominium 20,000; mall 15,000; hotel, school, hospital, office and mixed occupancy 10,000 m².",
   "ref": "Philippine Green Building Code (2015, NBCP referral code), Sec. 8.1, Table 1"
+ },
+ {
+  "s": "Applicability by building type",
+  "q": "A residential condominium falls under the Green Building Code from a TGFA of:",
+  "o": [
+   "10,000 m²",
+   "120,000 m²",
+   "20,000 m²",
+   "15,000 m²"
+  ],
+  "c": 2,
+  "n": "Condominium: 20,000 m² (sum of dwelling, common and accessory areas).",
+  "ref": "Philippine Green Building Code (2015, NBCP referral code), Sec. 8.1, Table 1"
+ },
+ {
+  "s": "Applicability by building type",
+  "q": "A mixed-occupancy building falls under the Green Building Code from a TGFA of:",
+  "o": [
+   "210,000 m²",
+   "20,000 m²",
+   "10,000 m² aggregate",
+   "15,000 m²"
+  ],
+  "c": 2,
+  "n": "Mixed occupancy: 10,000 m², adding up the areas of the covered uses.",
+  "ref": "Philippine Green Building Code (2015, NBCP referral code), Sec. 8.1, Table 1"
+ },
+ {
+  "s": "Envelope, air & equipment",
+  "q": "Enthalpy recovery wheels in buildings with centralized air supply must have an efficiency of:",
+  "o": [
+   "At least 50%",
+   "At least 90%, on 60% of the exhaust air",
+   "At least 60%, on 90% of the exhaust air",
+   "At least 75%"
+  ],
+  "c": 2,
+  "n": "Sec. 10.5.4: 60% efficiency of 90% exhaust air; buildings without centralized cooling are exempt.",
+  "ref": "Philippine Green Building Code (2015, NBCP referral code), Sec. 10.5.4"
  },
  {
   "s": "Applicability by building type",
@@ -55,10 +94,10 @@
   "s": "Lighting power density",
   "q": "Under the Green Building Code, the maximum lighting power density (LPD) for a condominium is:",
   "o": [
+   "16.1 W/m²",
    "8.6 W/m²",
-   "12.9 W/m²",
    "10.8 W/m²",
-   "16.1 W/m²"
+   "12.9 W/m²"
   ],
   "c": 2,
   "n": "Condominium, hotel/resort and office: 10.8 W/m².",
@@ -68,12 +107,12 @@
   "s": "Lighting power density",
   "q": "Schools and hospitals have a maximum LPD of:",
   "o": [
-   "16.1 W/m²",
+   "14.0 W/m²",
    "10.8 W/m²",
-   "12.9 W/m²",
-   "14.0 W/m²"
+   "16.1 W/m²",
+   "12.9 W/m²"
   ],
-  "c": 2,
+  "c": 3,
   "n": "School and hospital: 12.9 W/m².",
   "ref": "Philippine Green Building Code (2015, NBCP referral code), Sec. 10.6.3, Table 11"
  },
@@ -82,9 +121,9 @@
   "q": "Malls have a maximum LPD (excluding accent lighting) of:",
   "o": [
    "12.9 W/m²",
-   "20.0 W/m²",
+   "10.8 W/m²",
    "16.1 W/m²",
-   "10.8 W/m²"
+   "20.0 W/m²"
   ],
   "c": 2,
   "n": "Mall: 16.1 W/m², the highest building type.",
@@ -95,11 +134,11 @@
   "q": "What is the maximum LPD for covered parking?",
   "o": [
    "5.4 W/m²",
+   "1.6 W/m²",
    "10.8 W/m²",
-   "3.2 W/m²",
-   "1.6 W/m²"
+   "3.2 W/m²"
   ],
-  "c": 2,
+  "c": 3,
   "n": "Covered parking 3.2 W/m²; open parking 1.6 W/m².",
   "ref": "Philippine Green Building Code (2015, NBCP referral code), Sec. 10.6.3, Table 11"
  },
@@ -108,11 +147,11 @@
   "q": "Open parking areas have a maximum LPD of:",
   "o": [
    "0.8 W/m²",
+   "1.6 W/m²",
    "3.2 W/m²",
-   "2.15 W/m²",
-   "1.6 W/m²"
+   "2.15 W/m²"
   ],
-  "c": 3,
+  "c": 1,
   "n": "Open parking: 1.6 W/m².",
   "ref": "Philippine Green Building Code (2015, NBCP referral code), Sec. 10.6.3, Table 11"
  },
@@ -120,12 +159,12 @@
   "s": "Lighting power density",
   "q": "A 10,000 m² office floor may use at most how much lighting power?",
   "o": [
-   "129 kW",
    "161 kW",
    "108 kW",
+   "129 kW",
    "80 kW"
   ],
-  "c": 2,
+  "c": 1,
   "n": "10,000 m² × 10.8 W/m² = 108,000 W = 108 kW.",
   "ref": "Philippine Green Building Code (2015, NBCP referral code), Sec. 10.6.3, Table 11"
  },
@@ -133,9 +172,9 @@
   "s": "Lighting power density",
   "q": "At least what share of covered car park lighting must be on occupancy sensors?",
   "o": [
-   "30%",
    "50%",
    "100%",
+   "30%",
    "60%"
   ],
   "c": 3,
@@ -146,10 +185,10 @@
   "s": "Material recovery facility (MRF)",
   "q": "Under the Green Building Code, an office needs 1.0 m² of MRF storage for every:",
   "o": [
-   "300 m² of TGFA",
+   "400 m² of TGFA",
    "1,400 m² of TGFA",
-   "2,500 m² of TGFA",
-   "400 m² of TGFA"
+   "300 m² of TGFA",
+   "2,500 m² of TGFA"
   ],
   "c": 1,
   "n": "Office: 1 m² per 1,400 m² TGFA, plus 50% circulation.",
@@ -159,12 +198,12 @@
   "s": "Material recovery facility (MRF)",
   "q": "Condominiums and hotels need 1.0 m² of MRF storage for every:",
   "o": [
+   "1,400 m² of TGFA",
    "1,250 m² of TGFA",
    "2,500 m² of TGFA",
-   "1,400 m² of TGFA",
    "400 m² of TGFA"
   ],
-  "c": 1,
+  "c": 2,
   "n": "Condominium and hotel/resort: 1 m² per 2,500 m².",
   "ref": "Philippine Green Building Code (2015, NBCP referral code), Sec. 13.1, Table 15"
  },
@@ -172,12 +211,12 @@
   "s": "Material recovery facility (MRF)",
   "q": "Schools need 1.0 m² of MRF storage for every:",
   "o": [
+   "300 m² of TGFA",
    "400 m² of TGFA",
    "2,500 m² of TGFA",
-   "1,250 m² of TGFA",
-   "300 m² of TGFA"
+   "1,250 m² of TGFA"
   ],
-  "c": 3,
+  "c": 0,
   "n": "School: 1 m² per 300 m², the most MRF space per floor area.",
   "ref": "Philippine Green Building Code (2015, NBCP referral code), Sec. 13.1, Table 15"
  },
@@ -185,12 +224,12 @@
   "s": "Material recovery facility (MRF)",
   "q": "Malls need 1.0 m² of MRF storage for every:",
   "o": [
-   "1,400 m² of TGFA",
    "400 m² of TGFA",
+   "1,400 m² of TGFA",
    "2,500 m² of TGFA",
    "300 m² of TGFA"
   ],
-  "c": 1,
+  "c": 0,
   "n": "Mall: 1 m² per 400 m².",
   "ref": "Philippine Green Building Code (2015, NBCP referral code), Sec. 13.1, Table 15"
  },
@@ -198,12 +237,12 @@
   "s": "Material recovery facility (MRF)",
   "q": "Hospitals need 1.0 m² of MRF storage for every:",
   "o": [
+   "2,500 m² of TGFA",
    "1,400 m² of TGFA",
    "300 m² of TGFA",
-   "1,250 m² of TGFA",
-   "2,500 m² of TGFA"
+   "1,250 m² of TGFA"
   ],
-  "c": 2,
+  "c": 3,
   "n": "Hospital: 1 m² per 1,250 m².",
   "ref": "Philippine Green Building Code (2015, NBCP referral code), Sec. 13.1, Table 15"
  },
@@ -211,12 +250,12 @@
   "s": "Material recovery facility (MRF)",
   "q": "A 14,000 m² office needs how much MRF area, including the 50% circulation allowance?",
   "o": [
-   "15 m²",
-   "10 m²",
+   "5 m²",
    "20 m²",
-   "5 m²"
+   "15 m²",
+   "10 m²"
   ],
-  "c": 0,
+  "c": 2,
   "n": "14,000 ÷ 1,400 = 10 m² of storage, plus 50% circulation = 15 m².",
   "ref": "Philippine Green Building Code (2015, NBCP referral code), Sec. 13.1, Table 15"
  },
@@ -225,9 +264,9 @@
   "q": "A 12,000 m² school needs how much MRF storage before circulation?",
   "o": [
    "40 m²",
-   "9.6 m²",
    "30 m²",
-   "60 m²"
+   "60 m²",
+   "9.6 m²"
   ],
   "c": 0,
   "n": "12,000 ÷ 300 = 40 m²; with 50% circulation, 60 m².",
@@ -237,9 +276,9 @@
   "s": "Material recovery facility (MRF)",
   "q": "A 20,000 m² mall needs how much MRF area including circulation?",
   "o": [
+   "14.3 m²",
    "100 m²",
    "50 m²",
-   "14.3 m²",
    "75 m²"
   ],
   "c": 3,
@@ -250,10 +289,10 @@
   "s": "Material recovery facility (MRF)",
   "q": "MRF containers must be provided for at least how many types of waste?",
   "o": [
-   "3",
+   "2",
    "6",
    "4",
-   "2"
+   "3"
   ],
   "c": 2,
   "n": "At least four waste types.",
@@ -263,12 +302,12 @@
   "s": "Water & materials",
   "q": "A building with a 3,000 m² footprint needs a rainwater tank of at least:",
   "o": [
-   "40 m³",
+   "75 m³",
    "300 m³",
-   "30 m³",
-   "75 m³"
+   "40 m³",
+   "30 m³"
   ],
-  "c": 0,
+  "c": 2,
   "n": "Tank (m³) = footprint ÷ 75 = 3,000 ÷ 75 = 40 m³.",
   "ref": "Philippine Green Building Code (2015, NBCP referral code), Sec. 11.2.1"
  },
@@ -276,12 +315,12 @@
   "s": "Water & materials",
   "q": "Under the Green Building Code, showers may use at most:",
   "o": [
-   "12 L/min",
+   "9 L/min",
    "6 L/min",
    "4.8 L/min",
-   "9 L/min"
+   "12 L/min"
   ],
-  "c": 3,
+  "c": 0,
   "n": "Showers 9 L/min; lavatory and kitchen faucets 4.8 L/min; urinals 1 L per flush; single-flush WCs 4.9 L.",
   "ref": "Philippine Green Building Code (2015, NBCP referral code), Sec. 11.1, Table 13"
  },
@@ -290,9 +329,9 @@
   "q": "What is the VOC limit for flat paint under the Green Building Code?",
   "o": [
    "150 g/L",
-   "100 g/L",
+   "250 g/L",
    "50 g/L",
-   "250 g/L"
+   "100 g/L"
   ],
   "c": 2,
   "n": "Flat 50; non-flat 150; anti-rust 250; floor coating 100 g/L.",
@@ -302,12 +341,12 @@
   "s": "Envelope, air & equipment",
   "q": "A façade with 40% window-to-wall ratio may use glass with a maximum SHGC of:",
   "o": [
-   "0.37",
-   "0.70",
+   "0.60",
    "0.45",
-   "0.60"
+   "0.37",
+   "0.70"
   ],
-  "c": 2,
+  "c": 1,
   "n": "WWR 40: SHGC ≤ 0.45 and VLT ≥ 0.60. Higher WWR needs lower SHGC.",
   "ref": "Philippine Green Building Code (2015, NBCP referral code), Sec. 10.1.2, Table 2"
  },
@@ -315,12 +354,12 @@
   "s": "Envelope, air & equipment",
   "q": "Under the Green Building Code, transformers must have an efficiency of at least:",
   "o": [
-   "98%",
    "99.5%",
    "95%",
-   "90%"
+   "90%",
+   "98%"
   ],
-  "c": 0,
+  "c": 3,
   "n": "Transformers: not lower than 98%.",
   "ref": "Philippine Green Building Code (2015, NBCP referral code), Secs. 10.6.4–10.6.7"
  },
@@ -328,12 +367,12 @@
   "s": "Envelope, air & equipment",
   "q": "An idle escalator must go to standby after how long under the Green Building Code?",
   "o": [
-   "1½ minutes",
    "10 minutes",
-   "5 minutes",
-   "30 seconds"
+   "1½ minutes",
+   "30 seconds",
+   "5 minutes"
   ],
-  "c": 2,
+  "c": 3,
   "n": "Slow speed after 1½ minutes of no activity; standby after 5 minutes.",
   "ref": "Philippine Green Building Code (2015, NBCP referral code), Secs. 10.6.4–10.6.7"
  },
@@ -341,12 +380,12 @@
   "s": "Envelope, air & equipment",
   "q": "What outdoor air rate does the Green Building Code set per person in offices?",
   "o": [
+   "7.5 cfm per person",
    "10 cfm per person",
    "5 cfm per person (plus 0.06 cfm/ft²)",
-   "7.5 cfm per person",
    "15 cfm per person"
   ],
-  "c": 1,
+  "c": 2,
   "n": "Offices 5 cfm/person; malls and restaurants 7.5; classrooms (age 9+) 10.",
   "ref": "Philippine Green Building Code (2015, NBCP referral code), Sec. 15.1, Table 16"
  },
@@ -354,12 +393,12 @@
   "s": "Envelope, air & equipment",
   "q": "Classrooms for ages 9 and up need what outdoor air rate per person?",
   "o": [
-   "15 cfm",
-   "5 cfm",
    "7.5 cfm",
-   "10 cfm"
+   "15 cfm",
+   "10 cfm",
+   "5 cfm"
   ],
-  "c": 3,
+  "c": 2,
   "n": "Classrooms: 10 cfm per person plus 0.12 cfm/ft².",
   "ref": "Philippine Green Building Code (2015, NBCP referral code), Sec. 15.1, Table 16"
  },
@@ -367,9 +406,9 @@
   "s": "Envelope, air & equipment",
   "q": "Motors larger than what size need variable speed drives under the Green Building Code?",
   "o": [
+   "15 kW",
    "2 kW",
    "10 kW",
-   "15 kW",
    "5 kW"
   ],
   "c": 3,
