@@ -15,24 +15,35 @@
     return t.replace(/\([^)]*\)/g, ' ').replace(/[.\s]+$/, '').replace(/\s+/g, ' ').trim();
   }
 
-  function btn(item){
+  function btn(item, cls){
     var t = term(item);
     if (!t || /^[\d\s.,:/%×x₱-]+(mm|m|cm|kg|kpa|psi|l|days?|in)?\.?$/i.test(t)) return ''; // nothing to picture in "1:15" or "600 mm"
-    return '<button type="button" class="see-it-btn" data-see-it="' + esc(t) + '">🔍 See it</button>';
+    return '<button type="button" class="' + (cls || 'see-it-btn') + '" data-see-it="' + esc(t) + '">⌕ See it</button>';
   }
 
-  var css = '.see-it-btn{margin-top:10px;font-family:var(--font-mono,monospace);font-size:11px;letter-spacing:.03em;background:var(--bg-panel,#123);border:1px solid var(--line,#456);color:var(--ink,#eee);padding:8px 12px;border-radius:8px;cursor:pointer}' +
-    '.see-it-bg{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.55);display:flex;align-items:center;justify-content:center;padding:14px}' +
-    '.see-it-box{background:var(--bg-panel,#14202b);color:var(--ink,#eee);border:1px solid var(--line,#456);border-radius:12px;width:min(720px,100%);max-height:88vh;overflow:auto;padding:14px 16px;box-shadow:0 12px 40px rgba(0,0,0,.4)}' +
-    '.see-it-top{display:flex;gap:8px;align-items:center;margin-bottom:10px}' +
-    '.see-it-top input{flex:1;min-width:0;font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line,#456);background:var(--bg-panel-2,#0e1820);color:inherit}' +
-    '.see-it-top button{font:inherit;padding:8px 12px;border-radius:8px;border:1px solid var(--line,#456);background:var(--bg-panel-2,#0e1820);color:inherit;cursor:pointer}' +
-    '.see-it-sum{font-size:14px;line-height:1.5;margin:0 0 12px}.see-it-sum b{display:block;margin-bottom:2px}' +
-    '.see-it-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}' +
-    '.see-it-grid figure{margin:0}.see-it-grid img{width:100%;height:130px;object-fit:cover;border-radius:6px;cursor:zoom-in;background:#0003}' +
-    '.see-it-grid figcaption,.see-it-big figcaption{font-size:10px;opacity:.7;margin-top:3px;line-height:1.3;word-break:break-word}' +
-    '.see-it-big img{width:100%;max-height:62vh;object-fit:contain;border-radius:6px;cursor:zoom-out}' +
-    '.see-it-msg{font-size:13px;opacity:.75;padding:8px 0}.see-it-foot{margin-top:12px;font-size:12px}.see-it-foot a{color:var(--gold,#e2b04a)}';
+  // Same bottom sheet as assets/lea-confirm.js: gold top rule, display-font title, mono controls.
+  var mono = 'var(--font-mono,"IBM Plex Mono",monospace)';
+  var css = '.see-it-btn{display:inline-flex;align-items:center;gap:7px;margin:8px 0 0;padding:7px 12px;border-radius:999px;border:1px dashed var(--gold,#e0a83f);background:transparent;color:var(--gold-bright,#f0c268);font-family:' + mono + ';font-size:11.5px;letter-spacing:.04em;cursor:pointer}' +
+    '.see-it-btn:hover{background:color-mix(in srgb,var(--gold,#e0a83f) 12%,transparent)}' +
+    '.see-it-bg{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}' +
+    '.see-it-box{width:100%;max-width:640px;max-height:86vh;overflow-y:auto;background:var(--bg-panel,#0e1c28);color:var(--ink,#eef1e9);border-top:2px solid var(--gold,#e0a83f);border-radius:16px 16px 0 0;padding:20px 20px 24px;box-shadow:0 -24px 60px rgba(0,0,0,.5);animation:seeItUp .22s ease-out}' +
+    '@keyframes seeItUp{from{transform:translateY(24px);opacity:0}}@media (prefers-reduced-motion:reduce){.see-it-box{animation:none}}' +
+    '.see-it-head{display:flex;align-items:baseline;gap:10px;margin:0 0 14px}' +
+    '.see-it-head h3{flex:1;margin:0;font-family:var(--font-display,"Big Shoulders Display",sans-serif);font-weight:700;font-size:20px;text-transform:uppercase;line-height:1.1}' +
+    '.see-it-x{background:none;border:none;color:var(--muted,#8b98a5);font-family:' + mono + ';font-size:12px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer;padding:4px}' +
+    '.see-it-top{display:flex;gap:8px;margin:0 0 14px}' +
+    '.see-it-top input{flex:1;min-width:0;height:40px;box-sizing:border-box;border-radius:8px;background:var(--bg-panel-2,#0a1520);border:1px solid var(--line,rgba(111,168,207,.2));color:inherit;font-family:' + mono + ';font-size:13px;padding:0 12px}' +
+    '.see-it-top input:focus{outline:none;border-color:var(--gold,#e0a83f)}' +
+    '.see-it-top button{height:40px;padding:0 16px;border-radius:8px;background:var(--gold,#e0a83f);border:1px solid var(--gold,#e0a83f);color:#1a1206;font-family:' + mono + ';font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}' +
+    '.see-it-sum{font-size:13.5px;line-height:1.6;margin:0 0 14px;padding:0 0 14px;border-bottom:1px solid var(--line,rgba(111,168,207,.2))}' +
+    '.see-it-sum a,.see-it-foot a,.see-it-grid figcaption a,.see-it-big figcaption a{color:var(--gold-bright,#f0c268)}' +
+    '.see-it-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}' +
+    '.see-it-grid figure{margin:0}.see-it-grid img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;border:1px solid var(--line,rgba(111,168,207,.2));cursor:zoom-in;background:var(--bg-panel-2,#0a1520)}' +
+    '.see-it-grid figcaption,.see-it-big figcaption{font-family:' + mono + ';font-size:10px;color:var(--muted,#8b98a5);margin-top:5px;line-height:1.4;word-break:break-word}' +
+    '.see-it-big{margin:0}.see-it-big img{display:block;width:100%;max-height:60vh;object-fit:contain;border-radius:8px;cursor:zoom-out;background:var(--bg-panel-2,#0a1520)}' +
+    '.see-it-msg{font-family:' + mono + ';font-size:12px;color:var(--muted,#8b98a5);padding:18px 0;text-align:center}' +
+    '.see-it-foot{margin-top:16px;text-align:center;font-family:' + mono + ';font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted,#8b98a5)}' +
+    '.see-it-back{display:block;margin:12px auto 0;background:none;border:none;color:var(--gold-bright,#f0c268);font-family:' + mono + ';font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;cursor:pointer}';
   var st = document.createElement('style'); st.textContent = css; document.head.appendChild(st);
 
   var bg = null, results = [];
@@ -43,8 +54,9 @@
   function open(q){
     close();
     bg = document.createElement('div'); bg.className = 'see-it-bg';
-    bg.innerHTML = '<div class="see-it-box" role="dialog" aria-modal="true" aria-label="Pictures">' +
-      '<form class="see-it-top"><input type="search" aria-label="Search pictures"><button type="submit">Search</button><button type="button" data-close aria-label="Close">✕</button></form>' +
+    bg.innerHTML = '<div class="see-it-box" role="dialog" aria-modal="true" aria-label="See it: ' + esc(q) + '">' +
+      '<div class="see-it-head"><h3>See it</h3><button type="button" class="see-it-x" data-close>Close ✕</button></div>' +
+      '<form class="see-it-top"><input type="search" aria-label="Search pictures"><button type="submit">Search</button></form>' +
       '<div class="see-it-body"></div>' +
       '<div class="see-it-foot"></div></div>';
     document.body.appendChild(bg);
@@ -65,7 +77,7 @@
     if (!q || !bg) return;
     current = q; results = []; summary = null;
     bg.querySelector('.see-it-body').innerHTML = '<div class="see-it-msg">Looking for pictures…</div>';
-    bg.querySelector('.see-it-foot').innerHTML = 'Not what you need? <a href="https://www.google.com/search?udm=2&q=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">Search Google instead</a>';
+    bg.querySelector('.see-it-foot').innerHTML = 'Not here? <a href="https://www.google.com/search?udm=2&q=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">Search Google instead</a>';
     var commons = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12' +
       '&gsrsearch=' + encodeURIComponent(q + ' filetype:bitmap') + '&prop=imageinfo&iiprop=url|extmetadata&iiurlwidth=640';
     var wiki = 'https://en.wikipedia.org/w/api.php?action=query&format=json&origin=*&list=search&srlimit=1&srsearch=' + encodeURIComponent(q);
@@ -107,7 +119,7 @@
   function showBig(i){
     var r = results[i]; if (!r) return;
     bg.querySelector('.see-it-body').innerHTML = '<figure class="see-it-big"><img data-back src="' + esc(r.src) + '" alt="">' + credit(r) + '</figure>' +
-      '<button type="button" class="see-it-btn" data-back>← All pictures</button>';
+      '<button type="button" class="see-it-back" data-back>← All pictures</button>';
   }
 
   document.addEventListener('click', function(e){
