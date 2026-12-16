@@ -12,26 +12,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LEA Reviewer</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/sb-client.js?v=144"></script>
-<script src="assets/icons.js?v=144"></script>
-<script src="assets/countdown.js?v=144"></script>
-<script src="assets/theme.js?v=144" data-alt-class="light-mode" data-default-is="dark"></script>
-<script src="assets/nav.js?v=144"></script>
-<script src="assets/quiz-source.js?v=144"></script>
-<script src="assets/see-it.js?v=144"></script>
-<script src="assets/study.js?v=144"></script>
-<script src="assets/quiz-pop.js?v=144"></script>
-<script src="assets/avatar.js?v=144"></script>
-<script src="assets/module-progress.js?v=144"></script>
-<script src="assets/offline.js?v=144"></script>
-<script src="assets/quiz-resume.js?v=144"></script>
-<script src="assets/notifications.js?v=144"></script>
-<script src="assets/audio.js?v=144"></script>
-<script src="assets/reminders.js?v=144"></script>
-<script src="assets/whats-new.js?v=144"></script>
-<script src="assets/chat.js?v=144"></script>
-<script src="assets/messenger-model.js?v=144"></script>
-<script src="assets/messenger.js?v=144"></script>
+<script src="assets/sb-client.js?v=145"></script>
+<script src="assets/icons.js?v=145"></script>
+<script src="assets/countdown.js?v=145"></script>
+<script src="assets/theme.js?v=145" data-alt-class="light-mode" data-default-is="dark"></script>
+<script src="assets/nav.js?v=145"></script>
+<script src="assets/quiz-source.js?v=145"></script>
+<script src="assets/see-it.js?v=145"></script>
+<script src="assets/study.js?v=145"></script>
+<script src="assets/quiz-pop.js?v=145"></script>
+<script src="assets/avatar.js?v=145"></script>
+<script src="assets/module-progress.js?v=145"></script>
+<script src="assets/offline.js?v=145"></script>
+<script src="assets/quiz-resume.js?v=145"></script>
+<script src="assets/notifications.js?v=145"></script>
+<script src="assets/audio.js?v=145"></script>
+<script src="assets/reminders.js?v=145"></script>
+<script src="assets/whats-new.js?v=145"></script>
+<script src="assets/chat.js?v=145"></script>
+<script src="assets/messenger-model.js?v=145"></script>
+<script src="assets/messenger.js?v=145"></script>
 <script>
 // Coming back to Home from anywhere in the app used to flash the sign-in
 // screen for about half a second: the signed-out shell is what the document
@@ -300,6 +300,21 @@
   button.account-row{ width:100%; background:none; border:none; border-bottom:1px solid var(--line); font-family:inherit; text-align:left; cursor:pointer; min-height:44px; }
   button.account-row:last-child{ border-bottom:none; }
   .account-row .ar-icon{ display:flex; align-items:center; color:var(--gold-bright); flex-shrink:0; }
+  /* Account sheet groups: a small heading over each, and on/off switches. */
+  .acct-sec{ font-family:var(--font-mono); font-size:10.5px; letter-spacing:.14em; text-transform:uppercase; color:var(--gold-bright);
+    margin:22px 0 2px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+  .acct-sec:first-child{ margin-top:4px; }
+  .acct-toggle{ display:flex; align-items:center; justify-content:space-between; gap:14px; min-height:56px; padding:12px 0; border-bottom:1px solid var(--line); }
+  .account-sfx .acct-toggle{ border-bottom:none; padding:0; }
+  .acct-toggle .ar-label{ font-family:var(--font-display); font-weight:800; font-size:18px; line-height:1; text-transform:uppercase; }
+  .acct-toggle .ar-sub{ font-family:var(--font-body); font-weight:500; font-size:11px; letter-spacing:.04em; color:var(--muted); margin-top:5px; line-height:1.4; }
+  .ar-switch{ position:relative; flex-shrink:0; width:46px; height:26px; padding:0; border-radius:13px; border:1px solid var(--line);
+    background:var(--bg-panel-2); cursor:pointer; transition:background .2s, border-color .2s; }
+  .ar-switch i{ position:absolute; top:3px; left:3px; width:18px; height:18px; border-radius:50%; background:var(--muted); transition:transform .2s var(--ease-out), background .2s; }
+  .ar-switch[aria-checked="true"]{ background:color-mix(in srgb, var(--good) 30%, var(--bg-panel-2)); border-color:var(--good); }
+  .ar-switch[aria-checked="true"] i{ transform:translateX(20px); background:var(--good); }
+  .ar-switch:focus-visible{ outline:2px solid var(--gold); outline-offset:2px; }
+  .sfx-volume input:disabled{ opacity:.4; cursor:default; }
   /* Theme picker in the Account sheet: one swatch per theme. */
   .account-row.theme-row{ border-bottom:none; padding-bottom:8px; }
   .theme-swatches{ display:grid; grid-template-columns:repeat(4,1fr); gap:8px; padding:0 0 14px; border-bottom:1px solid var(--line); }
@@ -626,8 +641,8 @@
       border-left:3px solid var(--blue-bright); padding:13px 15px; border-radius:10px; }
   }
 </style>
-<link rel="stylesheet" href="assets/blueprint.css?v=144">
-<link rel="stylesheet" href="assets/messenger.css?v=144">
+<link rel="stylesheet" href="assets/blueprint.css?v=145">
+<link rel="stylesheet" href="assets/messenger.css?v=145">
 </head>
 <body>
 <div class="wrap">
@@ -1174,29 +1189,29 @@ const THEME_SWATCHES = [
 function openAccountSheet(){
   const counts = computeSavedCounts();
   const body = document.getElementById('accountSheetBody');
+  // Grouped by what you'd come here for: you, tools, people, then settings.
+  const sec = t => '<div class="acct-sec">' + t + '</div>';
+  const sw = (attrs, label, sub) => '<div class="acct-toggle"><div><div class="ar-label">' + label + '</div>' + (sub ? '<div class="ar-sub">' + sub + '</div>' : '') + '</div>' +
+    '<button type="button" class="ar-switch" role="switch" aria-checked="false" ' + attrs + ' aria-label="' + label + '"><i></i></button></div>';
   body.innerHTML =
+    sec('You') +
     '<a class="account-row" href="profile.html"><div><div class="ar-label">Profile</div><div class="ar-sub">' + escapeHtml(currentUsername) + '</div></div><span>→</span></a>' +
     '<a class="account-row" href="saved.html"><div><div class="ar-label">Saved</div><div class="ar-sub">' + counts.flagged + ' flagged · ' + counts.notes + ' note' + (counts.notes === 1 ? '' : 's') + '</div></div><span>→</span></a>' +
-    '<a class="account-row" href="chat.html"><div><div class="ar-label">Chat</div><div class="ar-sub">Community and your messages</div></div><span>→</span></a>' +
-    '<a class="account-row" href="duel.html"><div><div class="ar-label">Duels</div><div class="ar-sub">Ten questions, head to head</div></div><span>→</span></a>' +
+    '<a class="account-row" href="reminders.html"><div><div class="ar-label">Reminders</div><div class="ar-sub">When to study, sent to this device</div></div><span>→</span></a>' +
+    sec('Study tools') +
     '<a class="account-row" href="mnemonics.html"><div><div class="ar-label">Mnemonics</div><div class="ar-sub">Memory hooks from the LEA Discord</div></div><span>→</span></a>' +
     '<a class="account-row" href="codes.html"><div><div class="ar-label">Code plates</div><div class="ar-sub">Dimensions of the law, drawn to scale</div></div><span>→</span></a>' +
-    '<a class="account-row" href="about.html"><div><div class="ar-label">About &amp; contact</div><div class="ar-sub">Who made this, and how to reach me</div></div><span>→</span></a>' +
-    '<a class="account-row" href="reminders.html"><div><div class="ar-label">Reminders</div></div><span>→</span></a>' +
-    '<div class="account-sfx">' +
-      '<div class="account-sfx-head"><div><div class="ar-label">Sound effects</div></div>' +
-      '<button class="sfx-mute" id="sfxMuteBtn" type="button" aria-pressed="false">Mute</button></div>' +
+    sec('Community') +
+    '<a class="account-row" href="chat.html"><div><div class="ar-label">Chat</div><div class="ar-sub">Community and your messages</div></div><span>→</span></a>' +
+    '<a class="account-row" href="duel.html"><div><div class="ar-label">Duels</div><div class="ar-sub">Ten questions, head to head</div></div><span>→</span></a>' +
+    // Study techniques (assets/study.js), both read by the quiz runner.
+    sec('Quiz settings') +
+    sw('data-study="confidence"', 'Ask how sure I am', 'Guess, Unsure or Sure after picking. Confident misses come back first.') +
+    sw('data-study="recall"', 'Type my answer first', 'Recall it before the choices show. Harder, and it sticks better.') +
+    '<div class="account-sfx">' + sw('id="sfxMuteBtn"', 'Sound effects', '') +
       '<label class="sfx-volume"><span class="sr-only">SFX volume</span><input id="sfxVolume" type="range" min="0" max="100" step="1" value="70" aria-label="SFX volume"><output id="sfxVolumeOut">70%</output></label>' +
     '</div>' +
-    // Study techniques (assets/study.js), both read by the quiz runner.
-    '<div class="account-sfx study-opts">' +
-      '<div class="account-sfx-head"><div><div class="ar-label">Ask how sure I am</div><div class="ar-sub">After picking, tap Guess, Unsure or Sure. Confident misses come back first.</div></div>' +
-      '<button class="sfx-mute" type="button" data-study="confidence" aria-pressed="false">On</button></div>' +
-      '<div class="account-sfx-head" style="margin-top:12px;"><div><div class="ar-label">Type my answer first</div><div class="ar-sub">Recall it before the choices show. Harder, and it sticks better.</div></div>' +
-      '<button class="sfx-mute" type="button" data-study="recall" aria-pressed="false">Off</button></div>' +
-    '</div>' +
-    // Appearance lives here rather than as a floating button over the page:
-    // it's a set-once preference, and the sheet is where the other ones are.
+    sec('Appearance') +
     '<div class="account-row theme-row"><div><div class="ar-label">Theme</div><div class="ar-sub" id="themeRowSub"></div></div></div>' +
     '<div class="theme-swatches" role="radiogroup" aria-label="Theme">' +
       THEME_SWATCHES.map(([id, name, chips]) =>
@@ -1204,6 +1219,8 @@ function openAccountSheet(){
           '<span class="ts-chips" aria-hidden="true">' + chips.map(c => '<i style="background:' + c + '"></i>').join('') + '</span>' + name +
         '</button>').join('') +
     '</div>' +
+    sec('More') +
+    '<a class="account-row" href="about.html"><div><div class="ar-label">About &amp; contact</div><div class="ar-sub">Who made this, and how to reach me</div></div><span>→</span></a>' +
     '<button class="account-row danger" id="logoutBtn2" type="button"><div class="ar-label">Log out</div></button>';
 
   const paintThemeRow = () => {
@@ -1238,8 +1255,8 @@ function openAccountSheet(){
     sfxVolume.value = String(pct);
     sfxVolumeOut.value = pct + '%';
     sfxVolumeOut.textContent = pct + '%';
-    sfxMuteBtn.setAttribute('aria-pressed', String(now.muted));
-    sfxMuteBtn.textContent = now.muted ? 'Unmute' : 'Mute';
+    sfxMuteBtn.setAttribute('aria-checked', String(!now.muted));
+    sfxVolume.disabled = now.muted;
     sfxVolume.setAttribute('aria-valuetext', pct + '%');
   };
   paintSfx();
@@ -1249,7 +1266,7 @@ function openAccountSheet(){
   });
   body.querySelectorAll('[data-study]').forEach(btn => {
     const name = btn.dataset.study;
-    const paint = () => { const on = !!(window.LEAStudy && LEAStudy.settings()[name]); btn.textContent = on ? 'On' : 'Off'; btn.setAttribute('aria-pressed', String(on)); btn.style.color = on ? 'var(--good)' : ''; };
+    const paint = () => btn.setAttribute('aria-checked', String(!!(window.LEAStudy && LEAStudy.settings()[name])));
     paint();
     btn.addEventListener('click', () => { if(window.LEAStudy){ LEAStudy.setSetting(name, !LEAStudy.settings()[name]); paint(); } });
   });

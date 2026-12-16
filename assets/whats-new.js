@@ -183,7 +183,7 @@
     btn.className = 'account-row';
     btn.innerHTML = '<div><div class="ar-label">Admin</div><div class="ar-sub">Manage reviewer content and tools</div></div><span>→</span>';
     btn.addEventListener('click', function(){ location.href = 'admin.html'; });
-    if(logout) body.insertBefore(btn, logout); else body.appendChild(btn);
+    if(logout) logout.parentNode.insertBefore(btn, logout); else body.appendChild(btn);
   }
 
   document.addEventListener('DOMContentLoaded', function(){
