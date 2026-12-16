@@ -31,20 +31,28 @@
     '<ellipse class="si-blush" cx="19.6" cy="31" rx="2.3" ry="1.4"/><ellipse class="si-blush" cx="34.4" cy="31" rx="2.3" ry="1.4"/>' +
     '</svg>';
 
+  // Eight sparks that burst out once when the glass pops in.
+  var SPARKS = (function(){
+    var h = '', cols = ['var(--gold,#e0a83f)', '#f2a7a0', '#fbf3e4', 'var(--gold-bright,#f0c268)'];
+    for (var i = 0; i < 8; i++){
+      var a = i * Math.PI / 4 + 0.3, d = 26 + (i % 2) * 8;
+      h += '<i class="si-spark" style="--dx:' + Math.round(Math.cos(a) * d) + 'px;--dy:' + Math.round(Math.sin(a) * d) + 'px;background:' + cols[i % 4] + ';animation-delay:' + (0.18 + (i % 3) * 0.04) + 's"></i>';
+    }
+    return h;
+  })();
+
   var seen = typeof WeakMap === 'function' ? new WeakMap() : null;
-  // On the answer's top corner. In the quiz runner the row is a flat bubble-sheet
-  // line with an "Answer" tag at its right end, so sit at the end of the answer
-  // text instead, clear of the tag. The pop-up quiz's options are cards: use the card corner.
+  // Level with the answer text, just after its last word. The runner's rows end
+  // in an "Answer" tag, so stay clear of it.
   function place(opt, fab){
     var box = opt.parentElement.getBoundingClientRect(), o = opt.getBoundingClientRect();
-    var right = o.right;
-    if (opt.classList.contains('opt')){
-      var spans = opt.querySelectorAll('span'), txt = spans[spans.length - 1];
-      if (txt){ var r = document.createRange(); r.selectNodeContents(txt); right = Math.min(r.getBoundingClientRect().right + 34, o.right - 70); }
-    }
-    fab.style.top = (o.top - box.top - 12) + 'px';
-    fab.style.left = (right - box.left - 30) + 'px';
+    var spans = opt.querySelectorAll('span'), txt = spans[spans.length - 1], t = o;
+    if (txt){ var r = document.createRange(); r.selectNodeContents(txt); var rs = r.getClientRects(); if (rs.length) t = rs[rs.length - 1]; }
+    var left = Math.min(t.right + 8, o.right - (opt.classList.contains('opt') ? 96 : 46));
+    fab.style.top = (t.top + t.height / 2 - box.top - 19) + 'px';
+    fab.style.left = (left - box.left) + 'px';
   }
+
   // Badge every revealed correct answer (run.html .opt.correct, pop-up quiz .qp-opt.right).
   function scan(){
     if (!seen) return;
@@ -61,7 +69,7 @@
         fab.setAttribute('data-see-it', t);
         fab.setAttribute('aria-label', 'See pictures of ' + t);
         fab.title = 'See pictures';
-        fab.innerHTML = GLASS;
+        fab.innerHTML = GLASS + SPARKS;
         box.appendChild(fab); seen.set(opt, fab);
       }
       place(opt, fab);
@@ -72,16 +80,19 @@
 
   // Same bottom sheet as assets/lea-confirm.js: gold top rule, display-font title, mono controls.
   var mono = 'var(--font-mono,"IBM Plex Mono",monospace)';
-  var css = '.see-it-fab{position:absolute;z-index:5;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));animation:si-pop .6s cubic-bezier(.34,1.56,.64,1) .15s both;transition:transform .3s cubic-bezier(.34,1.56,.64,1);-webkit-tap-highlight-color:transparent}' +
-    '.see-it-fab svg{width:100%;height:100%;display:block}' +
+  var css = '.see-it-fab{position:absolute;z-index:5;width:38px;height:38px;padding:0;border:0;background:none;cursor:pointer;overflow:visible;animation:si-pop .65s cubic-bezier(.34,1.56,.64,1) .12s both;transition:transform .3s cubic-bezier(.34,1.56,.64,1);-webkit-tap-highlight-color:transparent}' +
+    '.see-it-fab svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35));animation:si-float 2.6s ease-in-out .8s infinite}' +
     '.see-it-fab:hover,.see-it-fab:focus-visible{transform:rotate(-12deg) scale(1.12)}.see-it-fab:focus-visible{outline:2px solid var(--gold,#e0a83f);outline-offset:2px;border-radius:50%}' +
     '.see-it-fab:active{transform:scale(.92)}' +
-    '@keyframes si-pop{from{transform:scale(0) rotate(-30deg);opacity:0}}' +
+    '@keyframes si-pop{0%{transform:translateY(10px) scale(0) rotate(-35deg);opacity:0}60%{transform:translateY(-4px) scale(1.18) rotate(8deg);opacity:1}100%{transform:none}}' +
+    '@keyframes si-float{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-4px) rotate(-4deg)}}' +
+    '.si-spark{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px 0 0 -3px;border-radius:1px;pointer-events:none;opacity:0;transform:rotate(45deg);animation:si-spark .7s ease-out both}' +
+    '@keyframes si-spark{0%{opacity:1;transform:translate(0,0) rotate(45deg) scale(.4)}70%{opacity:1}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(225deg) scale(1)}}' +
     '.si-rim{fill:#f1e2c6;stroke:#3b2a1e;stroke-width:2.4}.si-lens{fill:#fbf3e4;stroke:#3b2a1e;stroke-width:2.2}' +
     '.si-handle{fill:var(--gold,#e0a83f);stroke:#3b2a1e;stroke-width:2.4;stroke-linejoin:round}' +
     '.si-shine{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;opacity:.9}' +
     '.si-face{fill:none;stroke:#3b2a1e;stroke-width:2;stroke-linecap:round}.si-blush{fill:#f2a7a0;opacity:.85}' +
-    '@media (prefers-reduced-motion:reduce){.see-it-fab{animation:none;transition:none}}' +
+    '@media (prefers-reduced-motion:reduce){.see-it-fab,.see-it-fab svg{animation:none;transition:none}.si-spark{display:none}}' +
     '.see-it-bg{position:fixed;inset:0;z-index:6000;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}' +
     '.see-it-box{width:100%;max-width:640px;max-height:86vh;overflow-y:auto;background:var(--bg-panel,#0e1c28);color:var(--ink,#eef1e9);border-top:2px solid var(--gold,#e0a83f);border-radius:16px 16px 0 0;padding:20px 20px 24px;box-shadow:0 -24px 60px rgba(0,0,0,.5);animation:seeItUp .22s ease-out}' +
     '@keyframes seeItUp{from{transform:translateY(24px);opacity:0}}@media (prefers-reduced-motion:reduce){.see-it-box{animation:none}}' +
