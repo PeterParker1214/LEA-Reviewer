@@ -32,9 +32,18 @@
     '</svg>';
 
   var seen = typeof WeakMap === 'function' ? new WeakMap() : null;
+  // On the answer's top corner. In the quiz runner the row is a flat bubble-sheet
+  // line with an "Answer" tag at its right end, so sit at the end of the answer
+  // text instead, clear of the tag. The pop-up quiz's options are cards: use the card corner.
   function place(opt, fab){
-    fab.style.top = (opt.offsetTop - 14) + 'px';
-    fab.style.left = (opt.offsetLeft + opt.offsetWidth - 30) + 'px';
+    var box = opt.parentElement.getBoundingClientRect(), o = opt.getBoundingClientRect();
+    var right = o.right;
+    if (opt.classList.contains('opt')){
+      var spans = opt.querySelectorAll('span'), txt = spans[spans.length - 1];
+      if (txt){ var r = document.createRange(); r.selectNodeContents(txt); right = Math.min(r.getBoundingClientRect().right + 34, o.right - 70); }
+    }
+    fab.style.top = (o.top - box.top - 12) + 'px';
+    fab.style.left = (right - box.left - 30) + 'px';
   }
   // Badge every revealed correct answer (run.html .opt.correct, pop-up quiz .qp-opt.right).
   function scan(){
