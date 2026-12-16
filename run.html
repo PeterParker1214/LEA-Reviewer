@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Run — LEA Reviewer</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/sb-client.js?v=146"></script>
+<script src="assets/sb-client.js?v=147"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Architects+Daughter&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -667,21 +667,21 @@
   .footer-btn.next{ box-shadow:0 8px 16px -10px rgba(0,0,0,.6), inset 0 1px 0 color-mix(in srgb, #fff 35%, transparent); }
   .footer-btn.skip{ background:none; border:1px solid var(--line); color:var(--muted); flex:0 0 32%; }
 </style>
-<link rel="stylesheet" href="assets/blueprint.css?v=146">
-<script src="assets/lea-confirm.js?v=146"></script>
-<script src="assets/quiz-source.js?v=146"></script>
-<script src="assets/see-it.js?v=146"></script>
-<script src="assets/study.js?v=146"></script>
-<script src="assets/duel.js?v=146"></script>
-<script src="assets/etymology.js?v=146"></script>
-<script src="assets/module-progress.js?v=146"></script>
-<script src="assets/offline.js?v=146"></script>
-<script src="assets/presence.js?v=146"></script>
+<link rel="stylesheet" href="assets/blueprint.css?v=147">
+<script src="assets/lea-confirm.js?v=147"></script>
+<script src="assets/quiz-source.js?v=147"></script>
+<script src="assets/see-it.js?v=147"></script>
+<script src="assets/study.js?v=147"></script>
+<script src="assets/duel.js?v=147"></script>
+<script src="assets/etymology.js?v=147"></script>
+<script src="assets/module-progress.js?v=147"></script>
+<script src="assets/offline.js?v=147"></script>
+<script src="assets/presence.js?v=147"></script>
 <script>if(window.LEAPresence) LEAPresence.init({});</script>
-<script src="assets/quiz-resume.js?v=146"></script>
-<script src="assets/theme.js?v=146" data-alt-class="light-mode" data-default-is="dark"></script>
-<script src="assets/nav.js?v=146"></script>
-<script src="assets/audio.js?v=146"></script>
+<script src="assets/quiz-resume.js?v=147"></script>
+<script src="assets/theme.js?v=147" data-alt-class="light-mode" data-default-is="dark"></script>
+<script src="assets/nav.js?v=147"></script>
+<script src="assets/audio.js?v=147"></script>
 </head>
 <body>
 <!-- The rail is a sibling of #pageBody, not a child: every render replaces
@@ -1698,7 +1698,7 @@ function persistFlags(){
 // these landing at B reads as nonsense — and it was landing anywhere, because
 // nothing held it back. Detected by wording rather than by a flag on the
 // question, so it covers the whole bank without editing 50 files.
-const ABOVE_OPTION_RE = /\b(all|none)\s+of\s+the\s+(above|these|foregoing)\b/i;
+const ABOVE_OPTION_RE = /\b(all|none)\s+of\s+the\s+(above|these|foregoing|choices)\b/i;
 function isAboveOption(o){
   return typeof o === 'string' && ABOVE_OPTION_RE.test(o);
 }
@@ -1834,7 +1834,7 @@ function renderCard(){
       '<div class="explain ' + vd.cls + '">' +
         '<div class="verdict">' + vd.text + '</div>' + vd.note +
         '<div class="q-stat hidden" id="qStat"></div>' +
-        '<div class="reason">' + escapeHtml(item.o[item.c]) + '.' + (item.n ? ' ' + escapeHtml(item.n) : '') + '</div>' +
+        '<div class="reason">' + escapeHtml(optionText(item, item.c, perm)) + '.' + (item.n ? ' ' + escapeHtml(item.n) : '') + '</div>' +
         explainImgHtml(item) +
         mnemonicHtml(item) +
         (item.ref ? '<div class="meta-row">Source<span>' + escapeHtml(item.ref) + '</span></div>' : '') +
@@ -2895,7 +2895,7 @@ function renderMultiCard(){
       '<div class="explain ' + vd.cls + '">' +
         '<div class="verdict">' + vd.text + '</div>' + vd.note +
         '<div class="q-stat hidden" id="qStat"></div>' +
-        '<div class="reason">' + escapeHtml(item.o[item.c]) + '.' + (item.n ? ' ' + escapeHtml(item.n) : '') + '</div>' +
+        '<div class="reason">' + escapeHtml(optionText(item, item.c, perm)) + '.' + (item.n ? ' ' + escapeHtml(item.n) : '') + '</div>' +
         explainImgHtml(item) +
         mnemonicHtml(item) +
         (item.ref ? '<div class="meta-row">Source<span>' + escapeHtml(item.ref) + '</span></div>' : '') +

@@ -36,7 +36,8 @@
   function recallable(item) {
     if (!item || !Array.isArray(item.o) || item.o.length < 2) return false;
     return !item.o.some(function (o) {
-      o = String(o || '').trim();
+      if (typeof o !== 'string') return true;   // "Both A and B" built from letters
+      o = o.trim();
       return o.length < 2 || ABOVE.test(o) || /^fig(ure)?\.?\s*[a-h]\b/i.test(o) || /^(true|false)\.?$/i.test(o);
     });
   }

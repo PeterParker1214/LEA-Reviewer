@@ -306,7 +306,13 @@
       "Criminal case",
       "Civil case",
       "Administrative case",
-      "Both B and C"
+      {
+        "tpl": "both",
+        "ref": [
+          1,
+          2
+        ]
+      }
     ],
     "c": 1,
     "n": "As signatory of the service contract, the architect can be sued for breach in a civil case for damages. Source: Civil Code of the Philippines, Art. 1170."
@@ -401,7 +407,13 @@
     "o": [
       "Ask to be paid for the interview",
       "Endorse a product",
-      "Both a and b",
+      {
+        "tpl": "both",
+        "ref": [
+          0,
+          1
+        ]
+      },
       "None of the choices"
     ],
     "c": 2,

@@ -215,6 +215,19 @@
     document.head.appendChild(st);
   }
 
+  // Options can be {tpl, ref} ("Both A and B" built from the letters as shown).
+  // The pop-up keeps the file's order, so the letters are the original ones.
+  function optText(o){
+    if(typeof o === 'string') return o;
+    const L = (o.ref || []).map(r => 'ABCDEFGH'.charAt(r)).sort();
+    const j = (c) => L.length < 3 ? L.join(' ' + c + ' ') : L.slice(0, -1).join(', ') + ', ' + c + ' ' + L[L.length - 1];
+    if(o.tpl === 'both') return 'Both ' + j('and');
+    if(o.tpl === 'both_true') return 'Both ' + j('and') + ' are true';
+    if(o.tpl === 'either') return 'Either ' + j('or');
+    if(o.tpl === 'only') return j('and') + ' only';
+    return j('and');
+  }
+
   function picHtml(src, label){
     return '<button type="button" class="qp-pic-btn" data-label="' + esc(label) + '">🖼️ <span>' + esc(label) + '</span></button>' +
       '<div class="qp-pic"><div><img alt="Figure for this question" data-src="' + esc(src) + '"></div></div>';
@@ -266,7 +279,7 @@
       (q.img ? picHtml(q.img, 'Show picture') : '') +
       '<div class="qp-opts" data-own-sfx>' + q.o.map((o, i) =>
         '<button type="button" class="qp-opt" data-i="' + i + '" style="--d:' + (180 + i * 80) + 'ms">' +
-          '<span class="qp-letter">' + 'ABCDEFGH'.charAt(i) + '</span><span>' + esc(o) + '</span></button>').join('') +
+          '<span class="qp-letter">' + 'ABCDEFGH'.charAt(i) + '</span><span>' + esc(optText(o)) + '</span></button>').join('') +
       '</div><div class="qp-after" aria-live="polite"></div>';
   }
 
@@ -277,7 +290,7 @@
       : 'Not quite. The answer is ' + letter + '.';
     const study = 'run.html?s=' + encodeURIComponent(it.s.id) + '&m=' + encodeURIComponent(it.m.id);
     return '<div class="qp-verdict ' + (right ? 'ok' : 'no') + '">' + esc(verdict) + '</div>' +
-      '<div class="qp-exp"><b>' + esc(q.o[q.c]) + '.</b>' + (q.n ? ' ' + esc(q.n) : '') +
+      '<div class="qp-exp"><b>' + esc(optText(q.o[q.c])) + '.</b>' + (q.n ? ' ' + esc(q.n) : '') +
         (q.formula ? '<div class="qp-formula">' + esc(q.formula) + '</div>' : '') +
         (q.steps && q.steps.length ? '<ol class="qp-steps">' + q.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' : '') +
         (q.nimg ? picHtml(q.nimg, 'Show explanation picture') : '') +
