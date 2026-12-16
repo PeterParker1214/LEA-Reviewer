@@ -846,9 +846,13 @@ html.lea-settled .lea-stagger > *, html.lea-snap .lea-stagger > * { animation: n
     repeating-linear-gradient(60deg, rgba(255,255,255,.035) 0 1px, transparent 1px 7px),
     repeating-linear-gradient(115deg, transparent 0, rgba(255,90,209,.24) 90px, rgba(122,92,255,.22) 150px,
       rgba(63,212,255,.24) 210px, rgba(93,255,177,.2) 270px, rgba(255,228,92,.22) 330px,
-      transparent 430px, transparent 760px);
-  transform: translate(calc((var(--hx,50) - 50) * 5px), calc((var(--hy,50) - 50) * 3px));
-  transition: transform .25s ease-out;
+      transparent 400px, transparent 540px);
+  /* Tilting the card: the foil slides, turns and changes colour with the tilt. */
+  transform:
+    translate(calc((var(--hx,50) - 50) * 10px), calc((var(--hy,50) - 50) * 7px))
+    rotate(calc((var(--hx,50) - 50) * .55deg + (var(--hy,50) - 50) * .35deg));
+  filter: hue-rotate(calc((var(--hx,50) - var(--hy,50)) * 2.4deg));
+  transition: transform .12s ease-out, filter .12s ease-out;
 }
 :root:is([data-theme="holo"], [data-theme="hololight"]) :is(.bp-card, .card, .modal-box, .wn-sheet, .rail-card, .nf-card, [class*="-card"], [class*="sheet"], [class*="drawer"]) {
   -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);

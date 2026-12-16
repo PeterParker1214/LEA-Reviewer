@@ -75,7 +75,7 @@
   window.addEventListener('pointermove', function (e) { foil(e.clientX / innerWidth * 100, e.clientY / innerHeight * 100); }, { passive: true });
   window.addEventListener('deviceorientation', function (e) {
     if (e.gamma == null) return;
-    foil(50 + e.gamma * 1.6, 50 + (e.beta - 45) * 1.2);   // gamma: left/right tilt, beta: forward tilt (held at ~45°)
+    foil(50 + e.gamma * 1.8, 50 + (e.beta - 45) * 1.5);   // gamma: left/right tilt, beta: forward tilt (held at ~45°); ±28° spans the range
   }, { passive: true });
   // iPhones only report tilt after the user allows it, and only from a tap.
   window.addEventListener('touchend', function () {
