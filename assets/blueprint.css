@@ -838,15 +838,13 @@ html.lea-settled .lea-stagger > *, html.lea-snap .lea-stagger > * { animation: n
     repeating-linear-gradient(90deg, rgba(241,237,228,.06) 0 1px, transparent 1px 34px),
     #131518;
 }
-/* The foil, the way a holographic ticket works: a rainbow laid OVER the page
-   with mix-blend-mode color-dodge. Dodge leaves dark areas almost dark (a faint
-   tint) and makes anything light (text, lines, icons, borders) shine in
-   rainbow colours. Holo Light uses color-burn, the mirror image: white stays
-   white and the dark text and lines take the colour. The layer is 3x the
-   screen and is shifted, turned and recoloured with the tilt, never re-tiled,
-   so no seams show. */
+/* The foil: a rainbow blended (color-dodge; color-burn in Holo Light) into
+   the ground UNDER the content, so it lights the grid lines and glint and
+   shows through the glass boxes, but never recolours the text — laid over the
+   page it made text unreadable. The layer is 3x the screen and is shifted,
+   turned and recoloured with the tilt, never re-tiled, so no seams show. */
 :root:is([data-theme="holo"], [data-theme="hololight"])::after {
-  content: ""; position: fixed; inset: -100%; z-index: 2147483000; pointer-events: none;
+  content: ""; position: fixed; inset: -100%; z-index: -1; pointer-events: none;
   background:
     repeating-linear-gradient(115deg, #ff5ad1 0, #7a5cff 110px, #3fd4ff 220px, #5dffb1 330px, #ffe45c 440px, #ff8a5c 550px, #ff5ad1 660px);
   mix-blend-mode: color-dodge; opacity: .5;
@@ -863,9 +861,9 @@ html.lea-settled .lea-stagger > *, html.lea-snap .lea-stagger > * { animation: n
    while text and lines still light up. */
 :root[data-theme="holo"]::after {
   background: repeating-linear-gradient(115deg, #a8327f 0, #5a3fc0 110px, #2a8fb0 220px, #34a874 330px, #b09a2c 440px, #b05a34 550px, #a8327f 660px);
-  opacity: .45;
+  opacity: .7;
 }
-:root[data-theme="hololight"]::after { mix-blend-mode: color-burn; opacity: .25; }
+:root[data-theme="hololight"]::after { mix-blend-mode: color-burn; opacity: .35; }
 :root:is([data-theme="holo"], [data-theme="hololight"]) :is(.bp-card, .card, .modal-box, .wn-sheet, .rail-card, .nf-card, [class*="-card"], [class*="sheet"], [class*="drawer"]) {
   -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
   border-color: rgba(255,255,255,.2);
