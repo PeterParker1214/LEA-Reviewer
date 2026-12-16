@@ -281,6 +281,7 @@
         (q.formula ? '<div class="qp-formula">' + esc(q.formula) + '</div>' : '') +
         (q.steps && q.steps.length ? '<ol class="qp-steps">' + q.steps.map(s => '<li>' + esc(s) + '</li>').join('') + '</ol>' : '') +
         (q.nimg ? picHtml(q.nimg, 'Show explanation picture') : '') +
+        (window.LEASeeIt ? LEASeeIt.btn(q) : '') +
         (q.ref ? '<div class="qp-ref">Source · ' + esc(q.ref) + '</div>' : '') +
       '</div>' +
       '<div class="qp-actions">' +
