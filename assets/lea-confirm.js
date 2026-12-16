@@ -46,7 +46,7 @@
     const sheet = document.createElement('div');
     sheet.style.cssText =
       'width:100%;max-width:640px;max-height:82vh;overflow-y:auto;' +
-      'background:var(--bg-panel,#0e1c28);border-top:2px solid var(--gold,#e0a83f);' +
+      'background:linear-gradient(var(--bg-panel,#0e1c28),var(--bg-panel,#0e1c28)),var(--bg-deep,#0a1218);border-top:2px solid var(--gold,#e0a83f);' +
       'border-radius:16px 16px 0 0;padding:22px 20px 26px;' +
       'box-shadow:0 -24px 60px rgba(0,0,0,0.5);';
 
