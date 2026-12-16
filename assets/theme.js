@@ -1,7 +1,7 @@
 /* LEA Reviewer — shared theme picker.
    Four themes instead of dark/light: blueprint (the original dark look),
    vellum (warm paper, which replaces light mode), lightbox, olive, concrete,
-   narra, capiz, night ink, brick, legal pad and holo (a sheen that follows
+   narra, capiz, night ink, brick, legal pad, holo and holo light (a sheen that follows
    the pointer or the phone's tilt).
 
    One localStorage key ('leaTheme') is used across every page, so the choice
@@ -14,8 +14,8 @@
    palette and light-only rules keep applying underneath the vellum tokens. */
 (function () {
   var KEY = 'leaTheme';
-  var THEMES = ['blueprint', 'vellum', 'lightbox', 'olive', 'concrete', 'narra', 'capiz', 'nightink', 'brick', 'legalpad', 'holo'];
-  var LIGHT = { vellum: true, concrete: true, capiz: true, legalpad: true };
+  var THEMES = ['blueprint', 'vellum', 'lightbox', 'olive', 'concrete', 'narra', 'capiz', 'nightink', 'brick', 'legalpad', 'holo', 'hololight'];
+  var LIGHT = { vellum: true, concrete: true, capiz: true, legalpad: true, hololight: true };
 
   function saved() {
     var v = null;
@@ -63,7 +63,7 @@
   // Holo: move the foil with the pointer, or with the phone's tilt.
   var hx = 50, hy = 50, queued = false, asked = false;
   function foil(x, y) {
-    if (current !== 'holo') return;
+    if (current !== 'holo' && current !== 'hololight') return;
     hx = Math.max(0, Math.min(100, x)); hy = Math.max(0, Math.min(100, y));
     if (queued) return; queued = true;
     requestAnimationFrame(function () {
@@ -79,7 +79,7 @@
   }, { passive: true });
   // iPhones only report tilt after the user allows it, and only from a tap.
   window.addEventListener('touchend', function () {
-    if (asked || current !== 'holo' || !window.DeviceOrientationEvent || typeof DeviceOrientationEvent.requestPermission !== 'function') return;
+    if (asked || (current !== 'holo' && current !== 'hololight') || !window.DeviceOrientationEvent || typeof DeviceOrientationEvent.requestPermission !== 'function') return;
     asked = true; DeviceOrientationEvent.requestPermission().catch(function () {});
   }, { passive: true });
 

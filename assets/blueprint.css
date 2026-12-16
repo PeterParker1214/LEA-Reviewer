@@ -829,7 +829,7 @@ html.lea-settled .lea-stagger > *, html.lea-snap .lea-stagger > * { animation: n
   --bg-panel: rgba(27,30,34,.55); --bg-panel-2: rgba(23,25,28,.6); --bg-panel-deep: rgba(16,17,19,.7);
   --panel-hover: rgba(40,44,50,.6); --line: rgba(255,255,255,.18);
 }
-:root[data-theme="holo"] body { background: transparent; }
+:root:is([data-theme="holo"], [data-theme="hololight"]) body { background: transparent; }
 :root[data-theme="holo"]::before {
   content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
   background:
@@ -840,7 +840,7 @@ html.lea-settled .lea-stagger > *, html.lea-snap .lea-stagger > * { animation: n
 }
 /* The foil: rainbow bands with dark gaps plus a fine diagonal grain, on an
    oversized layer that is shifted (not re-tiled) so no seams show. */
-:root[data-theme="holo"]::after {
+:root:is([data-theme="holo"], [data-theme="hololight"])::after {
   content: ""; position: fixed; inset: -100%; z-index: -1; pointer-events: none;
   background:
     repeating-linear-gradient(60deg, rgba(255,255,255,.035) 0 1px, transparent 1px 7px),
@@ -850,13 +850,36 @@ html.lea-settled .lea-stagger > *, html.lea-snap .lea-stagger > * { animation: n
   transform: translate(calc((var(--hx,50) - 50) * 5px), calc((var(--hy,50) - 50) * 3px));
   transition: transform .25s ease-out;
 }
-:root[data-theme="holo"] :is(.bp-card, .card, .modal-box, .wn-sheet, .rail-card, .nf-card, [class*="-card"], [class*="sheet"], [class*="drawer"]) {
+:root:is([data-theme="holo"], [data-theme="hololight"]) :is(.bp-card, .card, .modal-box, .wn-sheet, .rail-card, .nf-card, [class*="-card"], [class*="sheet"], [class*="drawer"]) {
   -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
   border-color: rgba(255,255,255,.2);
   box-shadow: inset 0 1px 0 rgba(255,255,255,.2), 0 10px 30px rgba(0,0,0,.3);
 }
 @media (prefers-reduced-motion: reduce) {
-  :root[data-theme="holo"]::after { transition: none; }
+  :root:is([data-theme="holo"], [data-theme="hololight"])::after { transition: none; }
+}
+
+/* Holo Light: the same foil on pearl-white, with frosted white glass. */
+:root[data-theme="hololight"], :root[data-theme="hololight"] body {
+  color-scheme: light;
+  --ink:#1f1c2b; --bg-deep:#f1f0f5; --bg-panel:rgba(255,255,255,.58); --bg-panel-2:rgba(250,249,253,.62); --bg-panel-deep:rgba(236,234,242,.7);
+  --gold:#9b7be8; --gold-bright:#5b3db8; --blue:#2f8fb0; --blue-bright:#1e6f8c;
+  --muted:#5f5a70; --muted-dim:#7d7890; --good:#2f7a4a; --bad:#b8355e;
+  --line:rgba(31,28,43,.14); --line-soft:rgba(31,28,43,.08); --grid-line:rgba(31,28,43,.05);
+  --panel-hover:rgba(255,255,255,.75); --clay-bright:#a0522d; --turq-bright:#1f7a6c; --sand:#6b6455;
+  --body-ink:#2c2938; --track:rgba(31,28,43,.13);
+}
+:root[data-theme="hololight"]::before {
+  content: ""; position: fixed; inset: 0; z-index: -2; pointer-events: none;
+  background:
+    radial-gradient(circle at calc(var(--hx,50) * 1%) calc(var(--hy,50) * 1%), rgba(255,255,255,.7), transparent 32%),
+    repeating-linear-gradient(0deg, rgba(31,28,43,.035) 0 1px, transparent 1px 34px),
+    repeating-linear-gradient(90deg, rgba(31,28,43,.035) 0 1px, transparent 1px 34px),
+    #f1f0f5;
+}
+:root[data-theme="hololight"] :is(.bp-card, .card, .modal-box, .wn-sheet, .rail-card, .nf-card, [class*="-card"], [class*="sheet"], [class*="drawer"]) {
+  border-color: rgba(255,255,255,.75);
+  box-shadow: inset 0 1px 0 rgba(255,255,255,.9), 0 10px 30px rgba(60,40,110,.12);
 }
 
 /* Phones inflate text they think is hard to read (iOS on rotation, Android
