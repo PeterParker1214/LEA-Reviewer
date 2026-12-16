@@ -17,15 +17,16 @@
 
   function btn(item, cls){
     var t = term(item);
+    if (t.split(' ').length > 6) return ''; // a sentence, not a thing you can picture
     if (!t || /^[\d\s.,:/%×x₱-]+(mm|m|cm|kg|kpa|psi|l|days?|in)?\.?$/i.test(t)) return ''; // nothing to picture in "1:15" or "600 mm"
     return '<button type="button" class="' + (cls || 'see-it-btn') + '" data-see-it="' + esc(t) + '">⌕ See it</button>';
   }
 
   // Same bottom sheet as assets/lea-confirm.js: gold top rule, display-font title, mono controls.
   var mono = 'var(--font-mono,"IBM Plex Mono",monospace)';
-  var css = '.see-it-btn{display:inline-flex;align-items:center;gap:7px;margin:8px 0 0;padding:7px 12px;border-radius:999px;border:1px dashed var(--gold,#e0a83f);background:transparent;color:var(--gold-bright,#f0c268);font-family:' + mono + ';font-size:11.5px;letter-spacing:.04em;cursor:pointer}' +
+  var css = '.see-it-btn{display:flex;width:fit-content;align-items:center;gap:7px;margin:8px 0 0;padding:7px 12px;border-radius:999px;border:1px dashed var(--gold,#e0a83f);background:transparent;color:var(--gold-bright,#f0c268);font-family:' + mono + ';font-size:11.5px;letter-spacing:.04em;cursor:pointer}' +
     '.see-it-btn:hover{background:color-mix(in srgb,var(--gold,#e0a83f) 12%,transparent)}' +
-    '.see-it-bg{position:fixed;inset:0;z-index:2000;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}' +
+    '.see-it-bg{position:fixed;inset:0;z-index:6000;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}' +
     '.see-it-box{width:100%;max-width:640px;max-height:86vh;overflow-y:auto;background:var(--bg-panel,#0e1c28);color:var(--ink,#eef1e9);border-top:2px solid var(--gold,#e0a83f);border-radius:16px 16px 0 0;padding:20px 20px 24px;box-shadow:0 -24px 60px rgba(0,0,0,.5);animation:seeItUp .22s ease-out}' +
     '@keyframes seeItUp{from{transform:translateY(24px);opacity:0}}@media (prefers-reduced-motion:reduce){.see-it-box{animation:none}}' +
     '.see-it-head{display:flex;align-items:baseline;gap:10px;margin:0 0 14px}' +
@@ -55,7 +56,7 @@
     close();
     bg = document.createElement('div'); bg.className = 'see-it-bg';
     bg.innerHTML = '<div class="see-it-box" role="dialog" aria-modal="true" aria-label="See it: ' + esc(q) + '">' +
-      '<div class="see-it-head"><h3>See it</h3><button type="button" class="see-it-x" data-close>Close ✕</button></div>' +
+      '<div class="see-it-head"><h3>' + esc(q) + '</h3><button type="button" class="see-it-x" data-close>Close ✕</button></div>' +
       '<form class="see-it-top"><input type="search" aria-label="Search pictures"><button type="submit">Search</button></form>' +
       '<div class="see-it-body"></div>' +
       '<div class="see-it-foot"></div></div>';
@@ -76,6 +77,7 @@
   function load(q){
     if (!q || !bg) return;
     current = q; results = []; summary = null;
+    bg.querySelector('.see-it-head h3').textContent = q;
     bg.querySelector('.see-it-body').innerHTML = '<div class="see-it-msg">Looking for pictures…</div>';
     bg.querySelector('.see-it-foot').innerHTML = 'Not here? <a href="https://www.google.com/search?udm=2&q=' + encodeURIComponent(q) + '" target="_blank" rel="noopener">Search Google instead</a>';
     var commons = 'https://commons.wikimedia.org/w/api.php?action=query&format=json&origin=*&generator=search&gsrnamespace=6&gsrlimit=12' +
@@ -107,7 +109,7 @@
 
   function render(){
     var body = bg.querySelector('.see-it-body'), h = '';
-    if (summary) h += '<p class="see-it-sum"><b>' + esc(summary.title) + '</b>' + esc(summary.text) +
+    if (summary) h += '<p class="see-it-sum"><b>' + esc(summary.title) + '.</b> ' + esc(summary.text) +
       (summary.url ? ' <a href="' + esc(summary.url) + '" target="_blank" rel="noopener">Wikipedia</a>' : '') + '</p>';
     if (results.length) h += '<div class="see-it-grid">' + results.map(function(r, i){
       return '<figure><img data-i="' + i + '" src="' + esc(r.src) + '" alt="" loading="lazy">' + credit(r) + '</figure>';
