@@ -1,6 +1,8 @@
 /* LEA Reviewer — shared theme picker.
    Four themes instead of dark/light: blueprint (the original dark look),
-   vellum (warm paper, which replaces light mode), lightbox and olive.
+   vellum (warm paper, which replaces light mode), lightbox, olive, concrete,
+   narra, capiz, night ink, brick, legal pad and holo (a sheen that follows
+   the pointer or the phone's tilt).
 
    One localStorage key ('leaTheme') is used across every page, so the choice
    made anywhere carries over everywhere else. Older saved values still work:
@@ -12,8 +14,8 @@
    palette and light-only rules keep applying underneath the vellum tokens. */
 (function () {
   var KEY = 'leaTheme';
-  var THEMES = ['blueprint', 'vellum', 'lightbox', 'olive'];
-  var LIGHT = { vellum: true };
+  var THEMES = ['blueprint', 'vellum', 'lightbox', 'olive', 'concrete', 'narra', 'capiz', 'nightink', 'brick', 'legalpad', 'holo'];
+  var LIGHT = { vellum: true, concrete: true, capiz: true, legalpad: true };
 
   function saved() {
     var v = null;
@@ -57,6 +59,29 @@
   // Runs the moment the script is parsed in <head>, before anything paints,
   // so no page flashes the wrong theme on navigation.
   try { paint(current); } catch (e) {}
+
+  // Holo: move the foil with the pointer, or with the phone's tilt.
+  var hx = 50, hy = 50, queued = false, asked = false;
+  function foil(x, y) {
+    if (current !== 'holo') return;
+    hx = Math.max(0, Math.min(100, x)); hy = Math.max(0, Math.min(100, y));
+    if (queued) return; queued = true;
+    requestAnimationFrame(function () {
+      queued = false;
+      var st = document.documentElement.style;
+      st.setProperty('--hx', hx.toFixed(1)); st.setProperty('--hy', hy.toFixed(1));
+    });
+  }
+  window.addEventListener('pointermove', function (e) { foil(e.clientX / innerWidth * 100, e.clientY / innerHeight * 100); }, { passive: true });
+  window.addEventListener('deviceorientation', function (e) {
+    if (e.gamma == null) return;
+    foil(50 + e.gamma * 1.6, 50 + (e.beta - 45) * 1.2);   // gamma: left/right tilt, beta: forward tilt (held at ~45°)
+  }, { passive: true });
+  // iPhones only report tilt after the user allows it, and only from a tap.
+  window.addEventListener('touchend', function () {
+    if (asked || current !== 'holo' || !window.DeviceOrientationEvent || typeof DeviceOrientationEvent.requestPermission !== 'function') return;
+    asked = true; DeviceOrientationEvent.requestPermission().catch(function () {});
+  }, { passive: true });
 
   window.LEATheme = { init: init, get: get, set: set, toggle: toggle, list: THEMES.slice() };
 })();

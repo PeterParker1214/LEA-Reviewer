@@ -742,6 +742,100 @@ html.lea-settled .lea-stagger > *, html.lea-snap .lea-stagger > * { animation: n
   --body-ink:#d6d9c4; --track:rgba(206,214,168,0.18);
 }
 
+/* Concrete: béton brut, board-formed grey with a terracotta accent. */
+:root[data-theme="concrete"], :root[data-theme="concrete"] body {
+  color-scheme: light;
+  --ink:#22252a; --bg-deep:#e2e0dc; --bg-panel:#f2f1ee; --bg-panel-2:#eae8e4; --bg-panel-deep:#d8d5d0;
+  --gold:#c96a42; --gold-bright:#9a4524; --blue:#55616c; --blue-bright:#3b4752;
+  --muted:#62676d; --muted-dim:#80858a; --good:#2f7a4a; --bad:#b03a2e;
+  --line:rgba(34,37,42,0.16); --line-soft:rgba(34,37,42,0.09); --grid-line:rgba(34,37,42,0.06);
+  --panel-hover:#fafaf8; --clay-bright:#9a4524; --turq-bright:#2f7468; --sand:#6d6458;
+  --body-ink:#30343a; --track:rgba(34,37,42,0.14);
+}
+
+/* Narra: dark Philippine hardwood with capiz-cream text. */
+:root[data-theme="narra"], :root[data-theme="narra"] body {
+  color-scheme: dark;
+  --ink:#f3e9da; --bg-deep:#1c130f; --bg-panel:#2a1c15; --bg-panel-2:#231811; --bg-panel-deep:#150e0a;
+  --gold:#dc9d52; --gold-bright:#efbd7c; --blue:#b98c62; --blue-bright:#e2b585;
+  --muted:#b6a38e; --muted-dim:#8f7f6c; --good:#8fc68c; --bad:#e57b5f;
+  --line:rgba(243,233,218,0.13); --line-soft:rgba(243,233,218,0.08); --grid-line:rgba(243,233,218,0.035);
+  --panel-hover:#31221a; --clay-bright:#e0a878; --turq-bright:#7fb8a4; --sand:#cdb795;
+  --body-ink:#e2d6c4; --track:rgba(243,233,218,0.15);
+}
+
+/* Capiz: pearly shell-white windows with sea-glass teal. */
+:root[data-theme="capiz"], :root[data-theme="capiz"] body {
+  color-scheme: light;
+  --ink:#1d2c2c; --bg-deep:#e9eeec; --bg-panel:#f8fbfa; --bg-panel-2:#eff4f2; --bg-panel-deep:#dfe7e4;
+  --gold:#5ea99b; --gold-bright:#25705f; --blue:#6b8fb0; --blue-bright:#3c6488;
+  --muted:#5d6d6b; --muted-dim:#7d8b89; --good:#2f7a4a; --bad:#b0473a;
+  --line:rgba(29,44,44,0.14); --line-soft:rgba(29,44,44,0.08); --grid-line:rgba(94,169,155,0.09);
+  --panel-hover:#ffffff; --clay-bright:#9a6a3e; --turq-bright:#25705f; --sand:#6b6553;
+  --body-ink:#2a3a3a; --track:rgba(29,44,44,0.13);
+}
+
+/* Night Ink: navy-black paper, cyan drafting-pen lines, high contrast. */
+:root[data-theme="nightink"], :root[data-theme="nightink"] body {
+  color-scheme: dark;
+  --ink:#f4f8ff; --bg-deep:#04060c; --bg-panel:#0b1120; --bg-panel-2:#080d19; --bg-panel-deep:#03050a;
+  --gold:#3ccfff; --gold-bright:#86e6ff; --blue:#3ccfff; --blue-bright:#94ebff;
+  --muted:#a6b4c9; --muted-dim:#7d8ba0; --good:#4fe3a2; --bad:#ff6b6b;
+  --line:rgba(134,230,255,0.22); --line-soft:rgba(134,230,255,0.12); --grid-line:rgba(60,207,255,0.07);
+  --panel-hover:#101831; --clay-bright:#ffb37a; --turq-bright:#4fe3d0; --sand:#c9d6e8;
+  --body-ink:#dde7f5; --track:rgba(134,230,255,0.18);
+}
+
+/* Brick: fired red brick and mortar, warm and bold. */
+:root[data-theme="brick"], :root[data-theme="brick"] body {
+  color-scheme: dark;
+  --ink:#fbeee9; --bg-deep:#1e0c0b; --bg-panel:#2d1311; --bg-panel-2:#25100e; --bg-panel-deep:#170807;
+  --gold:#f0604f; --gold-bright:#ff917f; --blue:#e5a07c; --blue-bright:#f4bc98;
+  --muted:#c6a49c; --muted-dim:#9b7f78; --good:#90d38b; --bad:#ffb03b;
+  --line:rgba(251,238,233,0.14); --line-soft:rgba(251,238,233,0.08); --grid-line:rgba(240,96,79,0.06);
+  --panel-hover:#361815; --clay-bright:#ff9f7a; --turq-bright:#7fc4b4; --sand:#e3c3a8;
+  --body-ink:#eedad3; --track:rgba(251,238,233,0.15);
+}
+
+/* Legal Pad: yellow ruled paper, blue lines, a red margin. */
+:root[data-theme="legalpad"], :root[data-theme="legalpad"] body {
+  color-scheme: light;
+  --ink:#24221a; --bg-deep:#efe3a8; --bg-panel:#fbf4cc; --bg-panel-2:#f5ecbd; --bg-panel-deep:#e6d894;
+  --gold:#e2b200; --gold-bright:#7a5a00; --blue:#3d6fb0; --blue-bright:#2b5996;
+  --muted:#6a6350; --muted-dim:#857d66; --good:#2f7a4a; --bad:#c0392b;
+  --line:rgba(36,34,26,0.16); --line-soft:rgba(36,34,26,0.09); --grid-line:rgba(61,111,176,0.13);
+  --panel-hover:#fffbe2; --clay-bright:#a2541f; --turq-bright:#1f7a6c; --sand:#6b5d3d;
+  --body-ink:#302d22; --track:rgba(36,34,26,0.14);
+}
+
+/* Holo: a holographic card. Colours shift as you tilt the phone or move the cursor. */
+:root[data-theme="holo"], :root[data-theme="holo"] body {
+  color-scheme: dark;
+  --ink:#f6f3ff; --bg-deep:#0c0a14; --bg-panel:#17131f; --bg-panel-2:#120f1a; --bg-panel-deep:#09070f;
+  --gold:#c9a8ff; --gold-bright:#e4d3ff; --blue:#7fe6ff; --blue-bright:#aef1ff;
+  --muted:#aba4c2; --muted-dim:#857e9c; --good:#7ef0b2; --bad:#ff7fa9;
+  --line:rgba(201,168,255,0.2); --line-soft:rgba(201,168,255,0.11); --grid-line:rgba(127,230,255,0.05);
+  --panel-hover:#1e1929; --clay-bright:#ffb3d9; --turq-bright:#7fe6d4; --sand:#d9cff0;
+  --body-ink:#e2dcf3; --track:rgba(201,168,255,0.18);
+}
+
+/* Holo sheen: a rainbow foil laid over the page. theme.js moves it with the
+   pointer or the phone's tilt through --hx / --hy (0–100). */
+:root[data-theme="holo"] body::after {
+  content: ""; position: fixed; inset: 0; z-index: 2147483000; pointer-events: none;
+  background:
+    linear-gradient(115deg, transparent 18%, rgba(255,60,200,.16) 30%, rgba(60,220,255,.18) 40%,
+      rgba(120,255,150,.14) 50%, rgba(255,230,60,.15) 60%, rgba(255,60,200,.14) 70%, transparent 82%),
+    radial-gradient(circle at calc(var(--hx,50) * 1%) calc(var(--hy,50) * 1%), rgba(255,255,255,.10), transparent 45%);
+  background-size: 260% 260%, 100% 100%;
+  background-position: calc(var(--hx,50) * 1%) calc(var(--hy,50) * 1%), 0 0;
+  mix-blend-mode: screen; opacity: .75;
+  transition: background-position .25s ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  :root[data-theme="holo"] body::after { transition: none; }
+}
+
 /* Phones inflate text they think is hard to read (iOS on rotation, Android
    Chrome's font boosting on long unwrapped lines like the online strip), so
    a line could suddenly render larger than its CSS size. Keep the sizes we set. */
