@@ -863,9 +863,9 @@ html.lea-settled .lea-stagger > *, html.lea-snap .lea-stagger > * { animation: n
    while text and lines still light up. */
 :root[data-theme="holo"]::after {
   background: repeating-linear-gradient(115deg, #a8327f 0, #5a3fc0 110px, #2a8fb0 220px, #34a874 330px, #b09a2c 440px, #b05a34 550px, #a8327f 660px);
-  opacity: .85;
+  opacity: .45;
 }
-:root[data-theme="hololight"]::after { mix-blend-mode: color-burn; opacity: .45; }
+:root[data-theme="hololight"]::after { mix-blend-mode: color-burn; opacity: .25; }
 :root:is([data-theme="holo"], [data-theme="hololight"]) :is(.bp-card, .card, .modal-box, .wn-sheet, .rail-card, .nf-card, [class*="-card"], [class*="sheet"], [class*="drawer"]) {
   -webkit-backdrop-filter: blur(16px) saturate(170%); backdrop-filter: blur(16px) saturate(170%);
   border-color: rgba(255,255,255,.2);

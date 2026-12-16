@@ -12,26 +12,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LEA Reviewer</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/sb-client.js?v=150"></script>
-<script src="assets/icons.js?v=150"></script>
-<script src="assets/countdown.js?v=150"></script>
-<script src="assets/theme.js?v=150" data-alt-class="light-mode" data-default-is="dark"></script>
-<script src="assets/nav.js?v=150"></script>
-<script src="assets/quiz-source.js?v=150"></script>
-<script src="assets/see-it.js?v=150"></script>
-<script src="assets/study.js?v=150"></script>
-<script src="assets/quiz-pop.js?v=150"></script>
-<script src="assets/avatar.js?v=150"></script>
-<script src="assets/module-progress.js?v=150"></script>
-<script src="assets/offline.js?v=150"></script>
-<script src="assets/quiz-resume.js?v=150"></script>
-<script src="assets/notifications.js?v=150"></script>
-<script src="assets/audio.js?v=150"></script>
-<script src="assets/reminders.js?v=150"></script>
-<script src="assets/whats-new.js?v=150"></script>
-<script src="assets/chat.js?v=150"></script>
-<script src="assets/messenger-model.js?v=150"></script>
-<script src="assets/messenger.js?v=150"></script>
+<script src="assets/sb-client.js?v=151"></script>
+<script src="assets/icons.js?v=151"></script>
+<script src="assets/countdown.js?v=151"></script>
+<script src="assets/theme.js?v=151" data-alt-class="light-mode" data-default-is="dark"></script>
+<script src="assets/nav.js?v=151"></script>
+<script src="assets/quiz-source.js?v=151"></script>
+<script src="assets/see-it.js?v=151"></script>
+<script src="assets/study.js?v=151"></script>
+<script src="assets/quiz-pop.js?v=151"></script>
+<script src="assets/avatar.js?v=151"></script>
+<script src="assets/module-progress.js?v=151"></script>
+<script src="assets/offline.js?v=151"></script>
+<script src="assets/quiz-resume.js?v=151"></script>
+<script src="assets/notifications.js?v=151"></script>
+<script src="assets/audio.js?v=151"></script>
+<script src="assets/reminders.js?v=151"></script>
+<script src="assets/whats-new.js?v=151"></script>
+<script src="assets/chat.js?v=151"></script>
+<script src="assets/messenger-model.js?v=151"></script>
+<script src="assets/messenger.js?v=151"></script>
 <script>
 // Coming back to Home from anywhere in the app used to flash the sign-in
 // screen for about half a second: the signed-out shell is what the document
@@ -641,8 +641,8 @@
       border-left:3px solid var(--blue-bright); padding:13px 15px; border-radius:10px; }
   }
 </style>
-<link rel="stylesheet" href="assets/blueprint.css?v=150">
-<link rel="stylesheet" href="assets/messenger.css?v=150">
+<link rel="stylesheet" href="assets/blueprint.css?v=151">
+<link rel="stylesheet" href="assets/messenger.css?v=151">
 </head>
 <body>
 <div class="wrap">
@@ -1633,7 +1633,13 @@ const SUBJECT_ICONS = {
   'architectural-design': '<path d="M3 4h18M9 4v16"/><path d="M12 20V9l9 11h-9Z"/>',
   'architectural-sites-proponents-styles': '<path d="M12 21s-6-5.6-6-10.5a6 6 0 0 1 12 0C18 15.4 12 21 12 21Z"/><path d="M9.5 12V9.5L12 8l2.5 1.5V12"/>',
   'pritzker-awardees': '<circle cx="12" cy="14.5" r="5.5"/><path d="M8.5 10 6 3h4l2 5 2-5h4l-2.5 7"/><path d="m12 12 .9 1.8 2 .3-1.4 1.4.3 2-1.8-.9-1.8.9.3-2-1.4-1.4 2-.3L12 12Z"/>',
-  'methods-of-compensation': '<ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 10v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4M5 14v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4"/>'
+  'methods-of-compensation': '<ellipse cx="12" cy="6" rx="7" ry="2.5"/><path d="M5 6v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5V6M5 10v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4M5 14v4c0 1.4 3.1 2.5 7 2.5s7-1.1 7-2.5v-4"/>',
+  // A bahay kubo on stilts.
+  'vernacular-terms': '<path d="M2.5 11.5 12 4l9.5 7.5"/><path d="M5.5 9.5V15h13V9.5M4 15h16M6.5 15v5M17.5 15v5M12 15v5M10 15v-3.5h4V15"/>',
+  // An answer sheet with shaded bubbles.
+  'past-board-exams': '<rect x="5" y="3" width="14" height="18" rx="1"/><path d="M8.5 7h7"/><circle cx="9" cy="11.5" r=".85"/><circle cx="12" cy="11.5" r=".85"/><circle cx="15" cy="11.5" r=".85" fill="currentColor"/><circle cx="9" cy="16" r=".85" fill="currentColor"/><circle cx="12" cy="16" r=".85"/><circle cx="15" cy="16" r=".85"/>',
+  // A stack of sets, the top one checked.
+  'practice-sets': '<rect x="4" y="7.5" width="12.5" height="12.5" rx="1"/><path d="M7.5 4h11.5a1 1 0 0 1 1 1v11.5"/><path d="m7 13.8 2.3 2.3 4-4.6"/>'
 };
 // Daily Drill's target, drawn with the same stroke as the subject icons.
 const DRILL_ICON = '<span class="dc-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/><path d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3"/></svg></span>';
