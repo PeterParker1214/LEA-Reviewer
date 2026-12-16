@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Run — LEA Reviewer</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/sb-client.js?v=143"></script>
+<script src="assets/sb-client.js?v=144"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Architects+Daughter&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -172,6 +172,31 @@
   .opt{ text-align:left; color:var(--ink); font-family:var(--font-body); cursor:pointer;
     transition:border-color .12s ease, scale 160ms var(--ease-out); }
   .opt.locked{ cursor:default; }
+
+  /* ===== study techniques (assets/study.js) ===== */
+  .conf-row{ display:flex; align-items:center; gap:8px; margin-top:12px; flex-wrap:wrap; animation:q-opt-in 260ms var(--ease-out) both; }
+  .conf-row > span{ font-family:var(--font-mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-right:2px; }
+  .conf-row button{ flex:1; min-width:72px; font-family:var(--font-mono); font-size:12px; letter-spacing:.04em; text-transform:uppercase;
+    padding:11px 8px; border-radius:8px; border:1px solid var(--line); background:var(--bg-panel); color:var(--ink); cursor:pointer; }
+  .conf-row button:hover{ border-color:var(--gold); }
+  .conf-row button[data-conf="sure"]{ border-color:color-mix(in srgb, var(--gold) 55%, var(--line)); }
+  .recall-box{ margin:4px 0 0; }
+  .recall-box label{ display:block; font-family:var(--font-mono); font-size:11px; letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:6px; }
+  .recall-row{ display:flex; gap:8px; }
+  .recall-row input{ flex:1; min-width:0; height:44px; box-sizing:border-box; border-radius:8px; border:1px solid var(--line);
+    background:var(--bg-panel-2); color:var(--ink); font:inherit; font-size:15px; padding:0 12px; }
+  .recall-row input:focus{ outline:none; border-color:var(--gold); }
+  .recall-row button{ height:44px; padding:0 16px; border-radius:8px; border:1px solid var(--gold); background:var(--gold); color:#1a1206;
+    font-family:var(--font-mono); font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; cursor:pointer; }
+  .recall-skip{ display:block; margin:10px 0 0; padding:4px 0; background:none; border:none; color:var(--muted); font-family:var(--font-mono);
+    font-size:11.5px; letter-spacing:.04em; text-decoration:underline; text-underline-offset:3px; cursor:pointer; }
+  .recall-said{ font-size:13px; color:var(--muted); margin:0 0 10px; }
+  .recall-said b{ color:var(--ink); }
+  .recall-said .ok{ color:var(--good); font-weight:600; } .recall-said .no{ color:var(--bad); font-weight:600; }
+  .study-note{ font-size:12.5px; line-height:1.5; color:var(--muted); border-left:2px solid var(--blue-bright); padding:4px 0 4px 10px; margin:0 0 12px; }
+  .explain .verdict-note{ font-size:12.5px; line-height:1.5; color:var(--muted); margin:-2px 0 10px; }
+  .explain.wrong.first{ border-left-color:var(--blue-bright); }
+  .explain.wrong.first .verdict{ color:var(--blue-bright); }
 
   /* ===== explanation panel ===== */
   .explain .verdict{ font-family:var(--font-display); font-weight:700; font-size:19px; text-transform:uppercase; margin-bottom:6px; }
@@ -642,20 +667,21 @@
   .footer-btn.next{ box-shadow:0 8px 16px -10px rgba(0,0,0,.6), inset 0 1px 0 color-mix(in srgb, #fff 35%, transparent); }
   .footer-btn.skip{ background:none; border:1px solid var(--line); color:var(--muted); flex:0 0 32%; }
 </style>
-<link rel="stylesheet" href="assets/blueprint.css?v=143">
-<script src="assets/lea-confirm.js?v=143"></script>
-<script src="assets/quiz-source.js?v=143"></script>
-<script src="assets/see-it.js?v=143"></script>
-<script src="assets/duel.js?v=143"></script>
-<script src="assets/etymology.js?v=143"></script>
-<script src="assets/module-progress.js?v=143"></script>
-<script src="assets/offline.js?v=143"></script>
-<script src="assets/presence.js?v=143"></script>
+<link rel="stylesheet" href="assets/blueprint.css?v=144">
+<script src="assets/lea-confirm.js?v=144"></script>
+<script src="assets/quiz-source.js?v=144"></script>
+<script src="assets/see-it.js?v=144"></script>
+<script src="assets/study.js?v=144"></script>
+<script src="assets/duel.js?v=144"></script>
+<script src="assets/etymology.js?v=144"></script>
+<script src="assets/module-progress.js?v=144"></script>
+<script src="assets/offline.js?v=144"></script>
+<script src="assets/presence.js?v=144"></script>
 <script>if(window.LEAPresence) LEAPresence.init({});</script>
-<script src="assets/quiz-resume.js?v=143"></script>
-<script src="assets/theme.js?v=143" data-alt-class="light-mode" data-default-is="dark"></script>
-<script src="assets/nav.js?v=143"></script>
-<script src="assets/audio.js?v=143"></script>
+<script src="assets/quiz-resume.js?v=144"></script>
+<script src="assets/theme.js?v=144" data-alt-class="light-mode" data-default-is="dark"></script>
+<script src="assets/nav.js?v=144"></script>
+<script src="assets/audio.js?v=144"></script>
 </head>
 <body>
 <!-- The rail is a sibling of #pageBody, not a child: every render replaces
@@ -900,6 +926,120 @@ let reportTargetSubjectId = null;
 let reportTargetModuleId = null;
 
 // ---- Exam-mode state ----
+// ================= Study techniques (assets/study.js) =================
+// "How sure?" after picking, "type it first" before the choices, and the
+// verdict wording that goes with them. Shared by the module run and the
+// cross-subject runs; the exam modes stay plain.
+let pick = null;          // { pos, idx }: a chosen option waiting for "How sure?"
+let recallTyped = [];     // per position: what was typed before the choices showed
+let firstTryRun = false;  // single-module run on a module never finished before
+function studyOn(name){ return !!(window.LEAStudy && LEAStudy.settings()[name]); }
+function asksConfidence(){ return studyOn('confidence') && multiKind !== 'duel'; }
+
+function optsHtmlFor(item, perm, logged){
+  let html = '';
+  perm.forEach((origIdx, displayI) => {
+    const text = optionText(item, origIdx, perm);
+    let cls = 'opt';
+    const markup = '<span class="letter">' + letter(displayI) + '</span><span>' + escapeHtml(text) + '</span>';
+    if(logged && !logged.skipped){
+      cls += ' locked';
+      if(origIdx === item.c) cls += ' correct';
+      else if(origIdx === logged.selected) cls += ' incorrect chosen-tag';
+      else cls += ' dim';
+    } else if(logged && logged.skipped){
+      cls += ' locked dim';
+    }
+    html += '<button class="' + cls + '" data-idx="' + origIdx + '"' + (logged ? ' disabled' : '') + '>' + markup + '</button>';
+  });
+  return html;
+}
+
+// Options plus whatever comes with them: the recall box (options hidden until
+// it's answered), what was typed, and the first-time note.
+function answerAreaHtml(item, perm, logged, firstTry){
+  const recallNow = !logged && studyOn('recall') && recallTyped[pos] === undefined && LEAStudy.recallable(item);
+  const typed = recallTyped[pos];
+  let h = '';
+  if(firstTry && !logged && pos === 0) h += '<div class="study-note">First time here: guess freely. Trying before you know the answer helps it stick.</div>';
+  if(!logged && multiKind === 'drill-mix' && pos === 0) h += '<div class="study-note">Mixed on purpose: switching between topics feels harder, but it sticks better than one topic at a time.</div>';
+  if(recallNow){
+    h += '<form class="recall-box" id="recallForm">' +
+      '<label for="recallInput">Type your answer first</label>' +
+      '<div class="recall-row"><input id="recallInput" autocomplete="off" autocapitalize="off" placeholder="Your answer…"><button type="submit">Check</button></div>' +
+      '<button type="button" class="recall-skip" id="recallSkip">I don’t know, show the choices</button></form>';
+  }
+  h += '<div class="recall-said' + (typed ? '' : ' hidden') + '" id="recallSaid">' + recallSaidHtml(item, typed, logged) + '</div>';
+  h += '<div class="options' + (recallNow ? ' hidden' : '') + '">' + optsHtmlFor(item, perm, logged) + '</div>';
+  return h;
+}
+function recallSaidHtml(item, typed, logged){
+  if(!typed) return '';
+  let tail = '';
+  if(logged && !logged.skipped) tail = LEAStudy.matches(typed, item.o[item.c]) ? ' <span class="ok">✓ you recalled it</span>' : ' <span class="no">✗ not quite</span>';
+  return 'You wrote: <b>' + escapeHtml(typed) + '</b>' + tail;
+}
+
+const CONF_ROW = '<div class="conf-row" role="group" aria-label="How sure are you?"><span>How sure?</span>' +
+  '<button type="button" data-conf="guess">Guess</button><button type="button" data-conf="unsure">Unsure</button><button type="button" data-conf="sure">Sure</button></div>';
+
+// Clicks on the options, "How sure?" and the recall box. Works in the page
+// as drawn, so picking or typing doesn't redraw (and re-animate) the card.
+function wireAnswering(slot, item, commit){
+  slot.querySelectorAll('.opt[data-idx]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const idx = parseInt(btn.getAttribute('data-idx'), 10);
+      if(!asksConfidence()) return commit(item, idx, null);
+      pick = { pos, idx };
+      slot.querySelectorAll('.opt[data-idx]').forEach(b => b.classList.toggle('chosen-tag', b === btn));
+      if(!slot.querySelector('.conf-row')){
+        slot.querySelector('.options').insertAdjacentHTML('afterend', CONF_ROW);
+        slot.querySelectorAll('.conf-row [data-conf]').forEach(c => c.addEventListener('click', () => {
+          if(!pick || pick.pos !== pos) return;
+          const chosen = pick.idx; pick = null;
+          commit(item, chosen, c.getAttribute('data-conf'));
+        }));
+      }
+    });
+  });
+  const form = slot.querySelector('#recallForm');
+  if(form){
+    const reveal = typed => {
+      recallTyped[pos] = typed;
+      form.remove();
+      slot.querySelector('.options').classList.remove('hidden');
+      const said = slot.querySelector('#recallSaid');
+      said.innerHTML = recallSaidHtml(item, typed, null);
+      said.classList.toggle('hidden', !typed);
+    };
+    form.addEventListener('submit', e => { e.preventDefault(); reveal(form.querySelector('input').value.trim()); });
+    form.querySelector('#recallSkip').addEventListener('click', () => reveal(''));
+    setTimeout(() => { const i = form.querySelector('input'); if(i && matchMedia('(pointer:fine)').matches) i.focus(); }, 50);
+  }
+}
+
+// Verdict line for an answered question.
+const VERDICTS = {
+  correct:    ['right', 'Correct', ''],
+  lucky:      ['right', 'Lucky guess', 'Right, but you guessed, so it isn’t counted as mastered yet. It will come back.'],
+  surewrong:  ['wrong', 'Confidently wrong', 'Confident mistakes are the easiest to fix once you’ve seen the answer. It’s saved for your Daily Drill.'],
+  firstguess: ['wrong first', 'First guess', 'First time seeing this one. A wrong guess now helps the right answer stick.'],
+  missed:     ['wrong', 'Missed', '']
+};
+function verdictFor(logged, firstTry){
+  const v = VERDICTS[LEAStudy.outcome(logged.isCorrect, logged.conf || null, firstTry).verdict];
+  return { cls: v[0], text: v[1], note: v[2] ? '<div class="verdict-note">' + v[2] + '</div>' : '' };
+}
+
+// Applies one answer's outcome to progress: mastery, and the "sure but wrong" list.
+function recordStudyOutcome(subjectId, moduleId, qIndex, isCorrect, conf, firstTry){
+  const o = LEAStudy.outcome(isCorrect, conf, firstTry);
+  if(o.master) LEAProgress.markMastered(subjectId, moduleId, qIndex);
+  const p = LEAProgress.load(subjectId, moduleId);
+  if(LEAStudy.applySureWrong(p, qIndex, o)) LEAProgress.save(subjectId, moduleId, p);
+  return o;
+}
+
 const EXAM_MS_PER_ITEM = (5 * 60 * 60 * 1000) / 200; // 90s/item — the real 200-item/5h exam's pace, scaled to any module size
 let examLengthChoice = null; // 'full' | 'sim50'
 let examEndAt = 0;
@@ -953,7 +1093,7 @@ async function boot(){
   const params = new URLSearchParams(window.location.search);
   const subjectId = params.get('s');
   const moduleId = params.get('m');
-  const drillParams = { topic: params.get('topic'), scope: params.get('scope'), q: params.get('q'), filter: params.get('filter'), duel: params.get('duel') };
+  const drillParams = { topic: params.get('topic'), scope: params.get('scope'), q: params.get('q'), filter: params.get('filter'), duel: params.get('duel'), mix: params.get('mix') };
   MODE = params.get('mode') || 'study';
   const body = document.getElementById('pageBody');
 
@@ -1001,6 +1141,7 @@ async function boot(){
   showModuleColour();
 
   const p = LEAProgress.load(SUBJECT.id, MODULE.id);
+  firstTryRun = MODE === 'study' && !(p.attempts > 0);
   flaggedSet = new Set(p.flagged || []);
   notes = Object.assign({}, p.notes || {});
 
@@ -1515,6 +1656,7 @@ function retakeMisses(){
   examSubmitted = false;
   order = shuffleArr(missed);
   answersLog = new Array(order.length).fill(null);
+  pick = null; recallTyped = []; firstTryRun = false;
   pos = 0; frontier = 0;
   captureMasteredAtStart();
   renderRun();
@@ -1672,29 +1814,12 @@ function renderCard(){
   const logged = answersLog[pos];
   const perm = getOptOrder(pos);
 
-  let optsHtml = '';
-  perm.forEach((origIdx, displayI) => {
-    const text = optionText(item, origIdx, perm);
-    let cls = 'opt';
-    let markup = '<span class="letter">' + letter(displayI) + '</span><span>' + escapeHtml(text) + '</span>';
-    if(logged && !logged.skipped){
-      cls += ' locked';
-      if(origIdx === item.c) cls += ' correct';
-      else if(origIdx === logged.selected) cls += ' incorrect chosen-tag';
-      else cls += ' dim';
-    } else if(logged && logged.skipped){
-      cls += ' locked dim';
-    }
-    optsHtml += '<button class="' + cls + '" data-idx="' + origIdx + '"' + (logged ? ' disabled' : '') + '>' + markup + '</button>';
-  });
-
   let imgHtml = '';
   if(item.img){ imgHtml = '<div class="qimg-wrap" style="display:flex;"><img src="' + escapeHtml(item.img) + '" alt="Figure for this question"><span class="qimg-hint">Tap to zoom</span></div>'; }
 
   let explainHtml = '';
   if(logged && !logged.skipped){
-    const verdictClass = logged.isCorrect ? 'right' : 'wrong';
-    const verdictText = logged.isCorrect ? 'Correct' : 'Missed';
+    const vd = verdictFor(logged, firstTryRun);
     const hasSteps = !!(item.formula || (item.steps && item.steps.length));
     const stepsHtml = hasSteps
       ? '<div id="stepsBlock" class="hidden">' +
@@ -1706,8 +1831,8 @@ function renderCard(){
     const isFlagged = flaggedSet.has(qIndex);
     const noteVal = notes[qIndex] || '';
     explainHtml =
-      '<div class="explain ' + verdictClass + '">' +
-        '<div class="verdict">' + verdictText + '</div>' +
+      '<div class="explain ' + vd.cls + '">' +
+        '<div class="verdict">' + vd.text + '</div>' + vd.note +
         '<div class="q-stat hidden" id="qStat"></div>' +
         '<div class="reason">' + escapeHtml(item.o[item.c]) + '.' + (item.n ? ' ' + escapeHtml(item.n) : '') + '</div>' +
         explainImgHtml(item) +
@@ -1731,7 +1856,7 @@ function renderCard(){
         '<span class="page-no">No. ' + (pos + 1) + '<small> / ' + order.length + '</small></span></div>' +
       scenarioHtml(item) +
       '<div class="q-body"><p class="qtext">' + escapeHtml(item.q) + speakBtnHtml() + '</p>' + imgHtml + '</div>' +
-      '<div class="options">' + optsHtml + '</div>' +
+      answerAreaHtml(item, perm, logged, firstTryRun) +
       explainHtml +
     '</div>';
 
@@ -1744,9 +1869,7 @@ function renderCard(){
 }
 
 function wireCard(item){
-  document.querySelectorAll('.opt[data-idx]').forEach(btn => {
-    btn.addEventListener('click', () => selectAnswer(item, parseInt(btn.getAttribute('data-idx'), 10)));
-  });
+  wireAnswering(document.getElementById('cardSlot'), item, selectAnswer);
   const stepsChip = document.getElementById('stepsChip');
   if(stepsChip) stepsChip.addEventListener('click', () => {
     const block = document.getElementById('stepsBlock');
@@ -1770,12 +1893,13 @@ function wireCard(item){
   if(drillChip) drillChip.addEventListener('click', () => toggleFlag());
 }
 
-function selectAnswer(item, origIdx){
+function selectAnswer(item, origIdx, conf){
   if(answersLog[pos]) return;
   const isCorrect = origIdx === item.c;
-  answersLog[pos] = { selected: origIdx, isCorrect };
+  answersLog[pos] = conf ? { selected: origIdx, isCorrect, conf } : { selected: origIdx, isCorrect };
   LEAAudio.playSfx(isCorrect ? 'correct' : 'wrong');
-  if(isCorrect){ noteMastered(order[pos]); LEAProgress.markMastered(SUBJECT.id, MODULE.id, order[pos]); }
+  const o = recordStudyOutcome(SUBJECT.id, MODULE.id, order[pos], isCorrect, conf || null, firstTryRun);
+  if(o.master) noteMastered(order[pos]);
   if(pos === frontier && frontier < order.length - 1) frontier = pos + 1;
   else if(pos === frontier) frontier = pos;
   saveResumeState();
@@ -2314,12 +2438,13 @@ async function buildQuestionIndex(subjects, onProgress){
     const p = LEAProgress.load(subject.id, mod.id);
     const masteredSet = new Set(p.mastered || []);
     const flagSet = new Set(p.flagged || []);
+    const sureSet = new Set(p.sureWrong || []);
     arr.forEach((q, qIndex) => {
       if(q.hidden) return; // admin-hidden — keeps its slot, just never served
       cells.push({
         subjectId: subject.id, subjectName: subject.name, moduleId: mod.id, moduleTitle: mod.title,
         moduleAttempts: p.attempts || 0, qIndex, q, s: q.s || mod.title,
-        mastered: masteredSet.has(qIndex), flagged: flagSet.has(qIndex)
+        mastered: masteredSet.has(qIndex), flagged: flagSet.has(qIndex), sureWrong: sureSet.has(qIndex)
       });
     });
   });
@@ -2346,22 +2471,27 @@ async function buildQuestionIndex(subjects, onProgress){
 const DRILL_SIZE = 20;
 const DRILL_REVISIT_SHARE = 0.7;   // 14 of 20
 
+// Questions you were sure about and still got wrong lead the drill (up to
+// DRILL_SURE of them): confident errors are the ones that come back.
+const DRILL_SURE = 6;
 function buildDailyDrillPool(index){
-  const unmastered = index.filter(c => !c.mastered);
+  const sure = shuffleArr(index.filter(c => c.sureWrong)).slice(0, DRILL_SURE);
+  const size = DRILL_SIZE - sure.length;
+  const unmastered = index.filter(c => !c.mastered && !c.sureWrong);
   const revisit = shuffleArr(unmastered.filter(c => c.moduleAttempts > 0));
   const fresh = shuffleArr(unmastered.filter(c => c.moduleAttempts === 0));
 
-  const wantRevisit = Math.round(DRILL_SIZE * DRILL_REVISIT_SHARE);
+  const wantRevisit = Math.round(size * DRILL_REVISIT_SHARE);
   const takeRevisit = Math.min(revisit.length, wantRevisit);
-  const takeFresh = Math.min(fresh.length, DRILL_SIZE - takeRevisit);
+  const takeFresh = Math.min(fresh.length, size - takeRevisit);
   const pool = revisit.slice(0, takeRevisit).concat(fresh.slice(0, takeFresh));
 
   // Whichever side was short, top up from the other so the drill is full.
-  if(pool.length < DRILL_SIZE){
+  if(pool.length < size){
     const rest = revisit.slice(takeRevisit).concat(fresh.slice(takeFresh));
-    pool.push(...rest.slice(0, DRILL_SIZE - pool.length));
+    pool.push(...rest.slice(0, size - pool.length));
   }
-  return shuffleArr(pool);
+  return shuffleArr(sure.concat(pool));
 }
 
 function buildMockExamPool(index, count){
@@ -2535,7 +2665,7 @@ async function bootMulti(subjects, drillParams){
     return;
   }
 
-  const index = await buildQuestionIndex(subjects, buildingProgress);
+  const index = await buildQuestionIndex(drillParams.mix ? subjects.filter(s => s.id === drillParams.mix) : subjects, buildingProgress);
 
   if(MODE === 'daily-drill'){
     pool = buildDailyDrillPool(index);
@@ -2566,6 +2696,20 @@ async function bootMulti(subjects, drillParams){
       pool = buildFlaggedDrillPool(index);
       if(pool.length === 0){
         body.innerHTML = '<div class="state-card">Nothing flagged right now.<br><br><a href="saved.html" style="color:var(--gold-bright);">&larr; Saved</a></div>';
+        return;
+      }
+    } else if(drillParams.scope === 'surewrong'){
+      drillKind = 'drill-sure';
+      pool = shuffleArr(index.filter(c => c.sureWrong));
+      if(pool.length === 0){
+        body.innerHTML = '<div class="state-card">No confident mistakes waiting. Nice.<br><br><a href="saved.html" style="color:var(--gold-bright);">&larr; Saved</a></div>';
+        return;
+      }
+    } else if(drillParams.mix){
+      drillKind = 'drill-mix';
+      pool = LEAStudy.mixPool(index, drillParams.mix, DRILL_SIZE);
+      if(pool.length === 0){
+        body.innerHTML = '<div class="state-card">No questions to mix in this subject yet.<br><br><a href="index.html" style="color:var(--gold-bright);">&larr; Home</a></div>';
         return;
       }
     } else if(drillParams.q){
@@ -2605,7 +2749,7 @@ function multiNewlyMasteredCount(){
   if(!Array.isArray(pool) || !Array.isArray(answersLog)) return null;
   let gained = 0;
   answersLog.forEach((a, p) => {
-    if(!a || a.skipped || !a.isCorrect) return;
+    if(!a || a.skipped || !a.isCorrect || a.conf === 'guess') return;
     const cell = pool[p];
     if(cell && !cell.mastered) gained++;
   });
@@ -2616,6 +2760,7 @@ function startMultiRun(kind){
   multiKind = kind;
   captureMultiMasteredAtStart();
   answersLog = new Array(pool.length).fill(null);
+  pick = null; recallTyped = [];
   pos = 0; frontier = 0;
   renderMultiRun();
 }
@@ -2654,6 +2799,8 @@ const MULTI_KIND_LABELS = {
   'drill-topic': 'Topic Drill',
   'drill-flagged': 'Flagged',
   'drill-search': 'Search',
+  'drill-sure': 'Sure but wrong',
+  'drill-mix': 'Mixed Review',
   'duel': 'Duel'
 };
 
@@ -2738,32 +2885,15 @@ function renderMultiCard(){
   const logged = answersLog[pos];
   const perm = getOptOrder(pos, item);
 
-  let optsHtml = '';
-  perm.forEach((origIdx, displayI) => {
-    const text = optionText(item, origIdx, perm);
-    let cls = 'opt';
-    const markup = '<span class="letter">' + letter(displayI) + '</span><span>' + escapeHtml(text) + '</span>';
-    if(logged && !logged.skipped){
-      cls += ' locked';
-      if(origIdx === item.c) cls += ' correct';
-      else if(origIdx === logged.selected) cls += ' incorrect chosen-tag';
-      else cls += ' dim';
-    } else if(logged && logged.skipped){
-      cls += ' locked dim';
-    }
-    optsHtml += '<button class="' + cls + '" data-idx="' + origIdx + '"' + (logged ? ' disabled' : '') + '>' + markup + '</button>';
-  });
-
   let imgHtml = '';
   if(item.img){ imgHtml = '<div class="qimg-wrap" style="display:flex;"><img src="' + escapeHtml(item.img) + '" alt="Figure for this question"><span class="qimg-hint">Tap to zoom</span></div>'; }
 
   let explainHtml = '';
   if(logged && !logged.skipped){
-    const verdictClass = logged.isCorrect ? 'right' : 'wrong';
-    const verdictText = logged.isCorrect ? 'Correct' : 'Missed';
+    const vd = verdictFor(logged, cell.moduleAttempts === 0);
     explainHtml =
-      '<div class="explain ' + verdictClass + '">' +
-        '<div class="verdict">' + verdictText + '</div>' +
+      '<div class="explain ' + vd.cls + '">' +
+        '<div class="verdict">' + vd.text + '</div>' + vd.note +
         '<div class="q-stat hidden" id="qStat"></div>' +
         '<div class="reason">' + escapeHtml(item.o[item.c]) + '.' + (item.n ? ' ' + escapeHtml(item.n) : '') + '</div>' +
         explainImgHtml(item) +
@@ -2780,13 +2910,11 @@ function renderMultiCard(){
       '<span class="clock-chip">' + escapeHtml(cell.moduleTitle) + '</span>' +
       scenarioHtml(item) +
       '<div class="q-body"><p class="qtext">' + escapeHtml(item.q) + speakBtnHtml() + '</p>' + imgHtml + '</div>' +
-      '<div class="options">' + optsHtml + '</div>' +
+      answerAreaHtml(item, perm, logged, false) +
       explainHtml +
     '</div>';
 
-  slot.querySelectorAll('.opt[data-idx]').forEach(btn => {
-    btn.addEventListener('click', () => selectMultiAnswer(item, parseInt(btn.getAttribute('data-idx'), 10)));
-  });
+  wireAnswering(slot, item, selectMultiAnswer);
   if(window.LEAEtymology) LEAEtymology.decorate(slot, cell.subjectId);
   if(logged && !logged.skipped){
     const cellAtCall = cell;
@@ -2794,12 +2922,12 @@ function renderMultiCard(){
   }
 }
 
-function selectMultiAnswer(item, origIdx){
+function selectMultiAnswer(item, origIdx, conf){
   if(answersLog[pos]) return;
   const cell = pool[pos];
   const isCorrect = origIdx === item.c;
-  answersLog[pos] = { selected: origIdx, isCorrect };
-  if(isCorrect) LEAProgress.markMastered(cell.subjectId, cell.moduleId, cell.qIndex);
+  answersLog[pos] = conf ? { selected: origIdx, isCorrect, conf } : { selected: origIdx, isCorrect };
+  recordStudyOutcome(cell.subjectId, cell.moduleId, cell.qIndex, isCorrect, conf || null, cell.moduleAttempts === 0);
   if(pos === frontier && frontier < pool.length - 1) frontier = pos + 1;
   logQuestionAnswer(cell.subjectId + '/' + cell.moduleId + '/' + cell.qIndex, origIdx, isCorrect);
   renderMultiRun();

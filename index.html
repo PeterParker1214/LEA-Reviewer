@@ -12,25 +12,26 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>LEA Reviewer</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/sb-client.js?v=143"></script>
-<script src="assets/icons.js?v=143"></script>
-<script src="assets/countdown.js?v=143"></script>
-<script src="assets/theme.js?v=143" data-alt-class="light-mode" data-default-is="dark"></script>
-<script src="assets/nav.js?v=143"></script>
-<script src="assets/quiz-source.js?v=143"></script>
-<script src="assets/see-it.js?v=143"></script>
-<script src="assets/quiz-pop.js?v=143"></script>
-<script src="assets/avatar.js?v=143"></script>
-<script src="assets/module-progress.js?v=143"></script>
-<script src="assets/offline.js?v=143"></script>
-<script src="assets/quiz-resume.js?v=143"></script>
-<script src="assets/notifications.js?v=143"></script>
-<script src="assets/audio.js?v=143"></script>
-<script src="assets/reminders.js?v=143"></script>
-<script src="assets/whats-new.js?v=143"></script>
-<script src="assets/chat.js?v=143"></script>
-<script src="assets/messenger-model.js?v=143"></script>
-<script src="assets/messenger.js?v=143"></script>
+<script src="assets/sb-client.js?v=144"></script>
+<script src="assets/icons.js?v=144"></script>
+<script src="assets/countdown.js?v=144"></script>
+<script src="assets/theme.js?v=144" data-alt-class="light-mode" data-default-is="dark"></script>
+<script src="assets/nav.js?v=144"></script>
+<script src="assets/quiz-source.js?v=144"></script>
+<script src="assets/see-it.js?v=144"></script>
+<script src="assets/study.js?v=144"></script>
+<script src="assets/quiz-pop.js?v=144"></script>
+<script src="assets/avatar.js?v=144"></script>
+<script src="assets/module-progress.js?v=144"></script>
+<script src="assets/offline.js?v=144"></script>
+<script src="assets/quiz-resume.js?v=144"></script>
+<script src="assets/notifications.js?v=144"></script>
+<script src="assets/audio.js?v=144"></script>
+<script src="assets/reminders.js?v=144"></script>
+<script src="assets/whats-new.js?v=144"></script>
+<script src="assets/chat.js?v=144"></script>
+<script src="assets/messenger-model.js?v=144"></script>
+<script src="assets/messenger.js?v=144"></script>
 <script>
 // Coming back to Home from anywhere in the app used to flash the sign-in
 // screen for about half a second: the signed-out shell is what the document
@@ -625,8 +626,8 @@
       border-left:3px solid var(--blue-bright); padding:13px 15px; border-radius:10px; }
   }
 </style>
-<link rel="stylesheet" href="assets/blueprint.css?v=143">
-<link rel="stylesheet" href="assets/messenger.css?v=143">
+<link rel="stylesheet" href="assets/blueprint.css?v=144">
+<link rel="stylesheet" href="assets/messenger.css?v=144">
 </head>
 <body>
 <div class="wrap">
@@ -1187,6 +1188,13 @@ function openAccountSheet(){
       '<button class="sfx-mute" id="sfxMuteBtn" type="button" aria-pressed="false">Mute</button></div>' +
       '<label class="sfx-volume"><span class="sr-only">SFX volume</span><input id="sfxVolume" type="range" min="0" max="100" step="1" value="70" aria-label="SFX volume"><output id="sfxVolumeOut">70%</output></label>' +
     '</div>' +
+    // Study techniques (assets/study.js), both read by the quiz runner.
+    '<div class="account-sfx study-opts">' +
+      '<div class="account-sfx-head"><div><div class="ar-label">Ask how sure I am</div><div class="ar-sub">After picking, tap Guess, Unsure or Sure. Confident misses come back first.</div></div>' +
+      '<button class="sfx-mute" type="button" data-study="confidence" aria-pressed="false">On</button></div>' +
+      '<div class="account-sfx-head" style="margin-top:12px;"><div><div class="ar-label">Type my answer first</div><div class="ar-sub">Recall it before the choices show. Harder, and it sticks better.</div></div>' +
+      '<button class="sfx-mute" type="button" data-study="recall" aria-pressed="false">Off</button></div>' +
+    '</div>' +
     // Appearance lives here rather than as a floating button over the page:
     // it's a set-once preference, and the sheet is where the other ones are.
     '<div class="account-row theme-row"><div><div class="ar-label">Theme</div><div class="ar-sub" id="themeRowSub"></div></div></div>' +
@@ -1238,6 +1246,12 @@ function openAccountSheet(){
   sfxVolume.addEventListener('input', () => {
     if(window.LEAAudio) LEAAudio.setSfxVolume(Number(sfxVolume.value) / 100);
     paintSfx();
+  });
+  body.querySelectorAll('[data-study]').forEach(btn => {
+    const name = btn.dataset.study;
+    const paint = () => { const on = !!(window.LEAStudy && LEAStudy.settings()[name]); btn.textContent = on ? 'On' : 'Off'; btn.setAttribute('aria-pressed', String(on)); btn.style.color = on ? 'var(--good)' : ''; };
+    paint();
+    btn.addEventListener('click', () => { if(window.LEAStudy){ LEAStudy.setSetting(name, !LEAStudy.settings()[name]); paint(); } });
   });
   sfxMuteBtn.addEventListener('click', () => {
     if(window.LEAAudio) LEAAudio.toggleMute();

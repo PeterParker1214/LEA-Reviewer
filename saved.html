@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Saved — LEA Reviewer</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/sb-client.js?v=143"></script>
+<script src="assets/sb-client.js?v=144"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Architects+Daughter&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -97,13 +97,13 @@
     border-radius:8px; cursor:pointer; display:flex; align-items:center; justify-content:center; line-height:1;
   }
 </style>
-<link rel="stylesheet" href="assets/blueprint.css?v=143">
-<script src="assets/theme.js?v=143" data-alt-class="light-mode" data-default-is="dark"></script>
-<script src="assets/nav.js?v=143"></script>
-<script src="assets/quiz-source.js?v=143"></script>
-<script src="assets/module-progress.js?v=143"></script>
-<script src="assets/offline.js?v=143"></script>
-<script src="assets/presence.js?v=143"></script>
+<link rel="stylesheet" href="assets/blueprint.css?v=144">
+<script src="assets/theme.js?v=144" data-alt-class="light-mode" data-default-is="dark"></script>
+<script src="assets/nav.js?v=144"></script>
+<script src="assets/quiz-source.js?v=144"></script>
+<script src="assets/module-progress.js?v=144"></script>
+<script src="assets/offline.js?v=144"></script>
+<script src="assets/presence.js?v=144"></script>
 <script>if(window.LEAPresence) LEAPresence.init({});</script>
 </head>
 <body>
@@ -144,7 +144,8 @@ async function buildSavedIndex(){
       const p = LEAProgress.load(subject.id, mod.id);
       const flagged = p.flagged || [];
       const notes = p.notes || {};
-      if(flagged.length === 0 && Object.keys(notes).length === 0) continue;
+      const sure = p.sureWrong || [];
+      if(flagged.length === 0 && Object.keys(notes).length === 0 && sure.length === 0) continue;
 
       // Anything you flagged is worth showing back, whatever format the
       // module happens to be stored as — see assets/quiz-source.js.
@@ -152,12 +153,13 @@ async function buildSavedIndex(){
       if(!arr) continue;
 
       const flagSet = new Set(flagged);
-      const qIndexes = new Set([...flagged.map(Number), ...Object.keys(notes).map(Number)]);
+      const sureSet = new Set(sure);
+      const qIndexes = new Set([...flagged.map(Number), ...Object.keys(notes).map(Number), ...sure.map(Number)]);
       qIndexes.forEach(qIndex => {
         if(!arr[qIndex] || arr[qIndex].hidden) return;
         cells.push({
           subjectId: subject.id, subjectName: subject.name, moduleId: mod.id, moduleTitle: mod.title, qIndex,
-          text: arr[qIndex].q || '', flagged: flagSet.has(qIndex), note: notes[qIndex] || ''
+          text: arr[qIndex].q || '', flagged: flagSet.has(qIndex), note: notes[qIndex] || '', sure: sureSet.has(qIndex)
         });
       });
     }
@@ -169,7 +171,8 @@ async function buildSavedIndex(){
 function renderTabs(counts){
   document.getElementById('tabsRow').innerHTML =
     '<button class="tab-btn' + (activeTab === 'flagged' ? ' active' : '') + '" data-tab="flagged">Flagged · ' + counts.flagged + '</button>' +
-    '<button class="tab-btn' + (activeTab === 'notes' ? ' active' : '') + '" data-tab="notes">Notes · ' + counts.notes + '</button>';
+    '<button class="tab-btn' + (activeTab === 'notes' ? ' active' : '') + '" data-tab="notes">Notes · ' + counts.notes + '</button>' +
+    '<button class="tab-btn' + (activeTab === 'sure' ? ' active' : '') + '" data-tab="sure">Sure but wrong · ' + counts.sure + '</button>';
   document.querySelectorAll('.tab-btn').forEach(btn => {
     btn.addEventListener('click', () => { activeTab = btn.dataset.tab; render(); });
   });
@@ -181,18 +184,21 @@ async function render(){
   const index = await buildSavedIndex();
   const flagged = index.filter(c => c.flagged);
   const noted = index.filter(c => c.note);
-  renderTabs({ flagged: flagged.length, notes: noted.length });
+  const sure = index.filter(c => c.sure);
+  renderTabs({ flagged: flagged.length, notes: noted.length, sure: sure.length });
 
   const area = document.getElementById('contentArea');
-  const list = activeTab === 'flagged' ? flagged : noted;
+  const list = activeTab === 'flagged' ? flagged : activeTab === 'sure' ? sure : noted;
 
   if(list.length === 0){
-    area.innerHTML = '<div class="state-note">' + (activeTab === 'flagged' ? 'Nothing flagged yet.' : 'No notes yet.') + '</div>';
+    area.innerHTML = '<div class="state-note">' + (activeTab === 'flagged' ? 'Nothing flagged yet.' : activeTab === 'sure' ? 'Nothing here yet. When you answer “Sure” and get it wrong, it lands here until you get it right.' : 'No notes yet.') + '</div>';
     return;
   }
 
   const drillBtn = activeTab === 'flagged'
     ? '<a class="drill-all-btn" href="run.html?mode=drill&scope=flagged">Drill all ' + flagged.length + ' flagged</a>'
+    : activeTab === 'sure'
+    ? '<a class="drill-all-btn" href="run.html?mode=drill&scope=surewrong">Drill all ' + sure.length + ' you were sure about</a>'
     : '';
 
   area.innerHTML = drillBtn + list.map((c, i) => {

@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Subject — LEA Reviewer</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/sb-client.js?v=143"></script>
+<script src="assets/sb-client.js?v=144"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Architects+Daughter&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -157,6 +157,7 @@
 
   /* ===== mode rows ===== */
   .mode-rows{ display:flex; flex-direction:column; gap:8px; margin-bottom:20px; }
+  a.mode-row{ text-decoration:none; box-sizing:border-box; }
   .mode-row{
     display:flex; justify-content:space-between; align-items:center;
     padding:14px 16px; border:1px solid var(--line); gap:12px;
@@ -311,20 +312,20 @@
      draws. Only the modal needs a little more width to hold a face, a name and
      the stats without crowding. */
 </style>
-<link rel="stylesheet" href="assets/blueprint.css?v=143">
-<link rel="stylesheet" href="assets/leaderboard.css?v=143">
-<script src="assets/presence.js?v=143"></script>
-<script src="assets/avatar.js?v=143"></script>
-<script src="assets/leaderboard.js?v=143"></script>
-<script src="assets/lea-confirm.js?v=143"></script>
-<script src="assets/quiz-source.js?v=143"></script>
-<script src="assets/module-progress.js?v=143"></script>
-<script src="assets/srs.js?v=143"></script>
-<script src="assets/offline.js?v=143"></script>
-<script src="assets/quiz-resume.js?v=143"></script>
-<script src="assets/icons.js?v=143"></script>
-<script src="assets/theme.js?v=143" data-alt-class="light-mode" data-default-is="dark"></script>
-<script src="assets/nav.js?v=143"></script>
+<link rel="stylesheet" href="assets/blueprint.css?v=144">
+<link rel="stylesheet" href="assets/leaderboard.css?v=144">
+<script src="assets/presence.js?v=144"></script>
+<script src="assets/avatar.js?v=144"></script>
+<script src="assets/leaderboard.js?v=144"></script>
+<script src="assets/lea-confirm.js?v=144"></script>
+<script src="assets/quiz-source.js?v=144"></script>
+<script src="assets/module-progress.js?v=144"></script>
+<script src="assets/srs.js?v=144"></script>
+<script src="assets/offline.js?v=144"></script>
+<script src="assets/quiz-resume.js?v=144"></script>
+<script src="assets/icons.js?v=144"></script>
+<script src="assets/theme.js?v=144" data-alt-class="light-mode" data-default-is="dark"></script>
+<script src="assets/nav.js?v=144"></script>
 </head>
 <body>
 <div class="wrap">
@@ -691,14 +692,17 @@ function renderModeRows(subject, rollup, mode){
   const rows = [
     { id:'study', no:'01', name:'Study mode', cap:'Answer → explanation, no clock', num: (rollup.total > 0 ? Math.round((rollup.mastered/rollup.total)*100) + '%' : '—'), disabled:false },
     { id:'exam', no:'02', name:'Mock exam', cap:'Full 200 · 5 h, or a 50-item sim', num: String(subject.modules.length), disabled:false },
-    { id:'drill', no:'03', name:'Drill my misses', cap: rollup.toDrill > 0 ? (rollup.total - rollup.mastered) + ' unmastered · ' + rollup.flagged + ' flagged' : 'All caught up', num: String(rollup.toDrill), disabled: rollup.toDrill === 0 }
+    { id:'drill', no:'03', name:'Drill my misses', cap: rollup.toDrill > 0 ? (rollup.total - rollup.mastered) + ' unmastered · ' + rollup.flagged + ' flagged' : 'All caught up', num: String(rollup.toDrill), disabled: rollup.toDrill === 0 },
+    // Not a mode for the module list: it starts a run straight away.
+    { id:'mix', no:'04', name:'Mixed review', cap:'20 questions shuffled across all modules', num: '20', disabled:false, href:'run.html?mode=drill&mix=' + encodeURIComponent(subject.id) }
   ];
   return '<div class="mode-rows lea-stagger">' + rows.map(r =>
-    '<button type="button" class="mode-row' + (r.id === mode ? ' selected' : '') + (r.disabled ? ' disabled' : '') + '" data-mode="' + r.id + '"' + (r.disabled ? ' disabled' : '') + '>' +
+    (r.href ? '<a class="mode-row" href="' + r.href + '">' :
+    '<button type="button" class="mode-row' + (r.id === mode ? ' selected' : '') + (r.disabled ? ' disabled' : '') + '" data-mode="' + r.id + '"' + (r.disabled ? ' disabled' : '') + '>') +
       '<div class="mode-no">' + r.no + '</div>' +
       '<div class="mode-lbl"><div class="mode-name">' + escapeHtml(r.name) + '</div><div class="mode-cap">' + escapeHtml(r.cap) + '</div></div>' +
       '<div class="mode-num">' + escapeHtml(r.num) + '</div>' +
-    '</button>'
+    (r.href ? '</a>' : '</button>')
   ).join('') + '</div>';
 }
 
