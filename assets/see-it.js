@@ -81,6 +81,8 @@
   // Same bottom sheet as assets/lea-confirm.js: gold top rule, display-font title, mono controls.
   var mono = 'var(--font-mono,"IBM Plex Mono",monospace)';
   var css = '.see-it-fab{position:absolute;z-index:5;width:38px;height:38px;padding:0;border:0;background:none;cursor:pointer;overflow:visible;animation:si-pop .65s cubic-bezier(.34,1.56,.64,1) .12s both;transition:transform .3s cubic-bezier(.34,1.56,.64,1);-webkit-tap-highlight-color:transparent}' +
+    '.see-it-sel{position:fixed;z-index:5600}' +
+    '.opt.locked,.opt.locked span,.qp-opt:disabled,.qp-opt:disabled span{-webkit-user-select:text;user-select:text}' +
     '.see-it-fab svg{width:100%;height:100%;display:block;filter:drop-shadow(0 4px 5px rgba(0,0,0,.35));animation:si-float 2.6s ease-in-out .8s infinite}' +
     '.see-it-fab:hover,.see-it-fab:focus-visible{transform:rotate(-12deg) scale(1.12)}.see-it-fab:focus-visible{outline:2px solid var(--gold,#e0a83f);outline-offset:2px;border-radius:50%}' +
     '.see-it-fab:active{transform:scale(.92)}' +
@@ -120,7 +122,7 @@
   function onKey(e){ if (e.key === 'Escape') close(); }
 
   function open(q){
-    close();
+    close(); hideSel();
     bg = document.createElement('div'); bg.className = 'see-it-bg';
     bg.innerHTML = '<div class="see-it-box" role="dialog" aria-modal="true" aria-label="See it: ' + esc(q) + '">' +
       '<div class="see-it-head"><h3>' + esc(q) + '</h3><button type="button" class="see-it-x" data-close>Close ✕</button></div>' +
@@ -195,6 +197,38 @@
     var b = e.target.closest && e.target.closest('[data-see-it]');
     if (b){ e.preventDefault(); e.stopPropagation(); open(b.getAttribute('data-see-it')); }
   }, true);
+
+  // Highlight any words in the question, choices or explanation and the same
+  // glass appears at the corner of the highlight. Only inside the quiz card
+  // (#cardSlot) or the pop-up quiz (.qp-card), never in the picture window.
+  var selFab = null, coarse = window.matchMedia && matchMedia('(pointer:coarse)').matches;
+  function hideSel(){ if (selFab){ selFab.remove(); selFab = null; } }
+  function onSelect(){
+    var sel = window.getSelection && getSelection();
+    var t = sel && !sel.isCollapsed ? String(sel).replace(/\s+/g, ' ').trim() : '';
+    if (!t || t.length < 2 || t.length > 80 || bg){ hideSel(); return; }
+    var node = sel.anchorNode && (sel.anchorNode.nodeType === 1 ? sel.anchorNode : sel.anchorNode.parentElement);
+    if (!node || !node.closest('#cardSlot, .qp-card') || node.closest('input, textarea')){ hideSel(); return; }
+    var rs = sel.getRangeAt(0).getClientRects(); if (!rs.length){ hideSel(); return; }
+    var last = rs[rs.length - 1];
+    if (!selFab){
+      selFab = document.createElement('button');
+      selFab.type = 'button'; selFab.className = 'see-it-fab see-it-sel';
+      selFab.title = 'See pictures';
+      selFab.innerHTML = GLASS + SPARKS;
+      selFab.addEventListener('mousedown', function(e){ e.preventDefault(); }); // keep the highlight
+      document.body.appendChild(selFab);
+    }
+    selFab.setAttribute('data-see-it', t);
+    selFab.setAttribute('aria-label', 'See pictures of ' + t);
+    // Phones put their copy menu above a highlight, so go below it there.
+    var top = coarse ? last.bottom + 8 : last.top - 30;
+    selFab.style.top = Math.max(4, Math.min(top, innerHeight - 42)) + 'px';
+    selFab.style.left = Math.max(4, Math.min(last.right - 4, innerWidth - 42)) + 'px';
+  }
+  var selT = 0;
+  document.addEventListener('selectionchange', function(){ clearTimeout(selT); selT = setTimeout(onSelect, 180); });
+  window.addEventListener('scroll', function(){ if (selFab) onSelect(); }, true);
 
   function watch(){
     new MutationObserver(queue).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
