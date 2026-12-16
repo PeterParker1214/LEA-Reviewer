@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Run — LEA Reviewer</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/sb-client.js?v=131"></script>
+<script src="assets/sb-client.js?v=132"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Architects+Daughter&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -642,20 +642,20 @@
   .footer-btn.next{ box-shadow:0 8px 16px -10px rgba(0,0,0,.6), inset 0 1px 0 color-mix(in srgb, #fff 35%, transparent); }
   .footer-btn.skip{ background:none; border:1px solid var(--line); color:var(--muted); flex:0 0 32%; }
 </style>
-<link rel="stylesheet" href="assets/blueprint.css?v=131">
-<script src="assets/lea-confirm.js?v=131"></script>
-<script src="assets/quiz-source.js?v=131"></script>
-<script src="assets/see-it.js?v=131"></script>
-<script src="assets/duel.js?v=131"></script>
-<script src="assets/etymology.js?v=131"></script>
-<script src="assets/module-progress.js?v=131"></script>
-<script src="assets/offline.js?v=131"></script>
-<script src="assets/presence.js?v=131"></script>
+<link rel="stylesheet" href="assets/blueprint.css?v=132">
+<script src="assets/lea-confirm.js?v=132"></script>
+<script src="assets/quiz-source.js?v=132"></script>
+<script src="assets/see-it.js?v=132"></script>
+<script src="assets/duel.js?v=132"></script>
+<script src="assets/etymology.js?v=132"></script>
+<script src="assets/module-progress.js?v=132"></script>
+<script src="assets/offline.js?v=132"></script>
+<script src="assets/presence.js?v=132"></script>
 <script>if(window.LEAPresence) LEAPresence.init({});</script>
-<script src="assets/quiz-resume.js?v=131"></script>
-<script src="assets/theme.js?v=131" data-alt-class="light-mode" data-default-is="dark"></script>
-<script src="assets/nav.js?v=131"></script>
-<script src="assets/audio.js?v=131"></script>
+<script src="assets/quiz-resume.js?v=132"></script>
+<script src="assets/theme.js?v=132" data-alt-class="light-mode" data-default-is="dark"></script>
+<script src="assets/nav.js?v=132"></script>
+<script src="assets/audio.js?v=132"></script>
 </head>
 <body>
 <!-- The rail is a sibling of #pageBody, not a child: every render replaces
@@ -1715,7 +1715,6 @@ function renderCard(){
         (item.ref ? '<div class="meta-row">Source<span>' + escapeHtml(item.ref) + '</span></div>' : '') +
         '<div class="chip-row">' +
           (hasSteps ? '<button class="chip-btn" id="stepsChip">＋ Steps</button>' : '<div style="flex:1;"></div>') +
-          (window.LEASeeIt ? LEASeeIt.btn(item, 'chip-btn') : '') +
           '<button class="chip-btn" id="noteChip">✎ Note</button>' +
           '<button class="chip-btn' + (isFlagged ? ' active' : '') + '" id="drillChip">↻ Drill</button>' +
         '</div>' +
@@ -2768,7 +2767,6 @@ function renderMultiCard(){
         '<div class="q-stat hidden" id="qStat"></div>' +
         '<div class="reason">' + escapeHtml(item.o[item.c]) + '.' + (item.n ? ' ' + escapeHtml(item.n) : '') + '</div>' +
         explainImgHtml(item) +
-        (window.LEASeeIt && LEASeeIt.btn(item) ? '<div class="chip-row">' + LEASeeIt.btn(item, 'chip-btn') + '</div>' : '') +
         mnemonicHtml(item) +
         (item.ref ? '<div class="meta-row">Source<span>' + escapeHtml(item.ref) + '</span></div>' : '') +
       '</div>';

@@ -3,7 +3,8 @@
  * leaving the quiz. Pictures come from Wikimedia Commons (free or openly
  * licensed, credited under each one); the summary from Wikipedia. Both APIs
  * allow cross-origin reads with origin=*.
- * Usage: LEASeeIt.btn(item) returns the button HTML; clicks are delegated. */
+ * A small magnifying-glass badge floats on the corner of each revealed correct
+ * answer; tapping it opens the window. Clicks are delegated. */
 (function(){
   if (window.LEASeeIt) return;
   var esc = function(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
@@ -15,17 +16,63 @@
     return t.replace(/\([^)]*\)/g, ' ').replace(/[.\s]+$/, '').replace(/\s+/g, ' ').trim();
   }
 
-  function btn(item, cls){
-    var t = term(item);
-    if (t.split(' ').length > 6) return ''; // a sentence, not a thing you can picture
-    if (!t || /^[\d\s.,:/%×x₱-]+(mm|m|cm|kg|kpa|psi|l|days?|in)?\.?$/i.test(t)) return ''; // nothing to picture in "1:15" or "600 mm"
-    return '<button type="button" class="' + (cls || 'see-it-btn') + '" data-see-it="' + esc(t) + '">⌕ See it</button>';
+  function picturable(t){
+    if (!t || t.split(' ').length > 6) return false;            // a sentence, not a thing
+    return !/^[\d\s.,:/%×x₱-]+(mm|m|cm|kg|kpa|psi|l|days?|in)?\.?$/i.test(t); // "1:15", "600 mm"
   }
+
+  // A magnifying glass with a face, drawn like the coffee cup in coffee.js.
+  var GLASS = '<svg viewBox="0 0 64 64" aria-hidden="true" focusable="false">' +
+    '<path class="si-handle" d="M41.5 44.5l5-5 12 12a3.5 3.5 0 0 1 0 5l0 0a3.5 3.5 0 0 1-5 0z"/>' +
+    '<circle class="si-rim" cx="27" cy="27" r="20"/>' +
+    '<circle class="si-lens" cx="27" cy="27" r="14.5"/>' +
+    '<path class="si-shine" d="M17.5 22.5a10 10 0 0 1 6-6"/>' +
+    '<path class="si-face" d="M20.6 27q2.1-2.4 4.2 0M29.2 27q2.1-2.4 4.2 0M24.9 31.2q2.1 2.3 4.2 0"/>' +
+    '<ellipse class="si-blush" cx="19.6" cy="31" rx="2.3" ry="1.4"/><ellipse class="si-blush" cx="34.4" cy="31" rx="2.3" ry="1.4"/>' +
+    '</svg>';
+
+  var seen = typeof WeakMap === 'function' ? new WeakMap() : null;
+  function place(opt, fab){
+    fab.style.top = (opt.offsetTop - 14) + 'px';
+    fab.style.left = (opt.offsetLeft + opt.offsetWidth - 30) + 'px';
+  }
+  // Badge every revealed correct answer (run.html .opt.correct, pop-up quiz .qp-opt.right).
+  function scan(){
+    if (!seen) return;
+    document.querySelectorAll('.opt.correct, .qp-opt.right').forEach(function(opt){
+      var box = opt.parentElement; if (!box) return;
+      var fab = seen.get(opt);
+      if (!fab || !fab.isConnected){
+        var spans = opt.querySelectorAll('span'), t = spans.length ? spans[spans.length - 1].textContent : opt.textContent;
+        t = String(t).replace(/\([^)]*\)/g, ' ').replace(/[.\s]+$/, '').replace(/\s+/g, ' ').trim();
+        if (!picturable(t)) return;
+        if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+        fab = document.createElement('button');
+        fab.type = 'button'; fab.className = 'see-it-fab';
+        fab.setAttribute('data-see-it', t);
+        fab.setAttribute('aria-label', 'See pictures of ' + t);
+        fab.title = 'See pictures';
+        fab.innerHTML = GLASS;
+        box.appendChild(fab); seen.set(opt, fab);
+      }
+      place(opt, fab);
+    });
+  }
+  var queued = false;
+  function queue(){ if (!queued){ queued = true; requestAnimationFrame(function(){ queued = false; scan(); }); } }
 
   // Same bottom sheet as assets/lea-confirm.js: gold top rule, display-font title, mono controls.
   var mono = 'var(--font-mono,"IBM Plex Mono",monospace)';
-  var css = '.see-it-btn{display:flex;width:fit-content;align-items:center;gap:7px;margin:8px 0 0;padding:7px 12px;border-radius:999px;border:1px dashed var(--gold,#e0a83f);background:transparent;color:var(--gold-bright,#f0c268);font-family:' + mono + ';font-size:11.5px;letter-spacing:.04em;cursor:pointer}' +
-    '.see-it-btn:hover{background:color-mix(in srgb,var(--gold,#e0a83f) 12%,transparent)}' +
+  var css = '.see-it-fab{position:absolute;z-index:5;width:44px;height:44px;padding:0;border:0;background:none;cursor:pointer;filter:drop-shadow(0 4px 6px rgba(0,0,0,.35));animation:si-pop .6s cubic-bezier(.34,1.56,.64,1) .15s both;transition:transform .3s cubic-bezier(.34,1.56,.64,1);-webkit-tap-highlight-color:transparent}' +
+    '.see-it-fab svg{width:100%;height:100%;display:block}' +
+    '.see-it-fab:hover,.see-it-fab:focus-visible{transform:rotate(-12deg) scale(1.12)}.see-it-fab:focus-visible{outline:2px solid var(--gold,#e0a83f);outline-offset:2px;border-radius:50%}' +
+    '.see-it-fab:active{transform:scale(.92)}' +
+    '@keyframes si-pop{from{transform:scale(0) rotate(-30deg);opacity:0}}' +
+    '.si-rim{fill:#f1e2c6;stroke:#3b2a1e;stroke-width:2.4}.si-lens{fill:#fbf3e4;stroke:#3b2a1e;stroke-width:2.2}' +
+    '.si-handle{fill:var(--gold,#e0a83f);stroke:#3b2a1e;stroke-width:2.4;stroke-linejoin:round}' +
+    '.si-shine{fill:none;stroke:#fff;stroke-width:2.4;stroke-linecap:round;opacity:.9}' +
+    '.si-face{fill:none;stroke:#3b2a1e;stroke-width:2;stroke-linecap:round}.si-blush{fill:#f2a7a0;opacity:.85}' +
+    '@media (prefers-reduced-motion:reduce){.see-it-fab{animation:none;transition:none}}' +
     '.see-it-bg{position:fixed;inset:0;z-index:6000;background:rgba(0,0,0,.55);display:flex;align-items:flex-end;justify-content:center}' +
     '.see-it-box{width:100%;max-width:640px;max-height:86vh;overflow-y:auto;background:var(--bg-panel,#0e1c28);color:var(--ink,#eef1e9);border-top:2px solid var(--gold,#e0a83f);border-radius:16px 16px 0 0;padding:20px 20px 24px;box-shadow:0 -24px 60px rgba(0,0,0,.5);animation:seeItUp .22s ease-out}' +
     '@keyframes seeItUp{from{transform:translateY(24px);opacity:0}}@media (prefers-reduced-motion:reduce){.see-it-box{animation:none}}' +
@@ -129,5 +176,12 @@
     if (b){ e.preventDefault(); e.stopPropagation(); open(b.getAttribute('data-see-it')); }
   }, true);
 
-  window.LEASeeIt = { btn: btn, open: open };
+  function watch(){
+    new MutationObserver(queue).observe(document.body, { childList: true, subtree: true, attributes: true, attributeFilter: ['class'] });
+    window.addEventListener('resize', queue);
+    queue();
+  }
+  if (document.body) watch(); else document.addEventListener('DOMContentLoaded', watch);
+
+  window.LEASeeIt = { open: open, picturable: picturable };
 })();
