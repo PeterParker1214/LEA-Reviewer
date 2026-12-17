@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Run — LEA Reviewer</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/sb-client.js?v=155"></script>
+<script src="assets/sb-client.js?v=156"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Architects+Daughter&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -305,17 +305,17 @@
   @keyframes q-out-prev{ to  { opacity:0; transform:translateX(56px) rotate(2deg);   filter:blur(3px); } }
   @keyframes q-in-prev { from{ opacity:0; transform:translateX(-64px) rotate(-2deg); filter:blur(3px); } }
   /* Holo/Holo Light: the live card slides (no view transition, see the
-     wrapper). Transform only: opacity or filter on the card would cut its
-     frosted glass off from the foil behind it for the length of the move. */
-  html[data-qdir="next"]:is([data-theme="holo"],[data-theme="hololight"]) #cardSlot{ animation:q-glass-next 420ms var(--ease-out) both; }
-  html[data-qdir="prev"]:is([data-theme="holo"],[data-theme="hololight"]) #cardSlot{ animation:q-glass-prev 420ms var(--ease-out) both; }
+     wrapper). Transform only: opacity, filter or a view-transition-name on
+     the card would cut its frosted glass off from the foil behind it. */
+  html[data-qglass="next"] #cardSlot{ animation:q-glass-next 420ms var(--ease-out) both; }
+  html[data-qglass="prev"] #cardSlot{ animation:q-glass-prev 420ms var(--ease-out) both; }
   @keyframes q-glass-next{ from{ transform:translateX(64px) rotate(2deg); } }
   @keyframes q-glass-prev{ from{ transform:translateX(-64px) rotate(-2deg); } }
-  html[data-qdir] #cardSlot .opt{ animation:q-opt-in 360ms var(--ease-out) both; }
-  html[data-qdir] #cardSlot .opt:nth-child(1){ animation-delay:180ms; }
-  html[data-qdir] #cardSlot .opt:nth-child(2){ animation-delay:230ms; }
-  html[data-qdir] #cardSlot .opt:nth-child(3){ animation-delay:280ms; }
-  html[data-qdir] #cardSlot .opt:nth-child(n+4){ animation-delay:330ms; }
+  html:is([data-qdir],[data-qglass]) #cardSlot .opt{ animation:q-opt-in 360ms var(--ease-out) both; }
+  html:is([data-qdir],[data-qglass]) #cardSlot .opt:nth-child(1){ animation-delay:180ms; }
+  html:is([data-qdir],[data-qglass]) #cardSlot .opt:nth-child(2){ animation-delay:230ms; }
+  html:is([data-qdir],[data-qglass]) #cardSlot .opt:nth-child(3){ animation-delay:280ms; }
+  html:is([data-qdir],[data-qglass]) #cardSlot .opt:nth-child(n+4){ animation-delay:330ms; }
   @keyframes q-opt-in{ from{ opacity:0; transform:translateY(10px); } }
   .footer-btn{
     flex:1; height:52px; border-radius:12px; font-family:var(--font-mono); font-size:13px;
@@ -674,21 +674,21 @@
   .footer-btn.next{ box-shadow:0 8px 16px -10px rgba(0,0,0,.6), inset 0 1px 0 color-mix(in srgb, #fff 35%, transparent); }
   .footer-btn.skip{ background:none; border:1px solid var(--line); color:var(--muted); flex:0 0 32%; }
 </style>
-<link rel="stylesheet" href="assets/blueprint.css?v=155">
-<script src="assets/lea-confirm.js?v=155"></script>
-<script src="assets/quiz-source.js?v=155"></script>
-<script src="assets/see-it.js?v=155"></script>
-<script src="assets/study.js?v=155"></script>
-<script src="assets/duel.js?v=155"></script>
-<script src="assets/etymology.js?v=155"></script>
-<script src="assets/module-progress.js?v=155"></script>
-<script src="assets/offline.js?v=155"></script>
-<script src="assets/presence.js?v=155"></script>
+<link rel="stylesheet" href="assets/blueprint.css?v=156">
+<script src="assets/lea-confirm.js?v=156"></script>
+<script src="assets/quiz-source.js?v=156"></script>
+<script src="assets/see-it.js?v=156"></script>
+<script src="assets/study.js?v=156"></script>
+<script src="assets/duel.js?v=156"></script>
+<script src="assets/etymology.js?v=156"></script>
+<script src="assets/module-progress.js?v=156"></script>
+<script src="assets/offline.js?v=156"></script>
+<script src="assets/presence.js?v=156"></script>
 <script>if(window.LEAPresence) LEAPresence.init({});</script>
-<script src="assets/quiz-resume.js?v=155"></script>
-<script src="assets/theme.js?v=155" data-alt-class="light-mode" data-default-is="dark"></script>
-<script src="assets/nav.js?v=155"></script>
-<script src="assets/audio.js?v=155"></script>
+<script src="assets/quiz-resume.js?v=156"></script>
+<script src="assets/theme.js?v=156" data-alt-class="light-mode" data-default-is="dark"></script>
+<script src="assets/nav.js?v=156"></script>
+<script src="assets/audio.js?v=156"></script>
 </head>
 <body>
 <!-- The rail is a sibling of #pageBody, not a child: every render replaces
@@ -3457,15 +3457,17 @@ function svgMore(){
     if(busy || from === null || from === pos || !onQuestion || reduce.matches || document.hidden) return fn.apply(self, args);
     const root = document.documentElement;
     clearTimeout(clearTimer);
-    root.dataset.qdir = pos > from ? 'next' : 'prev';
-    // Holo's frosted glass can't ride in a view-transition snapshot (the
-    // card slid in clear, then snapped to frosted), so there the live card
-    // slides instead; see the q-glass keyframes.
+    // Holo's frosted glass can't ride in a view transition: a snapshot, and
+    // even just a view-transition-name on the card (data-qdir adds one), cuts
+    // it off from the foil, so it showed clear, then snapped to frosted. There
+    // the live card slides instead, flagged by data-qglass, which names nothing.
     if(/^holo/.test(root.dataset.theme || '')){
+      root.dataset.qglass = pos > from ? 'next' : 'prev';
       fn.apply(self, args);
-      clearTimer = setTimeout(() => { delete root.dataset.qdir; }, 800);
+      clearTimer = setTimeout(() => { delete root.dataset.qglass; }, 800);
       return;
     }
+    root.dataset.qdir = pos > from ? 'next' : 'prev';
     busy = true;
     const t = document.startViewTransition(() => { try { fn.apply(self, args); } finally { busy = false; } });
     // Kept a moment past the card's move so the options finish settling.
