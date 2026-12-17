@@ -260,6 +260,9 @@ var NAV_SRC = (document.currentScript && document.currentScript.src) || '';
   }
   function nameFor(otherUrl, vt) {
     if (!otherUrl || !vt) return;
+    // Holo's frosted glass can't ride in a named snapshot (it flies in clear,
+    // then snaps to frosted), so there the pages just cross-fade whole.
+    if (/^holo/.test(document.documentElement.dataset.theme || '')) return;
     function apply() {
       document.querySelectorAll('[data-vt]').forEach(function (el) {
         var peer = el.getAttribute('data-vt-peer') || el.getAttribute('href');

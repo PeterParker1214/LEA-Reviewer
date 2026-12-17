@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Run — LEA Reviewer</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/sb-client.js?v=153"></script>
+<script src="assets/sb-client.js?v=154"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Architects+Daughter&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -304,6 +304,13 @@
   @keyframes q-in-next { from{ opacity:0; transform:translateX(64px) rotate(2deg);   filter:blur(3px); } }
   @keyframes q-out-prev{ to  { opacity:0; transform:translateX(56px) rotate(2deg);   filter:blur(3px); } }
   @keyframes q-in-prev { from{ opacity:0; transform:translateX(-64px) rotate(-2deg); filter:blur(3px); } }
+  /* Holo/Holo Light: the live card slides (no view transition, see the
+     wrapper). Transform only: opacity or filter on the card would cut its
+     frosted glass off from the foil behind it for the length of the move. */
+  html[data-qdir="next"]:is([data-theme="holo"],[data-theme="hololight"]) #cardSlot{ animation:q-glass-next 420ms var(--ease-out) both; }
+  html[data-qdir="prev"]:is([data-theme="holo"],[data-theme="hololight"]) #cardSlot{ animation:q-glass-prev 420ms var(--ease-out) both; }
+  @keyframes q-glass-next{ from{ transform:translateX(64px) rotate(2deg); } }
+  @keyframes q-glass-prev{ from{ transform:translateX(-64px) rotate(-2deg); } }
   html[data-qdir] #cardSlot .opt{ animation:q-opt-in 360ms var(--ease-out) both; }
   html[data-qdir] #cardSlot .opt:nth-child(1){ animation-delay:180ms; }
   html[data-qdir] #cardSlot .opt:nth-child(2){ animation-delay:230ms; }
@@ -667,21 +674,21 @@
   .footer-btn.next{ box-shadow:0 8px 16px -10px rgba(0,0,0,.6), inset 0 1px 0 color-mix(in srgb, #fff 35%, transparent); }
   .footer-btn.skip{ background:none; border:1px solid var(--line); color:var(--muted); flex:0 0 32%; }
 </style>
-<link rel="stylesheet" href="assets/blueprint.css?v=153">
-<script src="assets/lea-confirm.js?v=153"></script>
-<script src="assets/quiz-source.js?v=153"></script>
-<script src="assets/see-it.js?v=153"></script>
-<script src="assets/study.js?v=153"></script>
-<script src="assets/duel.js?v=153"></script>
-<script src="assets/etymology.js?v=153"></script>
-<script src="assets/module-progress.js?v=153"></script>
-<script src="assets/offline.js?v=153"></script>
-<script src="assets/presence.js?v=153"></script>
+<link rel="stylesheet" href="assets/blueprint.css?v=154">
+<script src="assets/lea-confirm.js?v=154"></script>
+<script src="assets/quiz-source.js?v=154"></script>
+<script src="assets/see-it.js?v=154"></script>
+<script src="assets/study.js?v=154"></script>
+<script src="assets/duel.js?v=154"></script>
+<script src="assets/etymology.js?v=154"></script>
+<script src="assets/module-progress.js?v=154"></script>
+<script src="assets/offline.js?v=154"></script>
+<script src="assets/presence.js?v=154"></script>
 <script>if(window.LEAPresence) LEAPresence.init({});</script>
-<script src="assets/quiz-resume.js?v=153"></script>
-<script src="assets/theme.js?v=153" data-alt-class="light-mode" data-default-is="dark"></script>
-<script src="assets/nav.js?v=153"></script>
-<script src="assets/audio.js?v=153"></script>
+<script src="assets/quiz-resume.js?v=154"></script>
+<script src="assets/theme.js?v=154" data-alt-class="light-mode" data-default-is="dark"></script>
+<script src="assets/nav.js?v=154"></script>
+<script src="assets/audio.js?v=154"></script>
 </head>
 <body>
 <!-- The rail is a sibling of #pageBody, not a child: every render replaces
@@ -3451,6 +3458,14 @@ function svgMore(){
     const root = document.documentElement;
     clearTimeout(clearTimer);
     root.dataset.qdir = pos > from ? 'next' : 'prev';
+    // Holo's frosted glass can't ride in a view-transition snapshot (the
+    // card slid in clear, then snapped to frosted), so there the live card
+    // slides instead; see the q-glass keyframes.
+    if(/^holo/.test(root.dataset.theme || '')){
+      fn.apply(self, args);
+      clearTimer = setTimeout(() => { delete root.dataset.qdir; }, 800);
+      return;
+    }
     busy = true;
     const t = document.startViewTransition(() => { try { fn.apply(self, args); } finally { busy = false; } });
     // Kept a moment past the card's move so the options finish settling.
