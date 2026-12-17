@@ -199,9 +199,9 @@
   }, true);
 
   // Highlight any words in the question, choices or explanation and the same
-  // glass appears at the corner of the highlight. Only inside the quiz card
+  // glass appears just after the highlight. Only inside the quiz card
   // (#cardSlot) or the pop-up quiz (.qp-card), never in the picture window.
-  var selFab = null, coarse = window.matchMedia && matchMedia('(pointer:coarse)').matches;
+  var selFab = null;
   function hideSel(){ if (selFab){ selFab.remove(); selFab = null; } }
   function onSelect(){
     var sel = window.getSelection && getSelection();
@@ -221,10 +221,11 @@
     }
     selFab.setAttribute('data-see-it', t);
     selFab.setAttribute('aria-label', 'See pictures of ' + t);
-    // Phones put their copy menu above a highlight, so go below it there.
-    var top = coarse ? last.bottom + 8 : last.top - 30;
+    // Beside the highlight, level with its last line, the way the answer's
+    // badge sits just after its last word (see place()).
+    var top = last.top + last.height / 2 - 19;
     selFab.style.top = Math.max(4, Math.min(top, innerHeight - 42)) + 'px';
-    selFab.style.left = Math.max(4, Math.min(last.right - 4, innerWidth - 42)) + 'px';
+    selFab.style.left = Math.max(4, Math.min(last.right + 6, innerWidth - 42)) + 'px';
   }
   var selT = 0;
   document.addEventListener('selectionchange', function(){ clearTimeout(selT); selT = setTimeout(onSelect, 180); });
