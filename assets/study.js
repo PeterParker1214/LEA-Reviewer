@@ -13,7 +13,7 @@
  *  - First tries: guessing before you know is itself useful (pretesting
  *    effect, Kornell, Hays & Bjork 2009), so first-time misses are framed that way.
  *
- * Settings live in localStorage 'leaStudy': { confidence (default on), recall (default off) }.
+ * Settings live in localStorage 'leaStudy': { confidence (default on), recall (default off), dog (default off) }.
  */
 (function (root) {
   var KEY = 'leaStudy';
@@ -21,7 +21,7 @@
   function settings() {
     var s = {};
     try { s = JSON.parse(root.localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
-    return { confidence: s.confidence !== false, recall: s.recall === true };
+    return { confidence: s.confidence !== false, recall: s.recall === true, dog: s.dog === true };
   }
   function setSetting(name, value) {
     var s = settings();

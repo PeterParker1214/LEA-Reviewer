@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Run — LEA Reviewer</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/sb-client.js?v=156"></script>
+<script src="assets/sb-client.js?v=157"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Architects+Daughter&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -674,21 +674,156 @@
   .footer-btn.next{ box-shadow:0 8px 16px -10px rgba(0,0,0,.6), inset 0 1px 0 color-mix(in srgb, #fff 35%, transparent); }
   .footer-btn.skip{ background:none; border:1px solid var(--line); color:var(--muted); flex:0 0 32%; }
 </style>
-<link rel="stylesheet" href="assets/blueprint.css?v=156">
-<script src="assets/lea-confirm.js?v=156"></script>
-<script src="assets/quiz-source.js?v=156"></script>
-<script src="assets/see-it.js?v=156"></script>
-<script src="assets/study.js?v=156"></script>
-<script src="assets/duel.js?v=156"></script>
-<script src="assets/etymology.js?v=156"></script>
-<script src="assets/module-progress.js?v=156"></script>
-<script src="assets/offline.js?v=156"></script>
-<script src="assets/presence.js?v=156"></script>
+<link rel="stylesheet" href="assets/blueprint.css?v=157">
+<script src="assets/lea-confirm.js?v=157"></script>
+<script src="assets/quiz-source.js?v=157"></script>
+<script src="assets/see-it.js?v=157"></script>
+<script src="assets/study.js?v=157"></script>
+<script src="assets/duel.js?v=157"></script>
+<script src="assets/etymology.js?v=157"></script>
+<script src="assets/module-progress.js?v=157"></script>
+<script src="assets/offline.js?v=157"></script>
+<script src="assets/presence.js?v=157"></script>
 <script>if(window.LEAPresence) LEAPresence.init({});</script>
-<script src="assets/quiz-resume.js?v=156"></script>
-<script src="assets/theme.js?v=156" data-alt-class="light-mode" data-default-is="dark"></script>
-<script src="assets/nav.js?v=156"></script>
-<script src="assets/audio.js?v=156"></script>
+<script src="assets/quiz-resume.js?v=157"></script>
+<script src="assets/theme.js?v=157" data-alt-class="light-mode" data-default-is="dark"></script>
+<script src="assets/nav.js?v=157"></script>
+<script src="assets/audio.js?v=157"></script>
+<style>
+  .dog-track{position:relative;height:84px;margin:4px 0 10px;border:1px solid rgba(128,128,128,.3);border-radius:12px;overflow:hidden;background:linear-gradient(#8fd0ff2e,#8fd0ff08)}
+  .dog-track::after{content:'';position:absolute;left:0;right:0;bottom:0;height:10px;background:#5fae5a}
+  .dog-hud{position:absolute;z-index:3;top:6px;left:10px;right:10px;display:flex;align-items:center;gap:6px;font-size:11px;font-weight:700}
+  .dog-hp{width:72px;height:7px;border-radius:6px;background:#8884;overflow:hidden}
+  .dog-hp i{display:block;height:100%}
+  .dog-run{position:absolute;z-index:2;bottom:5px;left:calc(6px + var(--to) * (100% - 80px));width:52px;height:44px}
+  .dog-slot{width:52px;height:44px;font-size:28px}
+  .dog-slot svg,.dog-soul svg{width:100%!important;height:100%!important}
+  .dog-pass,.dog-flag{position:absolute;bottom:10px}
+  .dog-pass{left:calc(6px + .7 * (100% - 80px) + 52px);height:30px;border-left:2px dashed #e7a93b;font-size:9px;padding-left:3px}
+  .dog-flag{right:8px;width:3px;height:36px;background:#ccc}
+  .dog-flag::after{content:'';position:absolute;right:3px;top:0;width:18px;height:12px;background:conic-gradient(#111 25%,#fff 0 50%,#111 0 75%,#fff 0) 0 0/9px 6px}
+  .dog-fx,.dog-fx b,.dog-soul{position:absolute;inset:0;pointer-events:none}
+  .dog-fx b{opacity:0;font-size:14px}
+  /* walk, then power up */
+  .happy .dog-run{animation:dogGo 1.2s linear}
+  .happy .dog-slot{animation:dogBob .3s 4 alternate,dogPower 1.2s 1.2s}
+  .happy .dog-fx{border-radius:50%;animation:dogAura 1.2s 1.2s}
+  .happy .dog-fx b{left:calc(var(--i) * 9px);top:30px;animation:dogRise .9s calc(1.2s + var(--i) * .07s)}
+  /* electrocuted */
+  .hurt .dog-slot{animation:dogZap 1.2s steps(2,end)}
+  .hurt .dog-fx b{left:calc(var(--i) * 11px - 6px);top:calc(var(--i) * 13px % 34px - 8px);animation:dogBolt .25s calc(var(--i) * .05s) 4}
+  .hurt.dog-track{animation:dogFlash .6s steps(2,end) 2}
+  /* death and soul */
+  .dead .dog-slot{transform:rotate(180deg) translateY(-4px);filter:grayscale(1) brightness(.8)}
+  .dog-soul{opacity:0;filter:brightness(0) invert(1) drop-shadow(0 0 5px #9ef);animation:dogSoul 2.6s ease-out .3s infinite}
+  .dead.hurt .dog-slot{animation:dogZap 1.1s steps(2,end),dogFall .5s 1.1s both}
+  .dead.hurt .dog-soul{animation-delay:1.6s}
+  /* celebration */
+  .party .dog-slot{animation:dogParty .8s ease-in-out 1.3s 5}
+  .party .dog-fx b{left:calc(var(--i) * 14px - 20px);top:0;font-size:12px;animation:dogConfetti 1.1s calc(1.2s + var(--i) * .12s) 3}
+  @keyframes dogGo{from{left:calc(6px + var(--from) * (100% - 80px))}}
+  @keyframes dogBob{to{transform:translateY(-3px)}}
+  @keyframes dogPower{30%,70%{transform:scale(1.18);filter:drop-shadow(0 0 7px #ffd83d) brightness(1.3)}}
+  @keyframes dogAura{40%{box-shadow:0 0 18px 8px #ffd83d88}}
+  @keyframes dogRise{20%{opacity:1}to{opacity:0;transform:translateY(-34px)}}
+  @keyframes dogZap{0%,20%,40%,60%,80%{transform:translateX(-3px) rotate(-6deg);filter:brightness(2.4) drop-shadow(0 0 6px #4cf)}10%,30%,50%,70%,90%{transform:translateX(3px) rotate(6deg);filter:invert(1) drop-shadow(0 0 4px #ff0)}}
+  @keyframes dogBolt{50%{opacity:1}}
+  @keyframes dogFlash{50%{background:#7df3ff55}}
+  @keyframes dogFall{from{transform:none;filter:none}}
+  @keyframes dogSoul{15%{opacity:.75}to{opacity:0;transform:translate(10px,-44px) scale(.8)}}
+  @keyframes dogParty{25%{transform:translateY(-16px) rotate(-14deg)}50%{transform:none}75%{transform:translateY(-16px) rotate(14deg)}}
+  @keyframes dogConfetti{15%{opacity:1}to{opacity:0;transform:translateY(40px) rotate(260deg)}}
+  /* pixel look */
+  .dog-track{border:3px solid #3b2415;border-radius:0;font-family:monospace;background:linear-gradient(#8fd0ff33,#8fd0ff14)}
+  .dog-track::after{height:10px;background:repeating-linear-gradient(90deg,#5fae5a 0 6px,#4a9347 6px 12px)}
+  .dog-hud{font-family:monospace}
+  .dog-hp{height:10px;border:2px solid #3b2415;border-radius:0}
+  .dog-hp i{-webkit-mask:repeating-linear-gradient(90deg,#000 0 6px,#0000 6px 8px);mask:repeating-linear-gradient(90deg,#000 0 6px,#0000 6px 8px)}
+  .dog-run,.dog-slot{width:56px;height:40px}
+  .dog-slot .f2{display:none}
+  .happy .dog-run{animation-timing-function:steps(12)}
+  .happy .f1{animation:dogFrame .3s steps(1) 4}
+  .happy .f2{display:inline;animation:dogFrame .3s steps(1) -.15s 4 both;visibility:hidden}
+  .happy .dog-fx{animation-timing-function:steps(4)}
+  .party .dog-slot{animation-timing-function:steps(6)}
+  @keyframes dogFrame{0%{visibility:visible}50%,100%{visibility:hidden}}
+  /* smoother motion */
+  .dog-run,.dog-slot{width:64px;height:48px}
+  .dog-run{bottom:4px;left:calc(6px + var(--to) * (100% - 92px))}
+  .dog-pass{left:calc(70% - 2px)}
+  .dog-slot{transform-origin:50% 100%}
+  .dog-slot .leg,.dog-slot .t1{visibility:hidden}
+  .dog-slot .l0{visibility:visible}
+  .dog-slot .t0{animation:dogFrame .5s steps(1) infinite}
+  .dog-slot .t1{animation:dogFrame .5s steps(1) -.25s infinite}
+  .dog-slot .blink{opacity:0;animation:dogBlink 3.2s steps(1) infinite}
+  .happy .dog-run{animation:dogGo 1.4s cubic-bezier(.35,0,.35,1)}
+  .happy .dog-slot{animation:dogBob .175s ease-in-out 8 alternate,dogPower 1.2s 1.4s}
+  .happy .leg{animation:dogCycle .35s steps(1) 4}
+  .happy .l0{animation-delay:0s}
+  .happy .l1{animation-delay:-.2625s}
+  .happy .l2{animation-delay:-.175s}
+  .happy .l3{animation-delay:-.0875s}
+  .happy .dog-fx{animation:dogAura 1.2s 1.4s}
+  .happy .dog-fx b{animation-delay:calc(1.4s + var(--i) * .07s)}
+  .party .dog-slot{animation:dogParty .9s cubic-bezier(.3,.6,.4,1) 1.5s 5}
+  .dead .dog-slot .t0,.dead .dog-slot .t1{animation:none}
+  .dead .dog-slot{transform-origin:50% 50%}
+  @keyframes dogCycle{0%{visibility:visible}25%,100%{visibility:hidden}}
+  @keyframes dogBlink{94%{opacity:1}}
+  @keyframes dogPower{15%{transform:scale(1.15,.82)}40%{transform:translateY(-8px) scale(.94,1.14);filter:drop-shadow(0 0 7px #ffd83d) brightness(1.3)}75%{transform:scale(1.12);filter:drop-shadow(0 0 7px #ffd83d) brightness(1.2)}}
+  @keyframes dogParty{12%{transform:scale(1.18,.8)}40%{transform:translateY(-20px) scale(.94,1.1) rotate(-10deg)}60%{transform:translateY(-20px) rotate(10deg)}84%{transform:scale(1.18,.82)}}
+  /* lively motion + scenery */
+  /* leg fix: the offset frames run longer so all four end together at 1.4s */
+  .happy .l1{animation-iteration-count:4.75}
+  .happy .l2{animation-iteration-count:4.5}
+  .happy .l3{animation-iteration-count:4.25}
+  .dog-track{background:radial-gradient(circle,#ffe27a 0 8px,#ffe27a55 9px 13px,#0000 14px) calc(100% - 44px) 20px/32px 32px no-repeat,radial-gradient(60% 100% at 50% 100%,#5fae5a55 98%,#0000) 0 calc(100% - 8px)/150px 26px repeat-x,linear-gradient(#8fd0ff55,#8fd0ff14)}
+  .dog-track::before{content:'';position:absolute;left:0;right:0;top:24px;height:18px;opacity:.55;background:radial-gradient(ellipse 16px 6px at 24px 12px,#fff 96%,#0000),radial-gradient(circle 8px at 30px 9px,#fff 96%,#0000);background-size:170px 18px;animation:dogCloud 18s linear infinite}
+  .dog-run::before{content:'';position:absolute;left:12px;right:10px;bottom:-1px;height:5px;border-radius:50%;background:#0005}
+  .dog-slot{position:relative}
+  .dog-slot .up{animation:dogBreathe 1.6s steps(1) infinite}
+  .happy .up{animation:dogStride .175s steps(1) 8}
+  .happy .t0{animation-duration:.2s}
+  .happy .t1{animation-duration:.2s;animation-delay:-.1s}
+  .happy .dog-slot{animation:dogBob .175s ease-in-out 8 alternate,dogPower 1.3s 1.4s}
+  .happy .dog-run::before{animation:dogShadow 1.3s 1.4s}
+  .happy .dog-run::after{content:'';position:absolute;left:6px;bottom:1px;width:4px;height:4px;opacity:0;background:#d9c7a0;animation:dogDust .35s ease-out 4}
+  .happy .dog-fx::after{content:'';position:absolute;left:4px;right:4px;bottom:-4px;height:16px;border:2px solid #ffd83d;border-radius:50%;opacity:0;animation:dogRing .6s ease-out 1.9s}
+  .party .dog-run::before{animation:dogHop .9s cubic-bezier(.3,.6,.4,1) 1.5s 5}
+  .dead .up{animation:none}
+  @keyframes dogCloud{to{background-position-x:170px}}
+  @keyframes dogBreathe{50%{transform:translateY(1px)}}
+  @keyframes dogStride{50%{transform:translateY(-1px)}}
+  @keyframes dogBob{from{transform:rotate(-4deg)}to{transform:translateY(-4px) rotate(3deg)}}
+  /* crouch, leap, hang, slam, settle */
+  @keyframes dogPower{0%{transform:none;animation-timing-function:ease-out}18%{transform:scale(1.18,.76);animation-timing-function:cubic-bezier(.2,.8,.3,1)}42%{transform:translateY(-10px) scale(.92,1.12) rotate(-8deg);filter:drop-shadow(0 0 7px #ffd83d) brightness(1.35)}55%{transform:translateY(-11px) scale(1.02) rotate(-4deg);filter:drop-shadow(0 0 10px #ffd83d) brightness(1.4);animation-timing-function:cubic-bezier(.6,0,1,.6)}70%{transform:scale(1.24,.74);filter:drop-shadow(0 0 7px #ffd83d) brightness(1.2)}82%{transform:translateY(-4px) scale(.95,1.07)}91%{transform:scale(1.05,.95)}100%{transform:none}}
+  @keyframes dogShadow{18%{transform:scaleX(1.2)}42%,55%{transform:scaleX(.55);opacity:.45}70%{transform:scaleX(1.3)}}
+  @keyframes dogHop{40%,60%{transform:scaleX(.55);opacity:.45}}
+  @keyframes dogDust{0%{opacity:.9;box-shadow:0 0 #d9c7a0,4px -2px #d9c7a0}100%{opacity:0;transform:translate(-12px,-5px);box-shadow:-6px 2px #d9c7a0,6px -7px #d9c7a0}}
+  @keyframes dogRing{0%{opacity:1;transform:scale(.4)}100%{opacity:0;transform:scale(1.9)}}
+  @media (prefers-reduced-motion:reduce){.dog-track::before,.dog-run::before,.dog-run::after,.dog-fx::after{animation:none!important}}
+  /* dog is one fixed size on every screen (only browser zoom scales it); the track just gets longer */
+  /* dog on: buttons + dog sit together at the bottom of the screen */
+  body:has(.run-dock){min-height:100dvh}
+  #pageBody:has(.run-dock){display:flex;flex-direction:column;align-self:stretch}
+  .run-dock{flex:1 0 auto;display:flex;flex-direction:column;position:sticky;bottom:0;z-index:60}
+  .run-dock .dog-track{margin:auto 0 0;flex:none;background-color:var(--bg-deep)}
+  html body:has(.run-dock)::after{display:none}
+  @media (max-height:600px){.run-dock{position:static}}
+  @media (prefers-reduced-motion:reduce){.dog-track,.dog-track *{animation:none!important}}
+  /* borderless, no sky; hills + clouds are generated once per page load */
+  .dog-track{border:0;background:var(--dog-hills) left 0 bottom 8px/960px 40px repeat-x}
+  .run-dock .dog-track{background-color:transparent;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+  .dog-track::before{top:18px;height:32px;background:var(--dog-clouds) 0 0/960px 32px repeat-x;animation:dogCloud 80s linear infinite}
+  @keyframes dogCloud{to{background-position-x:960px}}
+  .dog-run,.dog-slot{width:48px;height:36px}
+  .dog-run{left:calc(6px + var(--to) * (100% - 76px))}
+  .dog-run::before{left:9px;right:8px;height:4px}
+  .dog-pass{left:70%}
+  @keyframes dogGo{from{left:calc(6px + var(--from) * (100% - 76px))}}
+  @media (prefers-reduced-motion:reduce){.dog-track::before{animation:none}}
+</style>
 </head>
 <body>
 <!-- The rail is a sibling of #pageBody, not a child: every render replaces
@@ -1744,14 +1879,76 @@ function tickClass(p){
 }
 
 // ================= Render: run screen =================
+// Optional study dog. Fails once mistakes pass 30% of the set.
+let dogLast = null, dogMiss = null;
+// random scenery, built once so it doesn't reshuffle on every answer
+(function(){
+  const r = (a, b) => a + Math.random() * (b - a);
+  const set = (name, h, body) => document.documentElement.style.setProperty(name,
+    'url("data:image/svg+xml,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="960" height="' + h + '">' + body + '</svg>') + '")');
+  let d = 'M0 40L0 30', x = 0;
+  while(x < 960){
+    const w = Math.min(r(70, 190), 960 - x), peak = r(6, 30);
+    for(let i = 1; i <= 8; i++){
+      const t = i / 8, noise = i < 8 ? r(-1.8, 1.8) : 0;
+      d += 'L' + (x + w * t).toFixed(1) + ' ' + (30 - Math.sin(Math.PI * t) * (30 - peak) + noise).toFixed(1);
+    }
+    x += w;
+  }
+  set('--dog-hills', 40, '<path fill="#5fae5a" fill-opacity=".33" d="' + d + 'L960 40Z"/>');
+  let c = '';
+  for(let i = 0; i < 6; i++){
+    const s = r(.6, 1.25);
+    c += '<g transform="translate(' + (i * 160 + r(5, 110)).toFixed(0) + ' ' + r(1, 32 - 18 * s).toFixed(0) + ') scale(' + s.toFixed(2) + ')"><ellipse cx="18" cy="12" rx="17" ry="6"/><circle cx="' + r(14, 24).toFixed(0) + '" cy="9" r="' + r(6, 9).toFixed(0) + '"/></g>';
+  }
+  set('--dog-clouds', 32, '<g fill="#fff" opacity=".45">' + c + '</g>');
+})();
+// Pixel corgi (32x24) facing right. One letter = one pixel.
+const DOG_ART = {"body":["..................k.........k...",".................ksk.......kok..",".................kssk.....kook..",".................kssskkkkkoook..",".................kspsoooooopok..","................kssooooowooook..","................kssooooowooook..","................kosoonwowooook..","................kosoonnowooookk.","..........kkkkkkoosooooowwwwwnnk",".......kkkoooooooosooooowwwwwnnk",".....kkoooooooooooooooowwwwwwwwk","....koohhhhhhhhhhhooooowwwwwwwwk","...koooooooooooooooooooownnnwwk.","...kooooooooooooooowwoooowttwk..","...kosoooooowwwwwwwwwwwwwwttk...","....kossowwwwwwwwwwwwwwwwkkk....",".....kkoswwwwwwwwwwwwwwwk.......",".......kkkoowwwwwwwwwkkk........","..........kkkkkkkkkkk...........","................................","................................","................................","................................"],"tail":[["................................","................................","................................","................................","................................","................................","..kk............................",".kwwk...........................","kowwk...........................","kook............................",".kook...........................",".koookk.........................","..kkoook........................","....kok.........................",".....k..........................","................................","................................","................................","................................","................................","................................","................................","................................","................................"],["................................","................................","................................","................................","................................","................................","................................","................................","................................",".kk.............................","kwwk............................","owwk............................","koookkk.........................",".koooook........................","..kkkkok........................","......k.........................","................................","................................","................................","................................","................................","................................","................................","................................"]],"legs":[["................................","................................","................................","................................","................................","................................","................................","................................","................................","................................","................................","................................","................................","................................","................................","........kk.kk.....kk.kk.........",".......ksskook...ksskook........",".......ksskook...ksskook........",".......ksskook...ksskook........","......kssk.kook.kssk.kook.......","......kssk.kook.kssk.kook.......","......kwwwkkwwwkkwwwkkwwwk......","......kwwwkkwwwkkwwwkkwwwk......",".......kkk..kkk..kkk..kkk......."],["................................","................................","................................","................................","................................","................................","................................","................................","................................","................................","................................","................................","................................","................................","................................","........kk.kk.....kk.kk.........",".......ksskook...ksskook........",".......ksskook...ksskook........","........kskook....kskook........","........kssook....kssook........","........kwwook....kwwook........","........kwwwwwk...kwwwwwk.......",".........kkwwwk....kkwwwk.......","...........kkk.......kkk........"],["................................","................................","................................","................................","................................","................................","................................","................................","................................","................................","................................","................................","................................","................................","................................","........kk.kk.....kk.kk.........",".......ksskook...ksskook........",".......ksskook...ksskook........",".......ksskook...ksskook........","........ksook.....ksook.........","........ksook.....ksook.........","........kwwwwk....kwwwwk........","........kwwwwk....kwwwwk........",".........kkkk......kkkk........."],["................................","................................","................................","................................","................................","................................","................................","................................","................................","................................","................................","................................","................................","................................","................................","........kk.kk.....kk.kk.........",".......ksskook...ksskook........",".......ksskook...ksskook........",".......ksskkok...ksskkok........",".......ksskkook..ksskkook.......",".......ksskkwwwk.ksskkwwwk......",".......kwwwkwwwk.kwwwkwwwk......",".......kwwwkkkk..kwwwkkkk.......","........kkk.......kkk..........."]]};
+const DOG_INK = { k:'#3b2415', o:'#e8943a', s:'#b96a24', h:'#ffb860', w:'#fff1d6', p:'#f4a6a0', n:'#1b1008', t:'#e5607a' };
+function pixels(rows){
+  const d = {};   // one path per colour, joining neighbouring pixels
+  rows.forEach((r, y) => r.replace(/([^.])\1*/g, (run, c, x) => { d[c] = (d[c] || '') + 'M' + x + ' ' + y + 'h' + run.length + 'v1h-' + run.length + 'z'; return run; }));
+  return Object.keys(d).map(c => '<path fill="' + DOG_INK[c] + '" d="' + d[c] + '"/>').join('');
+}
+function dogSvg(dead){
+  return '<svg viewBox="0 0 32 24" shape-rendering="crispEdges" aria-hidden="true">' +
+    '<g class="ground">' + DOG_ART.legs.map((f, i) => '<g class="leg l' + i + '">' + pixels(f) + '</g>').join('') + '</g><g class="up">' +
+    DOG_ART.tail.map((f, i) => '<g class="t' + i + '">' + pixels(f) + '</g>').join('') +
+    pixels(DOG_ART.body) +
+    (dead ? '<path stroke="#1b1008" stroke-width=".7" d="M20.5 6.5l3 3m0-3l-3 3"/>'
+          : '<path class="blink" fill="#e8943a" d="M21 7h2v1h-2z"/>') + '</g></svg>';
+}
+function renderDogTrack(){
+  if(!studyOn('dog')) return '';
+  const n = answersLog.filter(a => a && !a.skipped && a.isCorrect).length;
+  const w = answersLog.filter(a => a && !a.skipped && !a.isCorrect).length;
+  const total = order.length, allowed = Math.floor(total * 0.3), pass = Math.ceil(total * 0.7);
+  const dead = w > allowed;
+  const from = dogLast === null ? n : dogLast;
+  const hurt = dogMiss !== null && w > dogMiss;
+  const happy = !dead && n > from;
+  const party = happy && ((from < pass && n >= pass) || n === total);
+  dogLast = n; dogMiss = w;
+  const hp = Math.max(0, 100 * (1 - w / (allowed + 1)));
+  const msg = dead ? 'Failed: the dog died' : n === total ? 'Perfect run! 🏆' : n >= pass ? 'Passed! 🎉' : (allowed - w) + ' mistake' + (allowed - w === 1 ? '' : 's') + ' left';
+  const bit = party ? ['🎉','🎊','⭐'] : hurt ? ['⚡'] : happy ? ['✨','⚡'] : [];
+  const fx = bit.length ? [0,1,2,3,4,5].map(i => '<b style="--i:' + i + '">' + bit[i % bit.length] + '</b>').join('') : '';
+  return '<div class="dog-track' + (party ? ' party' : '') + (happy ? ' happy' : '') + (hurt ? ' hurt' : '') + (dead ? ' dead' : '') + '" style="--from:' + (from / total) + ';--to:' + (n / total) + '">' +
+    '<div class="dog-hud">HP <div class="dog-hp"><i style="width:' + hp + '%;background:' + (hp > 50 ? '#46b96b' : hp > 25 ? '#e7a93b' : '#e5484d') + '"></i></div><span role="status">' + msg + '</span></div>' +
+    '<span class="dog-pass">70%</span><span class="dog-flag"></span>' +
+    '<div class="dog-run"><div class="dog-slot">' + dogSvg(dead) + '</div><div class="dog-fx">' + fx + '</div>' + (dead ? '<div class="dog-soul">' + dogSvg(true) + '</div>' : '') + '</div></div>';
+}
+
 function renderRun(){
   const body = document.getElementById('pageBody');
+  const dog = renderDogTrack(), footer = renderFooter();
   body.innerHTML =
     renderHeader() +
     renderTickStrip() +
     renderCountsRow() +
     '<div id="cardSlot"></div>' +
-    renderFooter();
+    (dog ? '<div class="run-dock">' + footer + dog + '</div>' : footer);
   renderCard();
   wireHeader();
   wireFooter();

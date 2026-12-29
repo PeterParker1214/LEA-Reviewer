@@ -5,9 +5,9 @@ require('../../assets/study.js');
 const S = globalThis.LEAStudy;
 
 // settings: confidence on, recall off by default; toggles persist
-assert.deepStrictEqual(S.settings(), { confidence: true, recall: false });
+assert.deepStrictEqual(S.settings(), { confidence: true, recall: false, dog: false });
 S.setSetting('recall', true); S.setSetting('confidence', false);
-assert.deepStrictEqual(S.settings(), { confidence: false, recall: true });
+assert.deepStrictEqual(S.settings(), { confidence: false, recall: true, dog: false });
 
 // recallable
 assert(S.recallable({ o: ['Sanding Sealer', 'Wood Primer', 'Enamel', 'Lacquer'] }));
