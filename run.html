@@ -1905,8 +1905,8 @@ function selectAnswer(item, origIdx, conf){
   const isCorrect = origIdx === item.c;
   answersLog[pos] = conf ? { selected: origIdx, isCorrect, conf } : { selected: origIdx, isCorrect };
   LEAAudio.playSfx(isCorrect ? 'correct' : 'wrong');
-  const o = recordStudyOutcome(SUBJECT.id, MODULE.id, order[pos], isCorrect, conf || null, firstTryRun);
-  if(o.master) noteMastered(order[pos]);
+  if(LEAStudy.outcome(isCorrect, conf || null, firstTryRun).master) noteMastered(order[pos]); // check first
+  recordStudyOutcome(SUBJECT.id, MODULE.id, order[pos], isCorrect, conf || null, firstTryRun); // then save
   if(pos === frontier && frontier < order.length - 1) frontier = pos + 1;
   else if(pos === frontier) frontier = pos;
   saveResumeState();
