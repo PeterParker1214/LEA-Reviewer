@@ -825,6 +825,7 @@
   @media (prefers-reduced-motion:reduce){.dog-track::before{animation:none}}
   .dog-say{position:absolute;z-index:4;bottom:45px;left:calc(6px + var(--to) * (100% - 12px));transform:translateX(calc(var(--to) * -100%));white-space:nowrap;font-size:11px;font-weight:700;line-height:1;padding:4px 8px;color:#3b2415;background:#fff;border:2px solid #3b2415;border-radius:8px;animation:dogSay .35s cubic-bezier(.3,1.6,.5,1) both}
   .happy .dog-say{animation-delay:1.3s}
+  .hurt .dog-say{animation-delay:1.2s}
   @keyframes dogSay{from{opacity:0;scale:.3;translate:0 8px}}
 </style>
 </head>
@@ -1883,12 +1884,25 @@ function tickClass(p){
 
 // ================= Render: run screen =================
 // Optional study dog. Fails once mistakes pass 30% of the set.
-let dogLast = null, dogMiss = null;
+let dogLast = null, dogMiss = null, dogNow = null, dogTimer = 0;
 const DOG_SAYS = {
-  right: ['Good human!','Nailed it!','Tail is wagging!','Keep going!','Look at you!','Oh, you did study.','Lucky? Prove it again.','Fine, I am impressed.'],
-  wrong: ['Ouch. Shake it off.','You got the next one.','Read that one again.','Close! Probably.','Was that a guess?','Bold choice.','My fur is smoking.','I chew better answers.'],
-  dead: ['Avenge me.','Tell my bone I love it.','Ghost says: review time.','Still here. Still judging.']
+  right: ['Good human!','Nailed it!','Tail is wagging!','Keep going!','Look at you!','Oh, you did study.','Lucky? Prove it again.','Fine, I am impressed.','Brownie approves.','Treat unlocked! For me.','Big brain, small treat?','Zoomies!','That was clean.','Who\'s a good reviewer?','Architect behavior.','I knew you knew that.','Paws up!','Licensed energy.','Again! Again!','Woof. That\'s a yes.','Sniffed it out.','You may pet me.','Straight to the board.','Too easy for you?','Brownie is proud.','Solid like a footing.','Plumb, level, correct.','My human is smart.','Keep that up.','Arf-firmative!','Belly rubs earned.','No notes. Just wags.'],
+  wrong: ['Ouch. Shake it off.','You got the next one.','Read that one again.','Close! Probably.','Was that a guess?','Bold choice.','My fur is smoking.','I chew better answers.','Brownie saw that.','That one bit me.','Paws. Breathe. Retry.','We don\'t talk about that.','Check the explanation.','I felt that in my tail.','Hmm. Sniff it again.','Not that one, friend.','Write that one down.','Better here than the board.','Ruff. Very ruff.','I still like you.','Did you skim it?','My treat flew away.','Cracked like bad concrete.','Zap! Why, human?','Learn it, then avenge me.','Head tilt. Really?','One bone to pick.','Mistakes feed the brain.','Brownie needs a minute.','Slow down, speedy.','You knew it. Almost.','That\'s tomorrow\'s point.'],
+  party: ['Passing! Zoomies time!','Brownie party!','We did it, human!','Board exam who?','Confetti for the good human!','Treats for everyone!','Arkitekto na this!','Tail at maximum speed!'],
+  dead: ['Avenge me.','Tell my bone I love it.','Ghost says: review time.','Still here. Still judging.','Brownie has left the chat.','Bury me with my notes.','Haunting you until you pass.','Retake it. For Brownie.','I believed in you.','Heaven has unlimited treats.']
 };
+// Shuffle bag: every line is used once before any repeats.
+const dogBags = {};
+let dogSaid = '';
+function dogLine(kind){
+  let bag = dogBags[kind];
+  if(!bag || !bag.length){
+    bag = dogBags[kind] = DOG_SAYS[kind].slice();
+    for(let i = bag.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); [bag[i], bag[j]] = [bag[j], bag[i]]; }
+    if(bag[bag.length - 1] === dogSaid) bag.reverse();
+  }
+  return dogSaid = bag.pop();
+}
 // random scenery, built once so it doesn't reshuffle on every answer
 (function(){
   const r = (a, b) => a + Math.random() * (b - a);
@@ -1931,23 +1945,53 @@ function renderDogTrack(){
   if(!studyOn('dog')) return '';
   const n = answersLog.filter(a => a && !a.skipped && a.isCorrect).length;
   const w = answersLog.filter(a => a && !a.skipped && !a.isCorrect).length;
+  const key = n + ',' + w + ',' + order.length;
+  if(dogNow && dogNow.key === key) return dogNow.html;   // no new answer: same reaction, same line
   const total = order.length, allowed = Math.floor(total * 0.3), pass = Math.ceil(total * 0.7);
   const dead = w > allowed;
   const from = dogLast === null ? n : dogLast;
   const hurt = dogMiss !== null && w > dogMiss;
   const happy = !dead && n > from;
   const party = happy && ((from < pass && n >= pass) || n === total);
-  const lines = dogMiss === null || !(hurt || n > from) ? null : DOG_SAYS[dead ? 'dead' : hurt ? 'wrong' : 'right'];
-  const say = lines ? '<span class="dog-say">' + lines[Math.floor(Math.random() * lines.length)] + '</span>' : '';
+  const kind = dogMiss === null || !(hurt || n > from) ? null : dead ? 'dead' : hurt ? 'wrong' : party ? 'party' : 'right';
+  const say = kind ? '<span class="dog-say">' + dogLine(kind) + '</span>' : '';
   dogLast = n; dogMiss = w;
   const hp = Math.max(0, 100 * (1 - w / (allowed + 1)));
-  const msg = dead ? 'Failed: the dog died' : n === total ? 'Perfect run! 🏆' : n >= pass ? 'Passed! 🎉' : (allowed - w) + ' mistake' + (allowed - w === 1 ? '' : 's') + ' left';
+  const msg = dead ? 'Failed: Brownie died' : n === total ? 'Perfect run! 🏆' : n >= pass ? 'Passed! 🎉' : (allowed - w) + ' mistake' + (allowed - w === 1 ? '' : 's') + ' left';
   const bit = party ? ['🎉','🎊','⭐'] : hurt ? ['⚡'] : happy ? ['✨','⚡'] : [];
   const fx = bit.length ? [0,1,2,3,4,5].map(i => '<b style="--i:' + i + '">' + bit[i % bit.length] + '</b>').join('') : '';
-  return '<div class="dog-track' + (party ? ' party' : '') + (happy ? ' happy' : '') + (hurt ? ' hurt' : '') + (dead ? ' dead' : '') + '" style="--from:' + (from / total) + ';--to:' + (n / total) + '">' +
+  const html = '<div class="dog-track' + (party ? ' party' : '') + (happy ? ' happy' : '') + (hurt ? ' hurt' : '') + (dead ? ' dead' : '') + '" style="--from:' + (from / total) + ';--to:' + (n / total) + '">' +
     '<div class="dog-hud">HP <div class="dog-hp"><i style="width:' + hp + '%;background:' + (hp > 50 ? '#46b96b' : hp > 25 ? '#e7a93b' : '#e5484d') + '"></i></div><span role="status">' + msg + '</span></div>' +
     '<span class="dog-pass">70%</span><span class="dog-flag"></span>' + say +
     '<div class="dog-run"><div class="dog-slot">' + dogSvg(dead) + '</div><div class="dog-fx">' + fx + '</div>' + (dead ? '<div class="dog-soul">' + dogSvg(true) + '</div>' : '') + '</div></div>';
+  clearTimeout(dogTimer);
+  dogNow = { key, html, pos, at: performance.now(), react: happy || hurt };
+  return html;
+}
+// The page is rebuilt on every render, so put Brownie's animations back where
+// they were. Once on another question for 1.5s, he settles down.
+function dogResume(){
+  const track = document.querySelector('.dog-track');
+  if(!track) return;
+  const t = performance.now() - dogNow.at;
+  track.getAnimations({ subtree: true }).forEach(a => { a.currentTime = t; });
+  if(pos === dogNow.pos) return;
+  dogNow.pos = pos;
+  clearTimeout(dogTimer);
+  if(dogNow.react) dogTimer = setTimeout(dogSettle, 1500);
+}
+function dogSettle(){
+  const track = document.querySelector('.dog-track');
+  if(!track) return;
+  const slot = track.querySelector('.dog-run .dog-slot'), was = getComputedStyle(slot).transform;
+  track.classList.remove('happy', 'party', 'hurt');
+  track.querySelector('.dog-fx').innerHTML = '';
+  const calm = track.cloneNode(true), say = track.querySelector('.dog-say');
+  if(calm.querySelector('.dog-say')) calm.querySelector('.dog-say').remove();
+  dogNow.html = calm.outerHTML;
+  dogNow.react = false;
+  slot.animate([{ transform: was }, { transform: getComputedStyle(slot).transform }], 250);
+  if(say) say.animate({ opacity: 0 }, { duration: 250, fill: 'forwards' }).onfinish = () => say.remove();
 }
 
 function renderRun(){
@@ -1959,6 +2003,7 @@ function renderRun(){
     renderCountsRow() +
     '<div id="cardSlot"></div>' +
     (dog ? '<div class="run-dock">' + footer + dog + '</div>' : footer);
+  dogResume();
   renderCard();
   wireHeader();
   wireFooter();
