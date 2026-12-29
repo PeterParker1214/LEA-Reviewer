@@ -281,7 +281,7 @@
   }
   /* The "more below" softening (blueprint.css) sits just above the answer
      bar, so it never dims the buttons themselves. */
-  html body::after{ bottom:74px; }
+  html body:has(.run-footer)::after{ bottom:74px; }
 
   /* Moving between questions: only the question card moves. It slides off
      like a sheet pulled across the drafting table, the next one slides on,
@@ -823,6 +823,15 @@
   .dog-pass{left:70%}
   @keyframes dogGo{from{left:calc(6px + var(--from) * (100% - 76px))}}
   @media (prefers-reduced-motion:reduce){.dog-track::before{animation:none}}
+  /* results screen: Brownie says his piece */
+  .dog-end{display:flex;flex-direction:column;align-items:center;gap:32px;margin:14px 0}
+  .dog-bubble{position:relative;margin:0;max-width:34ch;padding:10px 14px;border:3px solid #3b2415;background:#fff1d6;color:#3b2415;font:700 13px/1.4 monospace;text-align:center}
+  .dog-bubble::after{content:'';position:absolute;left:calc(50% - 6px);bottom:-11px;border:6px solid transparent;border-top:8px solid #3b2415;border-bottom:0}
+  .dog-end .dog-slot{width:96px;height:72px}
+  .dog-end.won .dog-slot{animation:dogParty .9s cubic-bezier(.3,.6,.4,1) .2s 5}
+  .dog-end.lost .dog-slot{animation:dogSulk 2.4s ease-in-out 3}
+  @keyframes dogSulk{30%,60%{transform:scale(1.06,.9) rotate(-9deg)}}
+  @media (prefers-reduced-motion:reduce){.dog-end .dog-slot,.dog-end .dog-slot *{animation:none!important}}
   .dog-say{position:absolute;z-index:4;bottom:45px;left:calc(6px + var(--to) * (100% - 12px));transform:translateX(calc(var(--to) * -100%));white-space:nowrap;font-size:11px;font-weight:700;line-height:1;padding:4px 8px;color:#3b2415;background:#fff;border:2px solid #3b2415;border-radius:8px;animation:dogSay .35s cubic-bezier(.3,1.6,.5,1) both}
   .happy .dog-say{animation-delay:1.3s}
   .hurt .dog-say{animation-delay:1.2s}
@@ -1777,6 +1786,7 @@ function renderResultsCard(opts){
       '</div>' +
       newlyRow +
     '</div>' +
+    brownieEnd(correct, total) +
     (missed > 0
       ? '<button class="res-primary" id="drillMissesBtn"><span class="rp-title">Retake the ' + missed + ' you missed</span><span class="rp-go">\u2192</span></button>'
       : '<div class="res-clean">Nothing to revisit \u2014 every item correct.</div>') +
@@ -1891,6 +1901,17 @@ const DOG_SAYS = {
   party: ['Passing! Zoomies time!','Brownie party!','We did it, human!','Board exam who?','Confetti for the good human!','Treats for everyone!','Arkitekto na this!','Tail at maximum speed!'],
   dead: ['Avenge me.','Tell my bone I love it.','Ghost says: review time.','Still here. Still judging.','Brownie has left the chat.','Bury me with my notes.','Haunting you until you pass.','Retake it. For Brownie.','I believed in you.','Heaven has unlimited treats.']
 };
+Object.assign(DOG_SAYS, {
+  passed: ['Congrats. I barely had to bark.','You passed. Who are you and where is my human?','Passed! Don’t let it go to your head. That’s where the answers go.','Look at that, the studying worked. Weird.','Congratulations. I expect this every time now.','Not bad, future Arkitekto. Treats are still mandatory.'],
+  failed: ['Well, that was a sketch. Good thing drafts can be revised.','I’ve seen better scores on a chew toy. Again, you’ve got this.','Not passing yet. Key word: yet. Go fetch those misses.','My tail stopped wagging. Fix it with one retake.','Bold answers. Wrong, but bold. Next round, bold AND right.','Better to flunk here than on board day. Sit. Review. Stay.']
+});
+// Brownie's verdict on the results screen; 70% is the same pass mark as the track.
+function brownieEnd(correct, total){
+  if(!studyOn('dog') || !total) return '';
+  const ok = correct >= Math.ceil(total * 0.7);
+  return '<div class="dog-end ' + (ok ? 'won' : 'lost') + '"><p class="dog-bubble">' + dogLine(ok ? 'passed' : 'failed') + '</p>' +
+    '<div class="dog-slot">' + dogSvg(false) + '</div></div>';
+}
 // Shuffle bag: every line is used once before any repeats.
 const dogBags = {};
 let dogSaid = '';
