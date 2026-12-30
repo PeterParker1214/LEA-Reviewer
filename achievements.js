@@ -3,7 +3,7 @@
 const BADGES = [
   {
     "id": "historian",
-    "icon": "🏛️",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 10l9-6 9 6zM5 20h14M7 10v7M12 10v7M17 10v7M3 22h18\"/></svg>",
     "name": "Historian",
     "how": "Master History of Architecture questions (25/50/100)",
     "secret": false,
@@ -11,7 +11,7 @@ const BADGES = [
   },
   {
     "id": "master-builder",
-    "icon": "🧱",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 5h18v14H3zM3 12h18M9 5v7M15 12v7\"/></svg>",
     "name": "Master Builder",
     "how": "Master Building Technology questions (25/50/100)",
     "secret": false,
@@ -19,7 +19,7 @@ const BADGES = [
   },
   {
     "id": "city-shaper",
-    "icon": "🗺️",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15\"/></svg>",
     "name": "City Shaper",
     "how": "Master Principles of Planning questions (25/50/100)",
     "secret": false,
@@ -27,7 +27,7 @@ const BADGES = [
   },
   {
     "id": "by-the-book",
-    "icon": "📜",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 6c-2-2-5-2-9-1v14c4-1 7-1 9 1 2-2 5-2 9-1V5c-4-1-7-1-9 1zM12 6v14\"/></svg>",
     "name": "By the Book",
     "how": "Master Professional Practice questions (25/50/100)",
     "secret": false,
@@ -35,7 +35,7 @@ const BADGES = [
   },
   {
     "id": "visionary",
-    "icon": "✏️",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 20l1-4L16 5l3 3L8 19zM14 7l3 3\"/></svg>",
     "name": "The Visionary",
     "how": "Master Architectural Design questions (25/50/100)",
     "secret": false,
@@ -43,7 +43,7 @@ const BADGES = [
   },
   {
     "id": "john-wick",
-    "icon": "🕴️",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6zM8.5 12l2.5 2.5 4.5-5\"/></svg>",
     "name": "John Wick",
     "how": "Keep your dog alive 10 times in a row",
     "secret": false,
@@ -51,7 +51,7 @@ const BADGES = [
   },
   {
     "id": "dog-reaper",
-    "icon": "💀",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 15a8 8 0 1114 0l-2 2v3H7v-3zM10 20v-3M14 20v-3\"/><circle cx=\"9\" cy=\"11\" r=\"1.5\"/><circle cx=\"15\" cy=\"11\" r=\"1.5\"/></svg>",
     "name": "Dog Reaper",
     "how": "Kill your dog 5 times in a row",
     "secret": true,
@@ -59,7 +59,7 @@ const BADGES = [
   },
   {
     "id": "second-chance",
-    "icon": "🐣",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 20s-8-5-8-11a4 4 0 018-2 4 4 0 018 2c0 6-8 11-8 11zM12 9v6M9 12h6\"/></svg>",
     "name": "Second Chance",
     "how": "Save the dog right after losing it",
     "secret": false,
@@ -67,7 +67,7 @@ const BADGES = [
   },
   {
     "id": "plate-night",
-    "icon": "☕",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M20 14A8 8 0 1110 4a7 7 0 0010 10z\"/></svg>",
     "name": "Plate Night",
     "how": "Answer 50 questions after midnight",
     "secret": false,
@@ -75,7 +75,7 @@ const BADGES = [
   },
   {
     "id": "site-regular",
-    "icon": "📅",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 6h16v14H4zM4 10h16M8 3v4M16 3v4M9 15l2 2 4-4\"/></svg>",
     "name": "Site Regular",
     "how": "Study 7 days straight",
     "secret": false,
@@ -83,7 +83,7 @@ const BADGES = [
   },
   {
     "id": "perfect-plumb",
-    "icon": "🎯",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"5\"/><circle cx=\"12\" cy=\"12\" r=\"1\"/></svg>",
     "name": "Perfect Plumb",
     "how": "Score 100% on a module",
     "secret": false,
@@ -91,7 +91,7 @@ const BADGES = [
   },
   {
     "id": "retrofit",
-    "icon": "🏗️",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M14 6a4 4 0 005 5l-9 9-4-4 9-9zM14 6a4 4 0 015-3l-3 3 2 2 3-3\"/></svg>",
     "name": "Retrofit",
     "how": "Master a question you missed 3 times",
     "secret": false,
@@ -99,7 +99,7 @@ const BADGES = [
   },
   {
     "id": "fast-track",
-    "icon": "⚡",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M13 2L4 14h7l-1 8 10-13h-7z\"/></svg>",
     "name": "Fast-Track",
     "how": "Finish a module in record time with at least 80%",
     "secret": false,
@@ -107,7 +107,7 @@ const BADGES = [
   },
   {
     "id": "3am-architect",
-    "icon": "🦉",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M12 7v5h4\"/></svg>",
     "name": "3AM Architect",
     "how": "Score 90% or higher at 3 AM",
     "secret": true,
@@ -115,7 +115,7 @@ const BADGES = [
   },
   {
     "id": "change-order",
-    "icon": "🔁",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 8h15l-4-4M20 16H5l4 4\"/></svg>",
     "name": "Change Order",
     "how": "Switch your answer and get it right",
     "secret": true,
@@ -123,7 +123,7 @@ const BADGES = [
   },
   {
     "id": "back-from-dead",
-    "icon": "🧟",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 12a8 8 0 108-8 8 8 0 00-6 3M5 3v4h4\"/></svg>",
     "name": "Back from the Dead",
     "how": "Pass a module you failed 3 times",
     "secret": true,
@@ -131,7 +131,7 @@ const BADGES = [
   },
   {
     "id": "national-artist",
-    "icon": "👑",
+    "icon": "<svg viewBox=\"0 0 24 24\" width=\"1em\" height=\"1em\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M4 18L3 7l5 4 4-7 4 7 5-4-1 11zM4 21h16\"/></svg>",
     "name": "National Artist",
     "how": "Master every module",
     "secret": true,
@@ -147,7 +147,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>#ach{position:fixed;inset:
   -webkit-mask:radial-gradient(#000 5%,transparent 45%);mask:radial-gradient(#000 5%,transparent 45%);
   animation:spin 18s linear infinite}
 .box{position:relative;width:min(92vw,max(50vw,340px));min-height:50vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#fff;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
-.medal{width:min(26vh,200px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:min(12vh,90px);
+.medal{color:#12304f;width:min(26vh,200px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:min(12vh,90px);
   background:radial-gradient(circle at 35% 30%,#fff3b8,#f4b81f 60%,#a96f00);border:6px double #fff6cf;box-shadow:0 0 50px #ffd35c}
 .box h2{margin:8px 0 0;font-size:clamp(28px,5vw,48px);color:#ffd35c}
 .box p{margin:0}
@@ -190,10 +190,10 @@ function fanfare(){
 window.unlockBadge = id => {
   const b = BADGES.find(x => x.id === id);
   if (!b) return;
-  $('achIcon').textContent = b.icon; $('achName').textContent = b.name; $('achDesc').textContent = b.how;
+  $('achIcon').innerHTML = b.icon; $('achName').textContent = b.name; $('achDesc').textContent = b.how;
   $('ach').classList.add('on'); $('achOk').focus(); fanfare();
   return b;
 };
 // Returns the lobby text, or null if the badge is private or the user chose "hide me"
-window.lobbyMessage = (user, b, hidden) => b.public && !hidden ? `🎉 ${user} unlocked ${b.icon} ${b.name}!` : null;
+window.lobbyMessage = (user, b, hidden) => b.public && !hidden ? `${user} unlocked ${b.name}!` : null;
 })();

@@ -132,9 +132,97 @@
     <div class="rank-chip" id="rankChip"></div>
   </div>
 
+  <button class="tab-btn" id="shelfBtn" style="width:100%;margin-bottom:8px"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v6a4 4 0 01-8 0zM8 6H4v1a4 4 0 004 4M16 6h4v1a4 4 0 01-4 4M12 14v4M8 21h8M10 18h4"/></svg> Trophy shelf</button>
   <div class="tabs-row" id="tabsRow"></div>
   <div id="contentArea"><script>document.write(LEANav.skel('rows', 6))</script></div>
 </div>
+
+<style>
+  #shelf{width:min(94vw,480px);height:min(90vh,760px);padding:0 16px 20px;background:var(--bg-deep);color:var(--ink);border:1px solid var(--line);border-radius:20px}
+  #shelf::backdrop{background:rgba(0,0,0,.6)}
+  .sh-top{position:sticky;top:0;z-index:1;display:flex;align-items:center;justify-content:space-between;padding:12px 0;background:var(--bg-deep)}
+  .sh-top h2{margin:0;font:800 22px var(--font-display);text-transform:uppercase}
+  .sh-count{text-align:center;margin:4px 0 16px;color:var(--muted)}
+  .sh-count b{display:block;font:800 56px/1 var(--font-display);color:var(--ink)}
+  .sh-card,.sh-tile{background:var(--bg-panel);border:1px solid var(--line);border-radius:14px;color:var(--ink)}
+  .sh-card{display:flex;align-items:center;gap:12px;width:100%;padding:12px;margin-bottom:16px;text-align:left;cursor:pointer}
+  .sh-card span:last-child{flex:1}
+  .sh-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  .sh-tile{display:flex;flex-direction:column;align-items:center;gap:6px;padding:14px 6px;cursor:pointer;font-size:12px}
+  .sh-tile small{color:var(--muted)}
+  .hex{--c:#6b7580;display:grid;place-items:center;flex:none;width:62px;height:68px;background:var(--c);font-size:30px;color:#fff;
+    clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+  .hex i{display:grid;place-items:center;width:84%;height:84%;clip-path:inherit;background:rgba(0,0,0,.25);font-style:normal}
+  .sh-big{text-align:center}
+  .sh-big .hex{width:130px;height:144px;font-size:64px;margin:12px auto}
+  #shelf progress{display:block;width:100%;height:8px;margin:6px 0;accent-color:var(--gold)}
+</style>
+<dialog id="shelf" aria-label="Trophy shelf">
+  <div class="sh-top"><h2 style="margin:8px 0 16px"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v6a4 4 0 01-8 0zM8 6H4v1a4 4 0 004 4M16 6h4v1a4 4 0 01-4 4M12 14v4M8 21h8M10 18h4"/></svg> Trophy shelf</h2><form method="dialog"><button class="icon-btn-44" aria-label="Close"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form></div>
+  <div id="shelfBody"></div>
+</dialog>
+<script src="achievements.js?v=2"></script>
+<script>
+// Badge id -> subject id in data/subjects.json
+const SHELF_SUBJECTS = { 'historian':'history', 'master-builder':'building-technology',
+  'city-shaper':'theory-of-architecture-and-planning', 'by-the-book':'professional-practice',
+  'visionary':'architectural-design' };
+const SHELF_TIERS = [25, 50, 100];
+const SHELF_COLORS = ['#b86b32', '#7d93a8', '#d19a2a'];
+const SHELF_SECRET = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 114 2c-1 .8-1.5 1.200-1.5 2.500M12 17.500v.01"/></svg>';
+let shelfItems = [];
+
+const hexHtml = it => '<span class="hex" style="' + (it.color ? '--c:' + it.color : '') + '"><i>' + it.icon + '</i></span>';
+const barHtml = it => '<progress max="' + it.next + '" value="' + it.n + '"></progress><small>' + it.n + ' / ' + it.next + ' mastered</small>';
+
+function shelfItem(b, all){
+  const subject = SHELF_SUBJECTS[b.id];
+  const n = subject ? Object.values(all[subject] || {}).reduce((t, m) => t + (m.mastered || []).length, 0) : 0;
+  const level = subject ? SHELF_TIERS.filter(t => n >= t).length : 0;
+  const hide = b.secret && !level;
+  return { n, level,
+    next: subject ? SHELF_TIERS[level] : 0,
+    color: level ? SHELF_COLORS[level - 1] : '',
+    icon: hide ? SHELF_SECRET : b.icon,
+    name: hide ? '???' : b.name,
+    how: hide ? 'Secret badge. Keep playing to find it.' : b.how,
+    status: level ? 'Level ' + level : 'Locked' };
+}
+
+function shelfGrid(){
+  // closest to the next level first
+  const near = shelfItems.filter(it => it.next).sort((a, b) => b.n / b.next - a.n / a.next)[0];
+  document.getElementById('shelfBody').innerHTML =
+    '<div class="sh-count"><b>' + shelfItems.filter(it => it.level).length + '</b>of ' + shelfItems.length + ' badges unlocked</div>' +
+    (near ? '<button class="sh-card" data-i="' + shelfItems.indexOf(near) + '">' + hexHtml(near) +
+      '<span><small>Almost there</small><br><b>' + near.name + '</b>' + barHtml(near) + '</span></button>' : '') +
+    '<div class="sh-grid">' + shelfItems.map((it, i) =>
+      '<button class="sh-tile" data-i="' + i + '">' + hexHtml(it) + '<b>' + it.name + '</b><small>' + it.status + '</small></button>'
+    ).join('') + '</div>';
+}
+
+document.getElementById('shelfBody').onclick = e => {
+  const hit = e.target.closest('button');
+  if(!hit) return;
+  if(!hit.dataset.i){ shelfGrid(); return; }
+  const it = shelfItems[hit.dataset.i];
+  document.getElementById('shelfBody').innerHTML =
+    '<button class="tab-btn" style="width:100%">All badges</button>' +
+    '<div class="sh-big">' + hexHtml(it) + '<h3>' + it.name + '</h3><p>' + it.status + '</p><p>' + it.how + '</p>' +
+    (it.next ? barHtml(it) : '') + '</div>';
+};
+
+document.getElementById('shelfBtn').onclick = async () => {
+  const body = document.getElementById('shelfBody');
+  body.textContent = 'Loading…';
+  document.getElementById('shelf').showModal();
+  const { data: { session } } = await sb.auth.getSession();
+  const { data, error } = await sb.from('progress').select('data').eq('user_id', session.user.id).maybeSingle();
+  if(error){ body.textContent = 'Couldn’t load your progress. Close this and try again.'; return; }
+  shelfItems = BADGES.map(b => shelfItem(b, (data && data.data) || {}));
+  shelfGrid();
+};
+</script>
 
 <script>
 const SUPABASE_URL = 'https://rjrrprbvsmflzncojbtq.supabase.co';
