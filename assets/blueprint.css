@@ -982,7 +982,8 @@ html .counts-text > span { white-space:nowrap; }
   html .counts-row { flex-wrap:nowrap; }
   html .counts-text { flex:1; min-width:0; }   /* Jump stays on the right; counts wrap if tight */
 }
-@media (max-width:420px) {   /* five buttons and the name do not fit on one line */
-  html .home-top-bar { flex-wrap:wrap; }
-  html .home-top-bar .home-wordmark { order:-1; flex-basis:100%; }
+@media (max-width:599px) {   /* title scales to the space left between the buttons */
+  html .home-top-bar .home-wordmark { flex:1; min-width:0; container-type:inline-size; white-space:nowrap; }
+  html .home-wordmark .hw-eyebrow { font-size:min(calc(11px * var(--ts,1)), 8.6cqi); }
+  html .home-wordmark .hw-title { font-size:min(calc(20px * var(--ts,1)), 15.6cqi); }
 }
