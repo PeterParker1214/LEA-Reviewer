@@ -203,22 +203,47 @@ window.lobbyMessage = (user, b, hidden) => b.public && !hidden ? `${user} unlock
 const SUBJECTS = { 'historian':'history', 'master-builder':'building-technology',
   'city-shaper':'theory-of-architecture-and-planning', 'by-the-book':'professional-practice',
   'visionary':'architectural-design' };
-const COLORS = ['#6b7580', '#b86b32', '#7d93a8', '#d19a2a'];
-const CROWN = '<svg class="crown" viewBox="0 0 24 12" aria-hidden="true"><path d="M2 11L1 2l6 4 5-5 5 5 6-4-1 9z" fill="#f0c268" stroke="#8a5d00"/></svg>';
+// rim light, rim dark, face light, face dark
+const METAL = [['#aab3bd','#515b66','#5d6772','#333b45'], ['#ffc493','#8a441c','#c9763f','#6e3414'],
+  ['#f4f9ff','#6c8299','#90a9c2','#465b73'], ['#fff3a8','#a86f00','#e8ae22','#8a5800']];
+const HEX = 'M50 8 93 32V84L50 108 7 84V32Z';
+const grad = (id, a, b) => '<linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' + a + '"/><stop offset=".5" stop-color="' + b + '"/><stop offset=".72" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient>';
+
+document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
+  METAL.map((m, i) => grad('bdgR' + i, m[0], m[1]) + grad('bdgF' + i, m[2], m[3])).join('') + '</defs></svg>');
 
 document.head.insertAdjacentHTML('beforeend', `<style>
-.bdg{position:relative;display:inline-grid;place-items:center;flex:none;width:var(--s);height:calc(var(--s) * 1.1);font-size:calc(var(--s) * .48);color:#fff;vertical-align:middle}
-.bdg b,.bdg i,.bdg.l2::before,.bdg.l3::before{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
-.bdg b{position:relative;display:grid;place-items:center;width:100%;height:100%;background:var(--c)}
-.bdg i{display:grid;place-items:center;width:84%;height:84%;background:rgba(0,0,0,.25);font-style:normal}
-.bdg.l2::before,.bdg.l3::before{content:"";position:absolute;inset:-9%;background:var(--c);opacity:.45}
-.bdg.l3{filter:drop-shadow(0 0 6px #f0c268)}
-.bdg .crown{position:absolute;z-index:1;width:70%;left:15%;top:-22%}
+.bdg{position:relative;display:inline-block;flex:none;width:var(--s);height:calc(var(--s) * 1.12);color:#fff;vertical-align:middle;line-height:0}
+.bdg>svg{width:100%;height:100%;overflow:visible}
+.bdg .ic{position:absolute;left:0;right:0;top:52%;transform:translateY(-50%);display:flex;justify-content:center;font-size:calc(var(--s) * .42);filter:drop-shadow(0 2px 1px #0008)}
+.bdg .sheen{position:absolute;inset:7% 7% 4%;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);overflow:hidden}
+.bdg .sheen::after{content:"";position:absolute;top:-20%;bottom:-20%;width:30%;left:-60%;transform:skewX(-20deg);background:linear-gradient(90deg,#fff0,#fff9,#fff0);animation:bdgSheen 3.5s ease-in-out infinite}
+.bdg.l2>svg,.bdg.l3>svg{animation:bdgGlow 2.4s ease-in-out infinite}
+.bdg.l2{--glow:#bcd8f5}.bdg.l3{--glow:#ffd24a}
+.bdg .spark{position:absolute;width:calc(var(--s) * .13);height:calc(var(--s) * .13);left:var(--x);top:var(--y);background:var(--glow);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:bdgSpark 2s var(--d) ease-in-out infinite both}
+@keyframes bdgSheen{0%,55%{left:-60%}90%,100%{left:140%}}
+@keyframes bdgGlow{0%,100%{filter:drop-shadow(0 0 2px var(--glow))}50%{filter:drop-shadow(0 0 8px var(--glow))}}
+@keyframes bdgSpark{0%,100%{opacity:0;transform:scale(.2)}50%{opacity:1;transform:translateY(-6px) scale(1) rotate(45deg)}}
 .lea-pin{position:absolute;z-index:2;pointer-events:none;line-height:0}
+@media (prefers-reduced-motion:reduce){.bdg *,.bdg *::after{animation:none!important}.bdg .spark,.bdg .sheen{display:none}}
 </style>`);
 
-window.badgeHtml = (icon, level = 0, size = 62) =>
-  '<span class="bdg l' + level + '" style="--s:' + Math.round(size * (1 + Math.max(0, level - 1) * .08)) + 'px;--c:' + COLORS[level] + '"><b><i>' + icon + '</i></b>' + (level === 3 ? CROWN : '') + '</span>';
+const SPARKS = [['2%','18%',0], ['84%','10%',.5], ['90%','62%',1.1], ['0%','70%',1.5], ['46%','-4%',.8]];
+window.badgeHtml = (icon, level = 0, size = 62) => {
+  const dots = [[50,15],[86,35],[86,81],[50,101],[14,81],[14,35]];
+  // every level fills the same box; higher ones add ornament, not size
+  return '<span class="bdg l' + level + '" style="--s:' + size + 'px"><svg viewBox="0 0 100 112" aria-hidden="true">' +
+    '<path d="' + HEX + '" fill="url(#bdgR' + level + ')" stroke="url(#bdgR' + level + ')" stroke-width="7" stroke-linejoin="round"/>' +
+    '<path d="M50 19 83 38V78L50 97 17 78V38Z" fill="url(#bdgF' + level + ')" stroke="#0006" stroke-width="2"/>' +
+    '<path d="M50 23 79 40V54Q50 44 21 54V40Z" fill="#fff" opacity=".16"/>' +
+    (level ? dots.map(d => '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="2.4" fill="#fff" opacity=".85"/>').join('') : '') +
+    (level >= 2 ? '<path d="M27 69q3 15 19 20M73 69q-3 15-19 20M28 75l-6 1M33 82l-6 3M40 87l-3 6M72 75l6 1M67 82l6 3M60 87l3 6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>' : '') +
+    (level === 3 ? '<path d="M31 25 28 4 41 13 50 0 59 13 72 4 69 25Z" fill="url(#bdgR3)" stroke="#6b4500" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="16" r="3.5" fill="#e2604a"/>' : '') +
+    '</svg><span class="ic">' + icon + '</span>' +
+    (level ? '<span class="sheen"></span>' : '') +
+    (level >= 2 && size > 30 ? SPARKS.slice(0, level === 3 ? 5 : 2).map(p => '<i class="spark" style="--x:' + p[0] + ';--y:' + p[1] + ';--d:' + p[2] + 's"></i>').join('') : '') +
+    '</span>';
+};
 
 if (!window.leaClient) return;
 const sb = leaClient();
