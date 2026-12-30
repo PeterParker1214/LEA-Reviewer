@@ -134,44 +134,52 @@ window.LEAShareCard = async function (d) {
   return c;
 };
 
-/* "Copy question" (and, once answered, "Copy with answer") under the choices. */
+/* Icon buttons beside the question number: copy (or share) the question and,
+   once answered, the version with the right choice marked. */
 LEAShareCard.buttons = function (slot, data, answer, why) {
-  var at = slot.querySelector('.options');
-  if (!at) return;
-  var row = document.createElement('div'); row.className = 'chip-row';
-  function add(label, extra) {
-    var b = document.createElement('button'); b.type = 'button'; b.className = 'chip-btn'; b.textContent = label;
+  var no = slot.querySelector('.page-no'), card = slot.querySelector('.bp-card');
+  if (!no && !card) return;
+  var verb = matchMedia('(pointer:coarse)').matches ? 'Share' : 'Copy';
+  var ICON = {
+    question: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15H4V4h11v1"/>',
+    answer: '<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M8.5 13l2.5 2.5 4.5-5"/>',
+    done: '<path d="M5 12.5l4.5 4.5L19 7"/>',
+    fail: '<path d="M6 6l12 12M18 6L6 18"/>'
+  };
+  function svg(k) { return '<svg viewBox="0 0 24 24" aria-hidden="true">' + ICON[k] + '</svg>'; }
+  var row = document.createElement('span'); row.className = 'share-icons';
+  function add(kind, extra) {
+    var label = verb + (kind === 'answer' ? ' with answer' : ' question');
+    var b = document.createElement('button'); b.type = 'button'; b.className = 'share-ic ' + kind;
+    function show(k, text) { b.innerHTML = svg(k); b.title = text; b.setAttribute('aria-label', text); }
+    show(kind, label);
     b.onclick = function () {
-      function done(t) { b.textContent = t; setTimeout(function () { b.textContent = label; }, 1800); }
+      function done(k, t) { b.disabled = false; show(k, t); setTimeout(function () { show(kind, label); }, 1800); }
       var png = LEAShareCard(Object.assign({}, data, extra)).then(function (c) {
         return new Promise(function (ok, no) { c.toBlob(function (p) { p ? ok(p) : no(new Error('no png')); }, 'image/png'); });
       });
       function save() {
         return png.then(function (p) {
           var a = document.createElement('a'); a.href = URL.createObjectURL(p); a.download = 'lea-question.png'; a.click();
-          setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000); done('Saved ✓');
+          setTimeout(function () { URL.revokeObjectURL(a.href); }, 1000); done('done', 'Saved');
         });
       }
-      b.textContent = 'Making image…';
+      b.disabled = true;   // dimmed while the picture is made
       // phones: the share sheet reaches Messenger more reliably than pasting
       var phone = matchMedia('(pointer:coarse)').matches && navigator.canShare &&
         navigator.canShare({ files: [new File([''], 'a.png', { type: 'image/png' })] });
       var job = phone
-        ? png.then(function (p) { return navigator.share({ files: [new File([p], 'lea-question.png', { type: 'image/png' })] }); }).then(function () { done('Shared ✓'); })
+        ? png.then(function (p) { return navigator.share({ files: [new File([p], 'lea-question.png', { type: 'image/png' })] }); }).then(function () { done('done', 'Shared'); })
         // Safari only allows the copy if write() is called right away, with the promise
-        : new Promise(function (ok) { ok(navigator.clipboard.write([new ClipboardItem({ 'image/png': png })])); }).then(function () { done('Copied ✓'); });
+        : new Promise(function (ok) { ok(navigator.clipboard.write([new ClipboardItem({ 'image/png': png })])); }).then(function () { done('done', 'Copied'); });
       job.catch(function (e) {
-        if (e && e.name === 'AbortError') { b.textContent = label; return; }   // share sheet closed
-        return save().catch(function () { done('Could not make the image'); });
+        if (e && e.name === 'AbortError') { b.disabled = false; return; }   // share sheet closed
+        return save().catch(function () { done('fail', 'Could not make the image'); });
       });
     };
     row.appendChild(b);
   }
-  add(phone_label('question'), {});
-  if (answer != null) add(phone_label('answer'), { answer: answer, why: why });
-  function phone_label(kind) {
-    var verb = matchMedia('(pointer:coarse)').matches ? 'Share' : 'Copy';
-    return '⧉ ' + verb + (kind === 'answer' ? ' with answer' : ' question');
-  }
-  at.after(row);
+  if (answer != null) add('answer', { answer: answer, why: why });   // left of copy, so copy stays put
+  add('question', {});
+  if (no) no.before(row); else card.prepend(row);   // exam and mixed cards have no number on them
 };

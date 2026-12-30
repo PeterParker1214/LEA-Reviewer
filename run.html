@@ -240,6 +240,15 @@
   .mnemo-items li{ display:flex; gap:10px; padding:3px 0; }
   .mnemo-items .k{ flex-shrink:0; min-width:3.2em; font-family:var(--font-mono); font-size:calc(11.5px * var(--ts,1)); color:var(--blue-bright); padding-top:1px; }
   .mnemo-more{ display:block; padding:0 12px 10px; font-family:var(--font-mono); font-size:calc(11.5px * var(--ts,1)); letter-spacing:.04em; text-transform:uppercase; color:var(--blue-bright); }
+  .share-icons{ display:flex; gap:6px; margin-left:auto; margin-right:8px; flex:none; }
+  .bp-card > .share-icons{ justify-content:flex-end; margin:0 0 8px; }
+  .share-ic{ display:grid; place-items:center; width:32px; height:32px; padding:0; background:none; border:1px solid var(--line); border-radius:8px; color:var(--muted); cursor:pointer; }
+  .share-ic svg{ display:block; width:17px; height:17px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .share-ic:hover{ color:var(--gold-bright); border-color:var(--gold); }
+  .share-ic:disabled{ opacity:.5; }
+  .share-ic.answer{ animation:share-pop .35s cubic-bezier(.34,1.56,.64,1); }
+  @keyframes share-pop{ from{ transform:scale(0); } }
+  @media (prefers-reduced-motion:reduce){ .share-ic.answer{ animation:none; } }
   .chip-row{ display:flex; gap:8px; margin-top:12px; }
   .speak-btn{
     display:inline-flex; align-items:center; justify-content:center; vertical-align:-3px;
@@ -687,7 +696,7 @@
 <script src="assets/presence.js?v=168"></script>
 <script>if(window.LEAPresence) LEAPresence.init({});</script>
 <script src="assets/quiz-resume.js?v=168"></script>
-<script src="assets/share-card.js?v=168"></script>
+<script src="assets/share-card.js?v=169"></script>
 <script src="assets/theme.js?v=168" data-alt-class="light-mode" data-default-is="dark"></script>
 <script src="assets/nav.js?v=168"></script>
 <script src="assets/audio.js?v=168"></script>

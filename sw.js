@@ -30,7 +30,7 @@
 // the last change (the subject list moving to network-first) shipped without
 // one, which left the old copy sitting in the old cache on every device that
 // had visited before.
-const VERSION = 'lea-v168';
+const VERSION = 'lea-v169';
 const SHELL = VERSION + '-shell';
 const DATA = VERSION + '-data';
 const VENDOR = VERSION + '-vendor';
@@ -71,7 +71,7 @@ const SHELL_URLS = [
   'assets/coffee.js?v=168',
   'assets/avatar.js?v=168',
   'assets/quiz-resume.js?v=168',
-  'assets/share-card.js?v=168',
+  'assets/share-card.js?v=169',
   'assets/lea-confirm.js?v=168',
   'assets/theme.js?v=168',
   'assets/icons.js?v=168',
