@@ -12,7 +12,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Search — LEA Reviewer</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/sb-client.js?v=157"></script>
+<script src="assets/sb-client.js?v=168"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -56,7 +56,7 @@
   .search-form svg{ position:absolute; left:16px; top:50%; transform:translateY(-50%); width:16px; height:16px; color:var(--muted); }
   .search-form input{
     width:100%; min-height:44px; background:var(--bg-panel-2); border:1px solid var(--line); border-radius:12px;
-    padding:0 16px 0 42px; color:var(--ink); font-family:var(--font-body); font-size:15px;
+    padding:0 16px 0 42px; color:var(--ink); font-family:var(--font-body); font-size:calc(15px * var(--ts,1));
   }
   .search-form input::placeholder{ color:var(--muted); }
   .search-form input:focus{ outline:none; border-color:var(--gold-bright); }
@@ -67,15 +67,15 @@
     -webkit-mask-image:linear-gradient(90deg, #000 calc(100% - 28px), transparent); mask-image:linear-gradient(90deg, #000 calc(100% - 28px), transparent); }
   .chip-row::-webkit-scrollbar{ display:none; }
   .filter-chip{
-    flex-shrink:0; min-height:36px; font-family:var(--font-body); font-weight:600; font-size:11px; letter-spacing:.08em; text-transform:uppercase;
+    flex-shrink:0; min-height:36px; font-family:var(--font-body); font-weight:600; font-size:calc(11px * var(--ts,1)); letter-spacing:.08em; text-transform:uppercase;
     background:var(--bg-panel); border:1px solid var(--line); color:var(--muted);
     padding:0 14px; border-radius:0; cursor:pointer; white-space:nowrap;
   }
   .filter-chip.active{ border-color:var(--gold); color:var(--gold-bright); background:color-mix(in srgb, var(--gold) 8%, transparent); }
 
   .results-summary{ display:flex; justify-content:space-between; align-items:center; margin-bottom:14px; gap:10px; flex-wrap:wrap; }
-  .results-count{ font-family:var(--font-body); font-weight:500; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
-  .drill-all-link{ font-family:var(--font-body); font-weight:600; font-size:12px; letter-spacing:.08em; text-transform:uppercase; color:var(--gold-bright); text-decoration:none; white-space:nowrap; }
+  .results-count{ font-family:var(--font-body); font-weight:500; font-size:calc(11px * var(--ts,1)); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); }
+  .drill-all-link{ font-family:var(--font-body); font-weight:600; font-size:calc(12px * var(--ts,1)); letter-spacing:.08em; text-transform:uppercase; color:var(--gold-bright); text-decoration:none; white-space:nowrap; }
   .drill-all-link:hover{ text-decoration:underline; }
 
   .result-card{
@@ -84,40 +84,40 @@
   }
   .result-card:hover{ border-color:var(--gold); }
   .result-card .rc-meta{ display:flex; justify-content:space-between; align-items:flex-start; gap:10px; margin-bottom:8px; }
-  .result-card .rc-loc{ min-width:0; font-family:var(--font-body); font-weight:500; font-size:11px; line-height:1.4; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
-  .result-card .rc-status{ flex-shrink:0; font-family:var(--font-body); font-weight:600; font-size:11px; letter-spacing:.06em; text-transform:uppercase; padding:2px 8px; border-radius:0; white-space:nowrap; }
+  .result-card .rc-loc{ min-width:0; font-family:var(--font-body); font-weight:500; font-size:calc(11px * var(--ts,1)); line-height:1.4; color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
+  .result-card .rc-status{ flex-shrink:0; font-family:var(--font-body); font-weight:600; font-size:calc(11px * var(--ts,1)); letter-spacing:.06em; text-transform:uppercase; padding:2px 8px; border-radius:0; white-space:nowrap; }
   .result-card .rc-status.mastered{ color:var(--good); border:1px solid var(--good); }
   .result-card .rc-status.flagged{ color:var(--gold-bright); border:1px solid var(--gold); }
   .result-card .rc-status.unmastered{ color:var(--muted); border:1px solid var(--line); }
   .result-card .rc-status.unseen{ color:var(--blue-bright); border:1px solid color-mix(in srgb, var(--blue-bright) 50%, transparent); }
-  .result-card .rc-text{ font-size:14px; line-height:1.5; }
+  .result-card .rc-text{ font-size:calc(14px * var(--ts,1)); line-height:1.5; }
   .result-card .rc-text b{ color:var(--gold-bright); font-weight:700; }
 
   /* Empty state: recent searches, then every subject, then one line of help. */
-  .es-label{ font-family:var(--font-body); font-weight:500; font-size:11px; letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:8px 0 10px; }
+  .es-label{ font-family:var(--font-body); font-weight:500; font-size:calc(11px * var(--ts,1)); letter-spacing:.08em; text-transform:uppercase; color:var(--muted); margin:8px 0 10px; }
   .es-recent{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:20px; }
-  .es-recent button{ min-height:36px; padding:0 12px; background:var(--bg-panel); border:1px solid var(--line); border-radius:0; color:var(--ink); font-family:var(--font-body); font-size:14px; cursor:pointer; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .es-recent button{ min-height:36px; padding:0 12px; background:var(--bg-panel); border:1px solid var(--line); border-radius:0; color:var(--ink); font-family:var(--font-body); font-size:calc(14px * var(--ts,1)); cursor:pointer; max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   .es-recent button:hover{ border-color:var(--gold); }
   .es-subjects{ display:grid; grid-template-columns:1fr 1fr; gap:8px; margin-bottom:20px; }
   .es-subjects a{ display:flex; align-items:center; min-height:52px; padding:8px 12px; background:var(--bg-panel); border:1px solid var(--line); text-decoration:none; color:var(--ink);
-    font-family:var(--font-display); font-weight:700; font-size:15px; line-height:1.1; text-transform:uppercase; text-wrap:balance; }
+    font-family:var(--font-display); font-weight:700; font-size:calc(15px * var(--ts,1)); line-height:1.1; text-transform:uppercase; text-wrap:balance; }
   .es-subjects a:hover{ border-color:var(--gold); }
-  .es-help{ font-family:var(--font-body); font-size:13px; color:var(--muted); line-height:1.6; }
-  .state-note{ font-family:var(--font-body); font-size:13px; color:var(--muted); text-align:center; padding:30px 0; }
+  .es-help{ font-family:var(--font-body); font-size:calc(13px * var(--ts,1)); color:var(--muted); line-height:1.6; }
+  .state-note{ font-family:var(--font-body); font-size:calc(13px * var(--ts,1)); color:var(--muted); text-align:center; padding:30px 0; }
   .theme-toggle{
     position:fixed; top:16px; right:16px; z-index:50;
     background:var(--bg-panel); border:1px solid var(--line); color:var(--gold-bright);
-    font-size:15px; width:34px; height:34px;
+    font-size:calc(15px * var(--ts,1)); width:34px; height:34px;
     border-radius:8px; cursor:pointer; display:flex; align-items:center; justify-content:center; line-height:1;
   }
 </style>
-<link rel="stylesheet" href="assets/blueprint.css?v=157">
-<script src="assets/theme.js?v=157" data-alt-class="light-mode" data-default-is="dark"></script>
-<script src="assets/nav.js?v=157"></script>
-<script src="assets/quiz-source.js?v=157"></script>
-<script src="assets/module-progress.js?v=157"></script>
-<script src="assets/offline.js?v=157"></script>
-<script src="assets/presence.js?v=157"></script>
+<link rel="stylesheet" href="assets/blueprint.css?v=168">
+<script src="assets/theme.js?v=168" data-alt-class="light-mode" data-default-is="dark"></script>
+<script src="assets/nav.js?v=168"></script>
+<script src="assets/quiz-source.js?v=168"></script>
+<script src="assets/module-progress.js?v=168"></script>
+<script src="assets/offline.js?v=168"></script>
+<script src="assets/presence.js?v=168"></script>
 <script>if(window.LEAPresence) LEAPresence.init({});</script>
 </head>
 <body>

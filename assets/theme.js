@@ -142,7 +142,7 @@
     }).catch(function () {});   // offline: the usual fonts stay
   }
 
-  /* Text size. Pages size text in px, so the whole page is zoomed and reflows. */
+  /* Text size. Only text scales: every font size is multiplied by --ts. */
   var SIZES = { xs: ['XS', 0.88], s: ['S', 0.94], m: ['M', 1], l: ['L', 1.1], xl: ['XL', 1.2] };
   var sizeNow = 'm';
   try { var z = localStorage.getItem('leaSize'); if (SIZES[z]) sizeNow = z; } catch (e) {}
@@ -150,7 +150,7 @@
     if (!SIZES[id]) return;
     sizeNow = id;
     try { localStorage.setItem('leaSize', id); } catch (e) {}
-    document.documentElement.style.zoom = SIZES[id][1];
+    document.documentElement.style.setProperty('--ts', SIZES[id][1]);
   }
   function setSize(id) { applySize(id); save(); }
   applySize(sizeNow);

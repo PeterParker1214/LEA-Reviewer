@@ -67,10 +67,10 @@ window.LEAResume = (function () {
       '.lea-resume-modal{background:var(--bg-panel,#0e1c28);color:var(--ink,#eef1e9);' +
       'border:1px solid var(--line,rgba(111,168,207,0.20));border-radius:10px;max-width:420px;' +
       'width:100%;padding:26px 24px;box-shadow:0 24px 60px rgba(0,0,0,0.5);}' +
-      '.lea-resume-title{font-size:18px;font-weight:700;margin:0 0 10px;}' +
-      '.lea-resume-text{font-size:14px;line-height:1.55;color:var(--muted,#8b98a5);margin:0 0 22px;}' +
+      '.lea-resume-title{font-size:calc(18px * var(--ts,1));font-weight:700;margin:0 0 10px;}' +
+      '.lea-resume-text{font-size:calc(14px * var(--ts,1));line-height:1.55;color:var(--muted,#8b98a5);margin:0 0 22px;}' +
       '.lea-resume-actions{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;}' +
-      '.lea-resume-btn{padding:10px 18px;border-radius:5px;font-size:13px;font-weight:700;' +
+      '.lea-resume-btn{padding:10px 18px;border-radius:5px;font-size:calc(13px * var(--ts,1));font-weight:700;' +
       'cursor:pointer;border:1px solid var(--line,rgba(111,168,207,0.25));background:none;' +
       'color:var(--ink,#eef1e9);font-family:inherit;}' +
       '.lea-resume-btn:hover{background:rgba(255,255,255,0.08);}' +

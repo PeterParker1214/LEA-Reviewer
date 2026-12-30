@@ -108,13 +108,13 @@
   display: flex; align-items: baseline; justify-content: space-between; gap: 12px;
   border-bottom: 1px solid var(--line); padding-bottom: 8px; margin-bottom: 12px;
 }
-.page-no { font-family: var(--font-display); font-weight: 800; font-size: 17px; line-height: 1; white-space: nowrap; }
-.page-no small { font-family: var(--font-body); font-weight: 500; font-size: 11px; letter-spacing: .06em; color: var(--muted); }
+.page-no { font-family: var(--font-display); font-weight: 800; font-size: calc(17px * var(--ts,1)); line-height: 1; white-space: nowrap; }
+.page-no small { font-family: var(--font-body); font-weight: 500; font-size: calc(11px * var(--ts,1)); letter-spacing: .06em; color: var(--muted); }
 
 /* The topic is printed, not stuck on: no fill, no chip. */
 .section-tag {
   display: inline; padding: 0; background: none; color: var(--blue-bright);
-  font-family: var(--font-body); font-size: 11px; font-weight: 600;
+  font-family: var(--font-body); font-size: calc(11px * var(--ts,1)); font-weight: 600;
   letter-spacing: .08em; text-transform: uppercase;
 }
 
@@ -122,7 +122,7 @@
    exam frames use for run-state notes ("due today", "no feedback yet"). */
 .clock-chip {
   display: block; padding: 0; margin: 0 0 12px; border: 0;
-  font-family: var(--font-body); font-size: 11px; font-weight: 500;
+  font-family: var(--font-body); font-size: calc(11px * var(--ts,1)); font-weight: 500;
   letter-spacing: .08em; text-transform: uppercase; color: var(--muted);
 }
 .clock-chip.blue {
@@ -136,14 +136,14 @@
 .options { gap: 0; }
 .opt {
   display: flex; min-height: 52px; padding: 10px 2px; gap: 12px; align-items: center;
-  font-size: 14.5px; background: none;
+  font-size: calc(14.5px * var(--ts,1)); background: none;
   border: 0; border-bottom: 1px dotted var(--line);
 }
 .options .opt:last-child { border-bottom: 0; }
 .opt .letter {
   width: 26px; height: 26px; border-radius: 50%; flex-shrink: 0;
   display: flex; align-items: center; justify-content: center;
-  font-family: var(--font-body); font-weight: 600; font-size: 11.5px; color: var(--muted);
+  font-family: var(--font-body); font-weight: 600; font-size: calc(11.5px * var(--ts,1)); color: var(--muted);
   border: 1.5px solid color-mix(in srgb, var(--ink) 40%, transparent);
   box-shadow: inset 0 1px 2px color-mix(in srgb, var(--bg-deep) 55%, transparent);
 }
@@ -159,7 +159,7 @@
 .opt.dim { opacity: .42; }
 .opt.correct::after, .opt.incorrect::after, .opt.chosen-tag::after {
   margin-left: auto; padding-left: 10px; flex-shrink: 0; content: "";
-  font-family: var(--font-body); font-weight: 600; font-size: 10px;
+  font-family: var(--font-body); font-weight: 600; font-size: calc(10px * var(--ts,1));
   letter-spacing: .08em; text-transform: uppercase;
 }
 .opt.correct::after { content: "Answer"; color: var(--good); }
@@ -178,12 +178,12 @@
 }
 .explain .verdict {
   float: right; margin: -2px 0 8px 12px; padding: 3px 10px;
-  border: 2.5px solid currentColor; font-size: 19px; letter-spacing: .06em;
+  border: 2.5px solid currentColor; font-size: calc(19px * var(--ts,1)); letter-spacing: .06em;
   transform: rotate(-9deg); opacity: .92;
   animation: lea-stamp 260ms var(--ease-out) both;
 }
 @keyframes lea-stamp { from { transform: rotate(-9deg) scale(1.5); opacity: 0; } }
-.explain .reason { font-size: 14px; line-height: 1.6; color: color-mix(in srgb, var(--ink) 88%, transparent); }
+.explain .reason { font-size: calc(14px * var(--ts,1)); line-height: 1.6; color: color-mix(in srgb, var(--ink) 88%, transparent); }
 @media (prefers-reduced-motion: reduce) {
   .explain .verdict, .opt.chosen-tag .letter, .opt.incorrect .letter { animation: none; }
 }
@@ -192,7 +192,7 @@
 .chip-btn {
   padding: 10px 6px;
   font-family: var(--font-mono);
-  font-size: 9.5px;
+  font-size: calc(9.5px * var(--ts,1));
   letter-spacing: .03em;
   text-transform: uppercase;
   border: 1px solid color-mix(in srgb, var(--gold) 50%, transparent);
@@ -216,7 +216,7 @@
 .filter-chip {
   padding: 0 14px;
   font-family: var(--font-body);
-  font-size: 11px;
+  font-size: calc(11px * var(--ts,1));
   font-weight: 600;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -226,7 +226,7 @@
 .tab-btn {
   padding: 0 8px;
   font-family: var(--font-body);
-  font-size: 12px;
+  font-size: calc(12px * var(--ts,1));
   font-weight: 600;
   letter-spacing: .08em;
   text-transform: uppercase;
@@ -269,7 +269,7 @@ input[type="text"].admin,
 
 @media (min-width: 1120px) {
   .bp-card { padding: 24px 28px 24px 40px; }
-  .opt     { padding: 12px 4px; font-size: 15.5px; }
+  .opt     { padding: 12px 4px; font-size: calc(15.5px * var(--ts,1)); }
 }
 
 /* ============================================================
@@ -358,7 +358,7 @@ button:not(:disabled):active,
 /* iPhone zooms the page into any text box under 16px and leaves it zoomed.
    Touch screens only, so desktop type stays as designed. */
 @media (pointer: coarse) {
-  input:not([type="checkbox"]):not([type="radio"]), textarea, select { font-size: 16px !important; }
+  input:not([type="checkbox"]):not([type="radio"]), textarea, select { font-size: max(16px, calc(16px * var(--ts,1))) !important; }
 }
 
 /* Bottom sheets and modals were display:none, so they popped in and out.
@@ -666,18 +666,18 @@ html.lea-settled .lea-stagger > *, html.lea-snap .lea-stagger > * { animation: n
 .cd-tb { display: grid; grid-template-columns: 1.5fr 1fr 1fr; margin-top: 12px; border: 1px solid var(--line); }
 .cd-tb > div { padding: 7px 9px 6px; min-width: 0; }
 .cd-tb > div + div { border-left: 1px solid var(--line); }
-.cd-tb small { display: block; font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
-.cd-tb b { display: block; font-family: var(--font-display); font-weight: 800; font-size: 18px; line-height: 1.1; margin-top: 2px; color: var(--ink); white-space: nowrap; }
-.cd-tb b span { font-size: 12px; font-weight: 700; color: var(--muted); }
+.cd-tb small { display: block; font-family: var(--font-mono); font-size: calc(11px * var(--ts,1)); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
+.cd-tb b { display: block; font-family: var(--font-display); font-weight: 800; font-size: calc(18px * var(--ts,1)); line-height: 1.1; margin-top: 2px; color: var(--ink); white-space: nowrap; }
+.cd-tb b span { font-size: calc(12px * var(--ts,1)); font-weight: 700; color: var(--muted); }
 
 /* The % on the left, a caption and a measuring tape on the right. */
 .ready-row { display: flex; align-items: flex-end; gap: 16px; }
-.ready-row .rr-num { font-family: var(--font-display); font-weight: 800; font-size: 40px; line-height: .8; color: var(--ink); }
-.ready-row .rr-num small { font-size: 18px; }
+.ready-row .rr-num { font-family: var(--font-display); font-weight: 800; font-size: calc(40px * var(--ts,1)); line-height: .8; color: var(--ink); }
+.ready-row .rr-num small { font-size: calc(18px * var(--ts,1)); }
 .ready-row .rr-scale { flex: 1; min-width: 0; }
 .ready-row .rr-cap { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; margin-bottom: 7px; }
-.ready-row .rr-cap b { font-family: var(--font-display); font-weight: 800; font-size: 16px; text-transform: uppercase; line-height: 1; color: var(--ink); }
-.ready-row .rr-cap span { font-family: var(--font-body); font-weight: 500; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ready-row .rr-cap b { font-family: var(--font-display); font-weight: 800; font-size: calc(16px * var(--ts,1)); text-transform: uppercase; line-height: 1; color: var(--ink); }
+.ready-row .rr-cap span { font-family: var(--font-body); font-weight: 500; font-size: calc(11px * var(--ts,1)); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 /* Tall ticks every 10%, small ticks every 2%, a 6px fill (the same weight as
    the subject bars) and a marker.
    The small ticks are drawn from --muted, not --line: in --line they all but
@@ -968,3 +968,21 @@ html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
 :root[data-theme="sunset"] { background: radial-gradient(circle at 50% 82%, #fff3b0 0 9vmin, rgba(255,214,120,.6) 10vmin, transparent 30vmin) fixed, linear-gradient(#ffe29a, #ffb56b 40%, #ff7e8a 70%, #b76bc4) fixed; }
 :root[data-theme="ocean"] #leaPetals i { top: auto; bottom: -24px; background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.9); border-radius: 50%; animation-name: leaBubble; }
 @keyframes leaBubble { to { transform: translate(var(--drift), calc(-100vh - 48px)); } }
+
+/* Wider font pairings and the XL text size: let text shrink or wrap in the
+   middle instead of spilling to one side. */
+html .masthead h1 { max-width:100%; font-size:calc(clamp(24px, 8vw, 38px) * var(--ts,1)); overflow-wrap:anywhere; text-wrap:balance; }
+html .cd-stats > div { display:flex; flex-direction:column; justify-content:space-between; align-items:center; }
+html .cd-stats b { white-space:normal; }
+html .cd-stats b small, html .cd-tb b span { display:inline-block; white-space:nowrap; }
+html .cd-tb b { white-space:normal; }
+html .ready-row .rr-cap { flex-wrap:wrap; }
+html .counts-text > span { white-space:nowrap; }
+@media (max-width:600px) {
+  html .counts-row { justify-content:center; text-align:center; }
+  html .counts-text { flex-basis:100%; }
+}
+@media (max-width:420px) {   /* five buttons and the name do not fit on one line */
+  html .home-top-bar { flex-wrap:wrap; }
+  html .home-top-bar .home-wordmark { order:-1; flex-basis:100%; }
+}

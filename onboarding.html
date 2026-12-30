@@ -11,7 +11,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Welcome — LEA Reviewer</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
-<script src="assets/sb-client.js?v=157"></script>
+<script src="assets/sb-client.js?v=168"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700;800&family=Architects+Daughter&family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet">
 <style>
@@ -49,24 +49,24 @@
   .ob-bar{ width:26px; height:4px; background:var(--track); }
   .ob-bar.done{ background:var(--gold); }
   .ob-skip{
-    font-family:var(--font-mono); font-size:10px; letter-spacing:.06em; text-transform:uppercase;
+    font-family:var(--font-mono); font-size:calc(10px * var(--ts,1)); letter-spacing:.06em; text-transform:uppercase;
     color:var(--muted); cursor:pointer; background:none; border:0; padding:8px 4px;
   }
   .ob-skip:hover{ color:var(--gold-bright); }
 
-  .ob-step{ font-family:var(--font-mono); font-size:9.5px; letter-spacing:.2em; text-transform:uppercase; color:var(--gold-bright); }
+  .ob-step{ font-family:var(--font-mono); font-size:calc(9.5px * var(--ts,1)); letter-spacing:.2em; text-transform:uppercase; color:var(--gold-bright); }
   .ob-title{
-    font-family:var(--font-display); font-weight:800; font-size:38px; line-height:.95;
+    font-family:var(--font-display); font-weight:800; font-size:calc(38px * var(--ts,1)); line-height:.95;
     margin:10px 0 14px; text-transform:uppercase;
   }
   .ob-title em{ font-style:normal; color:var(--gold-bright); }
-  .ob-body{ font-size:15px; line-height:1.65; color:var(--body-ink); margin-bottom:24px; }
+  .ob-body{ font-size:calc(15px * var(--ts,1)); line-height:1.65; color:var(--body-ink); margin-bottom:24px; }
 
   /* The teaching illustration. Real components, fixed example numbers — it is
      showing how the app behaves, not reporting the reader's own progress. */
   .ob-demo{ background:var(--bg-panel); border:1px solid var(--line); padding:16px; margin-bottom:24px; }
   .ob-demo-head{
-    display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:10px;
+    display:flex; justify-content:space-between; font-family:var(--font-mono); font-size:calc(10px * var(--ts,1));
     letter-spacing:.06em; text-transform:uppercase; color:var(--muted); margin-bottom:8px;
   }
   .ob-demo-head b{ color:var(--gold-bright); font-weight:400; }
@@ -76,25 +76,25 @@
   .ob-ticks i{ flex:1; height:8px; background:var(--line); }
   .ob-ticks i.ok{ background:var(--good); }
   .ob-ticks i.no{ background:var(--bad); }
-  .ob-note{ font-family:var(--font-hand); font-size:14px; color:var(--muted); margin-top:12px; }
+  .ob-note{ font-family:var(--font-hand); font-size:calc(14px * var(--ts,1)); color:var(--muted); margin-top:12px; }
 
   .ob-next{
     min-height:54px; width:100%; display:flex; align-items:center; justify-content:center; gap:10px;
     background:var(--gold); color:#1a1206; border:0; cursor:pointer;
-    font-family:var(--font-mono); font-size:13px; font-weight:700; letter-spacing:.08em; text-transform:uppercase;
+    font-family:var(--font-mono); font-size:calc(13px * var(--ts,1)); font-weight:700; letter-spacing:.08em; text-transform:uppercase;
   }
   .ob-next:hover{ background:var(--gold-bright); }
   .ob-foot{
-    text-align:center; font-family:var(--font-mono); font-size:9.5px; letter-spacing:.05em;
+    text-align:center; font-family:var(--font-mono); font-size:calc(9.5px * var(--ts,1)); letter-spacing:.05em;
     text-transform:uppercase; color:var(--muted); margin-top:12px;
   }
 </style>
-<link rel="stylesheet" href="assets/blueprint.css?v=157">
-<script src="assets/theme.js?v=157" data-alt-class="light-mode" data-default-is="dark"></script>
-<script src="assets/quiz-source.js?v=157"></script>
-<script src="assets/module-progress.js?v=157"></script>
-<script src="assets/offline.js?v=157"></script>
-<script src="assets/presence.js?v=157"></script>
+<link rel="stylesheet" href="assets/blueprint.css?v=168">
+<script src="assets/theme.js?v=168" data-alt-class="light-mode" data-default-is="dark"></script>
+<script src="assets/quiz-source.js?v=168"></script>
+<script src="assets/module-progress.js?v=168"></script>
+<script src="assets/offline.js?v=168"></script>
+<script src="assets/presence.js?v=168"></script>
 <script>if(window.LEAPresence) LEAPresence.init({});</script>
 </head>
 <body>

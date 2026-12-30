@@ -203,7 +203,7 @@ document.head.insertAdjacentHTML('beforeend', `<style>#ach{position:fixed;inset:
   -webkit-mask:radial-gradient(#000 5%,transparent 45%);mask:radial-gradient(#000 5%,transparent 45%);
   animation:spin 18s linear infinite}
 #ach .box{position:relative;width:min(92vw,max(50vw,340px));min-height:50vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#fff;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
-#ach h2{margin:8px 0 0;font-size:clamp(28px,5vw,48px);color:#ffd35c}
+#ach h2{margin:8px 0 0;font-size:calc(clamp(28px,5vw,48px) * var(--ts,1));color:#ffd35c}
 #ach p{margin:0}
 #ach button{margin-top:10px;padding:10px 28px;border:0;border-radius:8px;background:#ffd35c;color:#12304f;font-weight:bold}
 @keyframes spin{to{transform:rotate(360deg)}}
@@ -302,8 +302,8 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .bdg>svg{width:100%;height:100%;overflow:visible}
 .bdg.l2>svg,.bdg.l3>svg{animation:bdgGlow 2.4s ease-in-out infinite}
 .bdg .run{stroke-dasharray:12 88;animation:bdgRun 3s linear infinite}
-.bdg .emb{position:absolute;left:50%;top:5%;transform:translate(-50%,-50%);display:grid;place-items:center;width:26%;height:26%;border-radius:24%;background:#14181f;border:1px solid var(--c);font-size:calc(var(--s) * .17)}
-.bdg .emb.big{top:50%;width:52%;height:52%;border:0;background:none;font-size:calc(var(--s) * .44)}
+.bdg .emb{position:absolute;left:50%;top:5%;transform:translate(-50%,-50%);display:grid;place-items:center;width:26%;height:26%;border-radius:24%;background:#14181f;border:1px solid var(--c);font-size:calc(calc(var(--s) * .17) * var(--ts,1))}
+.bdg .emb.big{top:50%;width:52%;height:52%;border:0;background:none;font-size:calc(calc(var(--s) * .44) * var(--ts,1))}
 .bdg i{position:absolute;left:var(--x);top:var(--y);width:max(3px,7%);height:max(3px,7%);background:var(--c);animation:bdgRise 2.4s var(--d) ease-out infinite both}
 .bdg.l0{filter:grayscale(1);opacity:.45}
 .bdg.l0 *{animation:none}

@@ -53,11 +53,11 @@
     const title = document.createElement('h3');
     title.style.cssText =
       'font-family:var(--font-display,"Big Shoulders Display",sans-serif);font-weight:700;' +
-      'font-size:20px;text-transform:uppercase;margin:0 0 14px;color:var(--ink,#eef1e9);';
+      'font-size:calc(20px * var(--ts,1));text-transform:uppercase;margin:0 0 14px;color:var(--ink,#eef1e9);';
 
     const body = document.createElement('p');
     body.style.cssText =
-      'font-family:' + mono + ';font-size:13px;line-height:1.7;' +
+      'font-family:' + mono + ';font-size:calc(13px * var(--ts,1));line-height:1.7;' +
       'color:var(--muted,#8b98a5);margin:0 0 16px;';
 
     const input = document.createElement('input');
@@ -65,7 +65,7 @@
     input.style.cssText =
       'display:none;width:100%;height:44px;box-sizing:border-box;border-radius:8px;' +
       'background:var(--bg-panel-2,#0a1520);border:1px solid var(--line,rgba(111,168,207,0.20));' +
-      'color:var(--ink,#eef1e9);font-family:' + mono + ';font-size:13px;' +
+      'color:var(--ink,#eef1e9);font-family:' + mono + ';font-size:calc(13px * var(--ts,1));' +
       'padding:0 12px;margin:0 0 14px;';
 
     const yes = document.createElement('button');
@@ -73,7 +73,7 @@
     yes.style.cssText =
       'display:block;width:100%;height:48px;border-radius:10px;cursor:pointer;' +
       'background:var(--gold,#e0a83f);border:1px solid var(--gold,#e0a83f);color:#1a1206;' +
-      'font-family:' + mono + ';font-size:12px;font-weight:700;' +
+      'font-family:' + mono + ';font-size:calc(12px * var(--ts,1));font-weight:700;' +
       'text-transform:uppercase;letter-spacing:.03em;';
 
     const no = document.createElement('button');
@@ -81,7 +81,7 @@
     no.style.cssText =
       'display:block;margin:14px auto 0;background:none;border:none;cursor:pointer;' +
       'color:var(--muted,#8b98a5);font-family:' + mono + ';' +
-      'font-size:11px;text-transform:uppercase;letter-spacing:.05em;';
+      'font-size:calc(11px * var(--ts,1));text-transform:uppercase;letter-spacing:.05em;';
 
     sheet.appendChild(title);
     sheet.appendChild(body);
