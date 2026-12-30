@@ -169,15 +169,18 @@ const SHELF_SECRET = '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="no
 let shelfItems = [];
 
 const hexHtml = (it, size) => badgeHtml(it.icon, it.level, size);
-const barHtml = it => '<progress max="' + it.next + '" value="' + it.n + '"></progress><small>' + it.n + ' / ' + it.next + ' mastered</small>';
+const barHtml = it => '<progress max="' + it.next + '" value="' + it.n + '"></progress><small>' + it.n + ' / ' + it.next + '</small>';
 
 function shelfItem(b, all){
   const subject = SHELF_SUBJECTS[b.id];
-  const n = subject ? Object.values(all[subject] || {}).reduce((t, m) => t + (m.mastered || []).length, 0) : 0;
-  const level = subject ? SHELF_TIERS.filter(t => n >= t).length : 0;
+  const subjects = Object.values(all).map(s => Object.values(s || {}).filter(m => m && Array.isArray(m.mastered))).filter(s => s.length);
+  const n = b.count ? b.count(subjects.flat(), subjects)
+    : subject ? Object.values(all[subject] || {}).reduce((t, m) => t + (m.mastered || []).length, 0) : 0;
+  const tiers = b.tiers || (subject ? SHELF_TIERS : []);
+  const level = tiers.filter(t => n >= t).length;
   const hide = b.secret && !level;
   return { id: b.id, n, level,
-    next: subject ? SHELF_TIERS[level] : 0,
+    next: tiers[level] || 0,
     icon: hide ? SHELF_SECRET : b.icon,
     name: hide ? '???' : b.name,
     how: hide ? 'Secret badge. Keep playing to find it.' : b.how,
@@ -200,14 +203,20 @@ function pinButton(it){
   if(!it.level || !window.LEABadges) return '';
   const now = LEABadges.pinned();
   const on = now.startsWith('!' + it.id + ':');
-  return '<button class="tab-btn" style="width:100%;margin-top:12px" data-pin="' + (on ? '' : it.id) + '">' +
+  return '<button class="tab-btn" style="width:100%;margin-top:12px" data-id="' + it.id + '" data-pin="' + (on ? '' : it.id) + '">' +
     (on ? 'Pinned. Tap for automatic' : 'Pin to my profile') + '</button>';
 }
 
 document.getElementById('shelfBody').onclick = async e => {
   const hit = e.target.closest('button');
   if(!hit) return;
-  if(hit.dataset.pin !== undefined){ hit.disabled = true; await LEABadges.equip(hit.dataset.pin || null); shelfGrid(); return; }
+  if(hit.dataset.pin !== undefined){
+    hit.disabled = true;
+    const problem = await LEABadges.equip(hit.dataset.pin || null);
+    if(problem){ hit.disabled = false; hit.textContent = problem; }
+    else hit.outerHTML = pinButton(shelfItems.find(it => it.id === hit.dataset.id));   // stay here and show the new state
+    return;
+  }
   if(!hit.dataset.i){ shelfGrid(); return; }
   const it = shelfItems[hit.dataset.i];
   document.getElementById('shelfBody').innerHTML =

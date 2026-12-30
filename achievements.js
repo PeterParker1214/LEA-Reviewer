@@ -139,6 +139,27 @@ const BADGES = [
   }
 ];
 
+// ---- Badges the shelf can work out from saved progress. count() gets every module's record. ----
+(() => {
+const svg = d => '<svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="' + d + '"/></svg>';
+const got = m => (m.mastered || []).length;
+const scored = (m, min) => m.bestTotal >= 10 && m.bestCorrect / m.bestTotal >= min;   // 10+ items, so tiny runs don't count
+const add = (id, name, how, d, tiers, count) =>
+  BADGES.push({ id, name, how, icon: svg(d), tiers, count, secret: false, public: true });
+
+add('cornerstone', 'Cornerstone', 'Master questions in any subject (100/500/1000)', 'M3 8h18v10H3zM3 13h18M12 8v5M8 13v5M16 13v5',
+  [100, 500, 1000], mods => mods.reduce((t, m) => t + got(m), 0));
+add('punch-list', 'Punch List', 'Score 80% or higher on modules (3/10/25)', 'M5 4h14v17H5zM9 4V2h6v2M8 11l2 2 4-4M8 17h8',
+  [3, 10, 25], mods => mods.filter(m => scored(m, .8)).length);
+add('well-rounded', 'Well-Rounded', 'Master 25 questions in several subjects (3/5/8)', 'M12 3a9 9 0 100 18 9 9 0 000-18zM12 3v18M3 12h18',
+  [3, 5, 8], (mods, subjects) => subjects.filter(s => s.reduce((t, m) => t + got(m), 0) >= 25).length);
+add('second-coat', 'Second Coat', 'Finish quiz runs (10/50/150)', 'M4 4h13v6H4zM17 7h3v6h-8v3M11 16h2v5h-2z',
+  [10, 50, 150], mods => mods.reduce((t, m) => t + (m.attempts || 0), 0));
+
+Object.assign(BADGES.find(b => b.id === 'perfect-plumb'), {
+  how: 'Score 100% on modules (1/5/10)', tiers: [1, 5, 10], count: mods => mods.filter(m => scored(m, 1)).length });
+})();
+
 (() => {
 document.head.insertAdjacentHTML('beforeend', `<style>#ach{position:fixed;inset:0;z-index:999;display:none;place-items:center;background:rgba(6,18,34,.82);overflow:hidden}
 #ach.on{display:grid}
@@ -198,53 +219,82 @@ window.lobbyMessage = (user, b, hidden) => b.public && !hidden ? `${user} unlock
 
 // ---- Levels and the pinned profile badge ----
 (() => {
-// rim light, rim dark
-const METAL = [['#aab3bd','#515b66'], ['#ffc493','#8a441c'], ['#f4f9ff','#6c8299'], ['#fff3a8','#a86f00']];
-const COLOR = ['#6b7580', '#c9763f', '#90a9c2', '#e8ae22'];
-const grad = ([a, b], i) => '<linearGradient id="bdgR' + i + '" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' + a + '"/><stop offset=".5" stop-color="' + b + '"/><stop offset=".72" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient>';
-document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + METAL.map(grad).join('') + '</defs></svg>');
+// Each badge has its own look: [light, dark, corner ornament, particle shape]. Level adds trim, gems and particles.
+// Ornaments are drawn for the top-left corner and mirrored to the other three.
+const CORNER = {
+  column: 'M0 0H27V6H10Q16 8 13 14Q8 17 7 9H6V27H0Z',
+  brick: 'M0 0H24V8H0ZM0 10H11V18H0ZM0 20H8V28H0Z',
+  leaf: 'M2 2Q22 -3 29 10Q15 15 10 10Q15 15 10 29Q-3 22 2 2Z',
+  ribbon: 'M0 0H27L20 8H8V20L0 27Z',
+  star: 'M9 -4L13 5L22 9L13 13L9 22L5 13L-4 9L5 5Z',
+  gem: 'M9 -3L21 9L9 21L-3 9Z',
+  heart: 'M9 21C-10 8 0 -7 9 3C18 -7 28 8 9 21Z',
+  bolt: 'M0 0H29L15 7H22L9 15L10 9L0 29Z',
+  crown: 'M0 0L13 7L28 0L22 11H11V22L0 28L7 13Z',
+  moon: 'M18 0A11 11 0 1 0 18 20A14 14 0 0 1 18 0Z',
+  ring: 'M9 -2a11 11 0 1 1 0 22a11 11 0 1 1 0-22ZM9 4a5 5 0 1 0 0 10a5 5 0 1 0 0-10Z'
+};
+const BIT = { dot: 'circle(50%)', square: 'inset(0)', star: 'polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)',
+  gem: 'polygon(50% 0,100% 50%,50% 100%,0 50%)', leaf: 'ellipse(32% 50%)', bolt: 'polygon(55% 0,15% 58%,45% 58%,35% 100%,85% 40%,55% 40%)' };
+const LOOK = {
+  'historian': ['#f3dfb0','#8a6a32','column','dot'],        'master-builder': ['#ffa45c','#9c3f16','brick','square'],
+  'city-shaper': ['#8ff0a4','#1d7a46','leaf','leaf'],       'by-the-book': ['#ff8d8d','#8f1f33','ribbon','square'],
+  'visionary': ['#d9a8ff','#6427b5','star','star'],         'john-wick': ['#c9d3e0','#2f3b4f','gem','bolt'],
+  'dog-reaper': ['#b7ff5a','#2d3a12','ring','dot'],         'second-chance': ['#ffa9c9','#b52d6b','heart','dot'],
+  'plate-night': ['#9fb8ff','#27337a','moon','star'],       'site-regular': ['#7ff0e0','#0f6f70','brick','dot'],
+  'perfect-plumb': ['#ffffff','#2f9bd6','ring','gem'],      'retrofit': ['#ffd9a0','#6b7280','ribbon','gem'],
+  'fast-track': ['#fff36b','#d96a00','bolt','bolt'],        '3am-architect': ['#8fe3ff','#3a2f8f','moon','dot'],
+  'change-order': ['#ffb26b','#c2367a','gem','square'],     'back-from-dead': ['#d6ffd0','#4b2a66','leaf','star'],
+  'national-artist': ['#fff3a8','#a86f00','crown','star'],  'cornerstone': ['#d8c3a5','#5f5246','column','square'],
+  'punch-list': ['#a5f3fc','#1d4ed8','ribbon','star'],      'well-rounded': ['#f9a8f0','#0e9aa7','ring','dot'],
+  'second-coat': ['#ff9f9f','#e0523a','heart','leaf'],
+  locked: ['#aab3bd','#515b66','gem','dot']
+};
+const grad = ([id, [a, b]]) => '<linearGradient id="bdg-' + id + '" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' + a + '"/><stop offset=".5" stop-color="' + b + '"/><stop offset=".72" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient>';
+document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + Object.entries(LOOK).map(grad).join('') + '</defs></svg>');
 
 document.head.insertAdjacentHTML('beforeend', `<style>
 .bdg{position:relative;display:inline-block;flex:none;width:var(--s);height:var(--s);line-height:0;vertical-align:middle;color:#fff}
 .bdg>svg{width:100%;height:100%;overflow:visible}
 .bdg.l2>svg,.bdg.l3>svg{animation:bdgGlow 2.4s ease-in-out infinite}
 .bdg .run{stroke-dasharray:12 88;animation:bdgRun 3s linear infinite}
-.bdg .emb{position:absolute;left:50%;top:9%;transform:translate(-50%,-50%);display:grid;place-items:center;width:28%;height:28%;border-radius:24%;background:#14181f;border:1px solid var(--c);font-size:calc(var(--s) * .18)}
+.bdg .emb{position:absolute;left:50%;top:5%;transform:translate(-50%,-50%);display:grid;place-items:center;width:26%;height:26%;border-radius:24%;background:#14181f;border:1px solid var(--c);font-size:calc(var(--s) * .17)}
 .bdg .emb.big{top:50%;width:52%;height:52%;border:0;background:none;font-size:calc(var(--s) * .44)}
-.bdg i{position:absolute;left:var(--x);top:var(--y);width:max(2px,5%);height:max(2px,5%);border-radius:50%;background:var(--c);box-shadow:0 0 4px var(--c);animation:bdgRise 2.4s var(--d) ease-out infinite both}
+.bdg i{position:absolute;left:var(--x);top:var(--y);width:max(3px,7%);height:max(3px,7%);background:var(--c);animation:bdgRise 2.4s var(--d) ease-out infinite both}
 .lea-pin{position:absolute;z-index:2;pointer-events:none;line-height:0}
+.lea-face img{border-radius:inherit}
+.lb-step .lb-face.lea-face{margin-bottom:10px}
 @keyframes bdgRun{to{stroke-dashoffset:-100}}
-@keyframes bdgGlow{0%,100%{filter:drop-shadow(0 0 2px var(--c))}50%{filter:drop-shadow(0 0 7px var(--c))}}
+@keyframes bdgGlow{0%,100%{filter:drop-shadow(0 0 1px var(--c))}50%{filter:drop-shadow(0 0 4px var(--c))}}
 @keyframes bdgRise{0%{opacity:0;transform:translateY(0) scale(.4)}30%{opacity:1}100%{opacity:0;transform:translateY(calc(var(--s) * -.22)) scale(1)}}
 @media (prefers-reduced-motion:reduce){.bdg *{animation:none!important}.bdg i,.bdg .run{display:none}}
 </style>`);
 
-// particle x, y, delay. None near the bottom-right corner: that stays clear for the online dot.
-const BITS = [['2%','70%',0], ['92%','30%',.8], ['18%','90%',1.5], ['-2%','36%',1.1], ['94%','52%',1.9], ['40%','96%',.4],
-  ['8%','6%',2.1], ['84%','4%',.2], ['-4%','86%',.6], ['60%','96%',1.7], ['96%','12%',1.3]];
-const RING = 'M91 68V19Q91 9 81 9H19Q9 9 9 19V81Q9 91 19 91H68';   // open at the bottom-right
+// particle x, y, delay. Kept off the bottom edge so they never cross the name.
+const BITS = [['-3%','62%',0], ['94%','34%',.8], ['10%','4%',1.5], ['-4%','30%',1.1], ['95%','66%',1.9], ['80%','0%',.4],
+  ['28%','-5%',2.1], ['66%','-6%',.2], ['-2%','80%',.6], ['93%','82%',1.7], ['96%','10%',1.3]];
+const MIRROR = ['translate(0 0)', 'matrix(-1 0 0 1 100 0)', 'matrix(1 0 0 -1 0 100)', 'matrix(-1 0 0 -1 100 100)'];
+const TRIM = ['#6b7580', '#ff9d5c', '#e8f4ff', '#ffd24a'];   // level: locked, bronze, silver, gold
 
-// Square frame, more ornament per level. big = icon in the middle (no avatar inside).
-function frameHtml(icon, level = 0, size = 62, big = false) {
-  const metal = 'url(#bdgR' + level + ')';
-  const gem = (x, y, r, fill) => '<path d="M' + x + ' ' + (y - r) + 'l' + r + ' ' + r + 'l' + -r + ' ' + r + 'l' + -r + ' ' + -r + 'Z" fill="' + fill + '" stroke="#fff" stroke-width="1"/>';
-  const jewel = level === 3 ? '#4fd1e8' : metal;
-  const half = 'M50 95C43 101 32 100 24 93C33 95 40 93 43 87Q46 93 50 92Z';
-  return '<span class="bdg l' + level + '" style="--s:' + size + 'px;--c:' + COLOR[level] + '"><svg viewBox="0 0 100 100" aria-hidden="true">' +
-    (big ? '<rect x="9" y="9" width="82" height="82" rx="10" fill="#14181f"/>' : '') +
-    '<path d="' + RING + '" fill="none" stroke="' + metal + '" stroke-width="6" stroke-linecap="round"/>' +
-    '<path class="run" d="' + RING + '" pathLength="100" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>' +
-    gem(91, 68, 4, metal) + gem(68, 91, 4, metal) +
-    (level >= 1 ? '<path d="M36 9Q30 1 22 5Q29 7 30 13ZM64 9Q70 1 78 5Q71 7 70 13Z" fill="' + metal + '"/>' : '') +
-    (level >= 2 ? '<path d="' + half + '" fill="' + metal + '"/><path d="' + half + '" fill="' + metal + '" transform="matrix(-1 0 0 1 100 0)"/>' + gem(50, 93, 6, jewel) : '') +
-    (level === 3 ? ['', 'matrix(-1 0 0 1 100 0)', 'matrix(1 0 0 -1 0 100)'].map(t => '<path d="M2 2Q18 0 26 9Q14 8 11 11Q8 14 9 26Q0 18 2 2Z" fill="' + metal + '" transform="' + t + '"/>').join('') +
-      gem(9, 9, 4, jewel) + gem(91, 9, 4, jewel) + gem(9, 91, 4, jewel) : '') +
+// big = icon in the middle (shelf and pop-up, no avatar inside)
+function frameHtml(id, icon, level = 0, size = 62, big = false) {
+  const key = level && LOOK[id] ? id : 'locked';
+  const [light, , corner, bit] = LOOK[key], metal = 'url(#bdg-' + key + ')', trim = TRIM[level];
+  const gem = (x, y, r) => '<path d="M' + x + ' ' + (y - r) + 'l' + r + ' ' + r + 'l' + -r + ' ' + r + 'l' + -r + ' ' + -r + 'Z" fill="' + light + '" stroke="' + trim + '" stroke-width="1.5"/>';
+  return '<span class="bdg l' + level + '" style="--s:' + size + 'px;--c:' + light + '"><svg viewBox="0 0 100 100" aria-hidden="true">' +
+    (big ? '<rect x="5" y="5" width="90" height="90" rx="10" fill="#14181f"/>' : '') +
+    '<rect x="5" y="5" width="90" height="90" rx="9" fill="none" stroke="' + metal + '" stroke-width="7"/>' +
+    '<rect x="8.5" y="8.5" width="83" height="83" rx="6" fill="none" stroke="' + trim + '" stroke-width="1.5"/>' +
+    '<rect class="run" x="5" y="5" width="90" height="90" rx="9" pathLength="100" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>' +
+    MIRROR.map(t => '<g transform="' + t + '"><path d="' + CORNER[corner] + '" transform="scale(' + (level === 3 ? .95 : .75) + ')" fill="' + metal + '" fill-rule="evenodd" stroke="' + trim + '" stroke-width="1.5"/></g>').join('') +
+    (level >= 2 ? '<path d="M50 99Q40 100 30 95H70Q60 100 50 99Z" fill="' + metal + '"/>' + gem(50, 94, 6) : '') +
+    (level === 3 ? gem(5, 50, 5) + gem(95, 50, 5) : '') +
     '</svg><span class="emb' + (big ? ' big' : '') + '">' + icon + '</span>' +
-    BITS.slice(0, [3, 5, 8, 11][level]).map(p => '<i style="--x:' + p[0] + ';--y:' + p[1] + ';--d:' + p[2] + 's"></i>').join('') +
+    BITS.slice(0, [0, 4, 7, 11][level]).map(p => '<i style="clip-path:' + BIT[bit] + ';--x:' + p[0] + ';--y:' + p[1] + ';--d:' + p[2] + 's"></i>').join('') +
     '</span>';
 }
 window.frameHtml = frameHtml;
-window.badgeHtml = (icon, level, size) => frameHtml(icon, level, size, true);   // shelf and pop-up
+window.badgeHtml = (icon, level, size) => frameHtml((BADGES.find(b => b.icon === icon) || {}).id, icon, level, size, true);
 
 if (!window.leaClient) return;
 const sb = leaClient();
@@ -260,11 +310,16 @@ async function sync() {
   decorate();
 }
 
-async function equip(id) {   // null goes back to the newest badge
+async function equip(id) {   // null goes back to the newest badge. Returns '' or what went wrong.
   const { data: { session } } = await sb.auth.getSession();
-  const { error } = await sb.from('profiles').update({ pinned_badge: id ? '!' + id + ':1' : null }).eq('id', session.user.id);
-  if (error) console.warn('Could not pin badge:', error.message);
+  if (!session) return 'Log in again to pin';
+  // select() matters: a blocked update changes no rows and reports no error
+  const { data, error } = await sb.from('profiles').update({ pinned_badge: id ? '!' + id + ':1' : null }).eq('id', session.user.id).select('id');
+  if (error) return 'Could not save: ' + error.message;
+  if (!data.length) return 'Could not save: the database blocked the change';
   await sync();
+  if (id && !(pins.me || '').startsWith('!' + id + ':')) return 'Saved, but run badges-setup.sql in Supabase to show it';
+  return '';
 }
 
 function decorate() {
@@ -277,20 +332,20 @@ function decorate() {
       if (key === 'You') key = 'me';
     } else if (face.classList.contains('face')) key = new URLSearchParams(location.search).get('u');
     const value = pins[key] || '';
-    const box = face.parentElement;
-    let pin = box.querySelector(':scope > .lea-pin');
+    let pin = face.querySelector(':scope > .lea-pin');
     const [id, level] = value.replace('!', '').split(':');
     const badge = BADGES.find(b => b.id === id);
     if (!badge || !face.offsetWidth) { if (pin) pin.remove(); return; }
     if (!pin) {
       pin = document.createElement('span'); pin.className = 'lea-pin';
-      if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
-      box.appendChild(pin);
+      if (getComputedStyle(face).position === 'static') face.style.position = 'relative';
+      face.style.overflow = 'visible';
+      face.classList.add('lea-face');
+      face.appendChild(pin);
     }
-    const size = face.offsetWidth / .76;   // the picture fills the frame's middle 76%
-    if (pin.dataset.v !== value + size) { pin.dataset.v = value + size; pin.innerHTML = frameHtml(badge.icon, +level, size); }
-    pin.style.left = face.offsetLeft - size * .12 + 'px';
-    pin.style.top = face.offsetTop - size * .12 + 'px';
+    const size = face.offsetWidth / .84;   // the picture fills the frame's middle 84%, so it clears the name
+    if (pin.dataset.v !== value + size) { pin.dataset.v = value + size; pin.innerHTML = frameHtml(id, badge.icon, +level, size); }
+    pin.style.left = pin.style.top = -size * .08 - face.clientLeft + 'px';
   });
 }
 
