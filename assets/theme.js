@@ -54,7 +54,8 @@
 
   var current = saved();
 
-  function set(theme) {
+  function set(theme) { apply(theme); save(); return current; }
+  function apply(theme) {
     if (THEMES.indexOf(theme) === -1) return current;
     current = theme;
     try { localStorage.setItem(KEY, theme); } catch (e) {}
@@ -101,5 +102,88 @@
     asked = true; DeviceOrientationEvent.requestPermission().catch(function () {});
   }, { passive: true });
 
-  window.LEATheme = { init: init, get: get, set: set, toggle: toggle, list: THEMES.slice() };
+  /* Font pairings. Pages name 'Big Shoulders Display' and 'Space Grotesk' directly in
+     hundreds of rules, so instead of editing them all, the chosen fonts are
+     re-declared under those two names. Later @font-face rules win. */
+  var FONTS = {   // id: [label, [heading font, heaviest weight], [body font, heaviest weight]]
+    classic:   ['Classic'],
+    blueprint: ['Blueprint Studio', ['Archivo', 900], ['Inter', 900]],
+    bauhaus:   ['Bauhaus', ['Josefin Sans', 700], ['DM Sans', 900]],
+    heritage:  ['Heritage', ['Cormorant Garamond', 700], ['Source Sans 3', 900]],
+    blossom:   ['Blossom', ['Fraunces', 900], ['Nunito', 900]],
+    skyline:   ['Skyline', ['Outfit', 900], ['Work Sans', 900]]
+  };
+  var fontNow = 'classic';
+  try { var f = localStorage.getItem('leaFont'); if (FONTS[f]) fontNow = f; } catch (e) {}
+
+  function faces(pick, alias) {
+    var weights = [300, 400, 500, 600, 700, 800, 900];
+    var url = 'https://fonts.googleapis.com/css2?family=' + pick[0].replace(/ /g, '+') + ':wght@' +
+      weights.filter(function (w) { return w <= pick[1]; }).join(';') + '&display=swap';
+    return fetch(url).then(function (r) { if (!r.ok) throw new Error(r.status); return r.text(); }).then(function (css) {
+      var blocks = css.match(/@font-face\s*\{[^}]*\}/g) || [];
+      // a font that stops at 700 also has to answer for 800 and 900
+      blocks.filter(function (b) { return b.indexOf('font-weight: ' + pick[1] + ';') !== -1; }).forEach(function (b) {
+        weights.forEach(function (w) { if (w > pick[1]) blocks.push(b.replace('font-weight: ' + pick[1], 'font-weight: ' + w)); });
+      });
+      return blocks.join('\n').replace(/font-family:\s*'[^']+'/g, "font-family: '" + alias + "'");
+    });
+  }
+
+  function paintFont() {
+    var id = fontNow, pair = FONTS[id];
+    var done = pair[1] ? Promise.all([faces(pair[1], 'Big Shoulders Display'), faces(pair[2], 'Space Grotesk')]) : Promise.resolve([]);
+    done.then(function (css) {
+      if (id !== fontNow) return;   // another pick came in while loading
+      var el = document.getElementById('leaFontFaces');
+      if (!el) { el = document.createElement('style'); el.id = 'leaFontFaces'; }
+      el.textContent = css.join('\n');
+      (document.body || document.head).appendChild(el);
+    }).catch(function () {});   // offline: the usual fonts stay
+  }
+
+  /* Text size. Pages size text in px, so the whole page is zoomed and reflows. */
+  var SIZES = { xs: ['XS', 0.88], s: ['S', 0.94], m: ['M', 1], l: ['L', 1.1], xl: ['XL', 1.2] };
+  var sizeNow = 'm';
+  try { var z = localStorage.getItem('leaSize'); if (SIZES[z]) sizeNow = z; } catch (e) {}
+  function applySize(id) {
+    if (!SIZES[id]) return;
+    sizeNow = id;
+    try { localStorage.setItem('leaSize', id); } catch (e) {}
+    document.documentElement.style.zoom = SIZES[id][1];
+  }
+  function setSize(id) { applySize(id); save(); }
+  applySize(sizeNow);
+
+  /* Account sync: the picks live in the signed-in user's metadata. */
+  var touched = false;
+  function save() {
+    touched = true;
+    if (window.leaClient) leaClient().auth.updateUser({ data: { lea_theme: current, lea_font: fontNow, lea_size: sizeNow } }).catch(function () {});
+  }
+  function pull() {
+    if (!window.leaClient) return;
+    leaClient().auth.getUser().then(function (r) {
+      var m = r.data && r.data.user && r.data.user.user_metadata;
+      if (!m || touched) return;
+      if (m.lea_theme && m.lea_theme !== current) apply(m.lea_theme);
+      if (FONTS[m.lea_font] && m.lea_font !== fontNow) applyFont(m.lea_font);
+      if (SIZES[m.lea_size] && m.lea_size !== sizeNow) applySize(m.lea_size);
+    }).catch(function () {});
+  }
+
+  function applyFont(id) {
+    if (!FONTS[id]) return;
+    fontNow = id;
+    try { localStorage.setItem('leaFont', id); } catch (e) {}
+    paintFont();
+  }
+  function setFont(id) { applyFont(id); save(); }
+
+  window.addEventListener('DOMContentLoaded', paintFont);
+  window.addEventListener('load', pull);
+
+  window.LEATheme = { init: init, get: get, set: set, toggle: toggle, list: THEMES.slice(),
+    fonts: FONTS, font: function () { return fontNow; }, setFont: setFont,
+    sizes: SIZES, size: function () { return sizeNow; }, setSize: setSize };
 })();

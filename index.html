@@ -1224,6 +1224,13 @@ function openAccountSheet(){
           '<span class="ts-chips" aria-hidden="true">' + chips.map(c => '<i style="background:' + c + '"></i>').join('') + '</span>' + name +
         '</button>').join('') +
     '</div>' +
+    '<div class="account-row theme-row"><div><div class="ar-label">Font pairing</div></div></div>' +
+    '<div class="theme-swatches" role="radiogroup" aria-label="Font pairing">' +
+      Object.entries(LEATheme.fonts).map(([id, f]) =>
+        '<button type="button" class="theme-sw font-sw" role="radio" data-font-id="' + id + '">' + f[0] + '</button>').join('') +
+    '</div>' +
+    '<div class="account-row theme-row"><div><div class="ar-label">Text size</div></div></div>' +
+    '<style>.tz{padding:4px 0 16px;border-bottom:1px solid var(--line,#8884)}.tz-row{display:flex;align-items:center;gap:12px}.tz-row>span{font-weight:700;font-size:13px}.tz-row>span:last-child{font-size:24px}.tz input{flex:1;-webkit-appearance:none;appearance:none;height:40px;background:transparent;margin:0;cursor:pointer;--p:50%}.tz input::-webkit-slider-runnable-track{height:12px;border-radius:8px;background:radial-gradient(circle,#fff9 2px,transparent 3px) 8px 0/calc((100% - 16px)/4) 100% repeat-x,linear-gradient(90deg,var(--gold) var(--p),#8884 var(--p));background-position:calc(8px - (100% - 16px)/8) 0,0 0}.tz input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-9px;border-radius:50%;border:4px solid var(--gold);background:#fff;box-shadow:0 2px 8px #0006;transition:transform .15s}.tz input:active::-webkit-slider-thumb{transform:scale(1.25)}.tz input::-moz-range-track{height:12px;border-radius:8px;background:#8884}.tz input::-moz-range-progress{height:12px;border-radius:8px;background:var(--gold)}.tz input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;border:4px solid var(--gold);background:#fff}</style><div class="tz"><div class="tz-row"><span aria-hidden="true">A</span><input type="range" id="sizeSlider" min="0" max="4" step="1" value="2" aria-label="Text size"><span aria-hidden="true">A</span></div></div>' +
     sec('More') +
     '<a class="account-row" href="about.html"><div><div class="ar-label">About &amp; contact</div><div class="ar-sub">Who made this, and how to reach me</div></div><span>→</span></a>' +
     '<button class="account-row danger" id="logoutBtn2" type="button"><div class="ar-label">Log out</div></button>';
@@ -1232,10 +1239,22 @@ function openAccountSheet(){
     const now = LEATheme.get();
     const match = THEME_SWATCHES.find(t => t[0] === now);
     document.getElementById('themeRowSub').textContent = match ? match[1] : '';
-    body.querySelectorAll('.theme-sw').forEach(b => b.setAttribute('aria-checked', String(b.dataset.themeId === now)));
+    body.querySelectorAll('.theme-sw[data-theme-id]').forEach(b => b.setAttribute('aria-checked', String(b.dataset.themeId === now)));
   };
   paintThemeRow();
-  body.querySelectorAll('.theme-sw').forEach(b => b.addEventListener('click', () => {
+  const paintFontRow = () => body.querySelectorAll('.font-sw').forEach(b => b.setAttribute('aria-checked', String(b.dataset.fontId === LEATheme.font())));
+  paintFontRow();
+  body.querySelectorAll('.font-sw').forEach(b => b.addEventListener('click', () => { LEATheme.setFont(b.dataset.fontId); paintFontRow(); }));
+  const slider = document.getElementById('sizeSlider'), sizeIds = Object.keys(LEATheme.sizes);
+  const showSize = () => {
+    slider.style.setProperty('--p', slider.value * 25 + '%');
+  };
+  slider.value = sizeIds.indexOf(LEATheme.size());
+  showSize();
+  slider.addEventListener('input', showSize);
+  // 'change' fires on release, so the page doesn't resize under your finger mid-drag
+  slider.addEventListener('change', () => LEATheme.setSize(sizeIds[slider.value]));
+  body.querySelectorAll('.theme-sw[data-theme-id]').forEach(b => b.addEventListener('click', () => {
     const apply = () => { LEATheme.set(b.dataset.themeId); paintThemeRow(); };
     if(!document.startViewTransition || matchMedia('(prefers-reduced-motion: reduce)').matches){ apply(); return; }
     // The new theme spreads out in a circle from the swatch you tapped

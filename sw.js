@@ -30,7 +30,7 @@
 // the last change (the subject list moving to network-first) shipped without
 // one, which left the old copy sitting in the old cache on every device that
 // had visited before.
-const VERSION = 'lea-v164';
+const VERSION = 'lea-v165';
 const SHELL = VERSION + '-shell';
 const DATA = VERSION + '-data';
 const VENDOR = VERSION + '-vendor';
@@ -193,7 +193,8 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(cacheFirst(request, DATA));
     return;
   }
-  event.respondWith(cacheFirst(request, SHELL));
+  // Network first: an edited file must show up even when its ?v= did not change.
+  event.respondWith(networkFirst(request, SHELL));
 });
 
 // ---- Phone/browser notifications (sent by the send-push edge function) ----
