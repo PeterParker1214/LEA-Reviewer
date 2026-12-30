@@ -433,8 +433,6 @@
   /* The title block (.cd-tb), the %-and-tape row (.ready-row, .tape) and the
      home-grow animation are shared with the subject page: assets/blueprint.css. */
   .ready-row{ margin:0 2px 16px; }
-  .pace-line{ margin:-8px 2px 16px; text-align:center; font-family:var(--font-body); font-size:calc(12px * var(--ts,1)); color:var(--muted); }
-  .pace-line b{ color:var(--ink); }
 
   /* ===== daily drill =====
      A quiet card like the rest. Motion does the pointing instead of a gold
@@ -893,34 +891,6 @@ function readinessHeading(pct){
 // ================= Streak =================
 function getStreak(){ return LEAProgress.loadMeta('streak') || { current: 0, best: 0, lastCompletedDate: null }; }
 
-// ================= Daily pace =================
-// Newly mastered today, against what's left spread over the days to the exam.
-// null until loaded (or if the read fails), and then the line is not drawn.
-let pace = null;
-async function loadPace(){
-  const midnight = new Date(); midnight.setHours(0, 0, 0, 0);
-  const weekAgo = new Date(midnight); weekAgo.setDate(weekAgo.getDate() - 7);
-  // RLS limits mastery_events to the reader's own rows.
-  const count = () => sb.from('mastery_events').select('*', { count: 'exact', head: true });
-  const [today, week] = await Promise.all([
-    count().gte('mastered_at', midnight.toISOString()),
-    count().gte('mastered_at', weekAgo.toISOString()).lt('mastered_at', midnight.toISOString())
-  ]);
-  if(today.error || week.error) return;
-  // ponytail: always divides by 7, so it reads low in someone's first week.
-  pace = { today: today.count || 0, avg: Math.round((week.count || 0) / 7) };
-  renderHome();
-}
-function paceHtml(readiness){
-  const daysLeft = Math.ceil(LEACountdown.parts().diff / 86400000);
-  if(!pace || !daysLeft || !readiness.total) return '';
-  // Adding today's back keeps the target still while today's questions are answered.
-  const target = Math.ceil((readiness.total - readiness.mastered + pace.today) / daysLeft);
-  if(target <= 0) return '';
-  return '<div class="pace-line">Today <b>' + pace.today + ' / ' + target + '</b>' +
-    (pace.today >= target ? ' ✓' : '') + ' · 7-day avg <b>' + pace.avg + '</b></div>';
-}
-
 // ================= Daily Drill preview (lightweight — no question fetches) =================
 function computeDailyDrillPreview(){
   let touchedUnmastered = 0, untouchedUnmastered = 0;
@@ -1072,8 +1042,6 @@ function renderHomeNow(){
         '<span class="tape" role="img" aria-label="' + readiness.pct + '% of the way to board-ready"><i style="width:' + readiness.pct + '%"></i><em style="left:' + readiness.pct + '%"></em></span>' +
       '</div>' +
     '</div>' +
-
-    paceHtml(readiness) +
 
     '</div>' +          // /col-left
     '<div class="col-center">' +
@@ -1263,6 +1231,10 @@ function openAccountSheet(){
     '</div>' +
     '<div class="account-row theme-row"><div><div class="ar-label">Text size</div></div></div>' +
     '<style>.tz{padding:4px 0 16px;border-bottom:1px solid var(--line,#8884)}.tz-row{display:flex;align-items:center;gap:12px}.tz-row>span{font-weight:700;font-size:calc(13px * var(--ts,1))}.tz-row>span:last-child{font-size:calc(24px * var(--ts,1))}.tz input{flex:1;-webkit-appearance:none;appearance:none;height:40px;background:transparent;margin:0;cursor:pointer;--p:50%}.tz input::-webkit-slider-runnable-track{height:12px;border-radius:8px;background:radial-gradient(circle,#fff9 2px,transparent 3px) 8px 0/calc((100% - 16px)/4) 100% repeat-x,linear-gradient(90deg,var(--gold) var(--p),#8884 var(--p));background-position:calc(8px - (100% - 16px)/8) 0,0 0}.tz input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-9px;border-radius:50%;border:4px solid var(--gold);background:#fff;box-shadow:0 2px 8px #0006;transition:transform .15s}.tz input:active::-webkit-slider-thumb{transform:scale(1.25)}.tz input::-moz-range-track{height:12px;border-radius:8px;background:#8884}.tz input::-moz-range-progress{height:12px;border-radius:8px;background:var(--gold)}.tz input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;border:4px solid var(--gold);background:#fff}</style><div class="tz"><div class="tz-row"><span aria-hidden="true">A</span><input type="range" id="sizeSlider" min="0" max="4" step="1" value="2" aria-label="Text size"><span aria-hidden="true">A</span></div></div>' +
+    '<div class="account-row theme-row"><div><div class="ar-label">Study pet</div></div></div>' +
+    '<div class="theme-swatches" role="radiogroup" aria-label="Study pet">' +
+      [['brownie','Brownie'],['oreo','Oreo'],['paul','Paul']].map(p => '<button type="button" class="theme-sw pet-sw" role="radio" data-pet="' + p[0] + '" aria-checked="' + (LEATheme.pet() === p[0]) + '" onclick="LEATheme.setPet(this.dataset.pet);this.parentNode.querySelectorAll(\'button\').forEach(b => b.setAttribute(\'aria-checked\', b === this))">' + p[1] + '</button>').join('') +
+    '</div>' +
     sec('More') +
     '<a class="account-row" href="about.html"><div><div class="ar-label">About &amp; contact</div><div class="ar-sub">Who made this, and how to reach me</div></div><span>→</span></a>' +
     '<button class="account-row danger" id="logoutBtn2" type="button"><div class="ar-label">Log out</div></button>';
@@ -1556,8 +1528,6 @@ async function showSignedIn(user){
   // Not mid page-transition: redrawing Home would cancel it (assets/nav.js).
   LEANav.afterTransition(renderHome);
   window.leaOnProgressReset = renderHome;
-  pace = null;   // never show the previous account's numbers
-  loadPace();
   // Pop-up quiz: once per visit, then each new hour (assets/quiz-pop.js).
   LEAQuizPop.startHome(() => !signedInShell.classList.contains('hidden'));
 }
@@ -1644,9 +1614,6 @@ function stopSignInScreen(){
   if(signInClockStop){ signInClockStop(); signInClockStop = null; }
   if(signInPresenceChannel){ try{ sb.removeChannel(signInPresenceChannel); }catch(e){} signInPresenceChannel = null; }
 }
-
-// Back button restores Home from memory, so count again.
-window.addEventListener('pageshow', e => { if(e.persisted && !signedInShell.classList.contains('hidden')) loadPace(); });
 
 sb.auth.onAuthStateChange((event, session) => {
   if(event === 'SIGNED_IN' && session) showSignedIn(session.user);

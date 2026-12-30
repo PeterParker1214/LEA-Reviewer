@@ -155,17 +155,21 @@
   function setSize(id) { applySize(id); save(); }
   applySize(sizeNow);
 
+  function pet() { try { return localStorage.getItem('leaPet') || 'brownie'; } catch (e) { return 'brownie'; } }
+  function setPet(id) { try { localStorage.setItem('leaPet', id); } catch (e) {} save(); }
+
   /* Account sync: the picks live in the signed-in user's metadata. */
   var touched = false;
   function save() {
     touched = true;
-    if (window.leaClient) leaClient().auth.updateUser({ data: { lea_theme: current, lea_font: fontNow, lea_size: sizeNow } }).catch(function () {});
+    if (window.leaClient) leaClient().auth.updateUser({ data: { lea_theme: current, lea_font: fontNow, lea_size: sizeNow, lea_pet: pet() } }).catch(function () {});
   }
   function pull() {
     if (!window.leaClient) return;
     leaClient().auth.getUser().then(function (r) {
       var m = r.data && r.data.user && r.data.user.user_metadata;
       if (!m || touched) return;
+      if (m.lea_pet) try { localStorage.setItem('leaPet', m.lea_pet); } catch (e) {}
       if (m.lea_theme && m.lea_theme !== current) apply(m.lea_theme);
       if (FONTS[m.lea_font] && m.lea_font !== fontNow) applyFont(m.lea_font);
       if (SIZES[m.lea_size] && m.lea_size !== sizeNow) applySize(m.lea_size);
@@ -183,7 +187,7 @@
   window.addEventListener('DOMContentLoaded', paintFont);
   window.addEventListener('load', pull);
 
-  window.LEATheme = { init: init, get: get, set: set, toggle: toggle, list: THEMES.slice(),
+  window.LEATheme = { pet: pet, setPet: setPet, init: init, get: get, set: set, toggle: toggle, list: THEMES.slice(),
     fonts: FONTS, font: function () { return fontNow; }, setFont: setFont,
     sizes: SIZES, size: function () { return sizeNow; }, setSize: setSize };
 })();
