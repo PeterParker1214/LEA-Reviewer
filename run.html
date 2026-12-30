@@ -727,7 +727,7 @@
   .hurt.dog-track{animation:dogFlash .6s steps(2,end) 2}
   /* death and soul */
   .dead .dog-slot{filter:grayscale(1) brightness(.8)}
-  .dog-soul{opacity:0;filter:brightness(0) invert(1) drop-shadow(0 0 5px #9ef);animation:dogSoul 2.6s ease-out .3s infinite}
+  .dog-soul{opacity:0;filter:grayscale(1) sepia(.4) hue-rotate(160deg) brightness(1.5) drop-shadow(0 0 5px #9ef);animation:dogSoul 2.6s ease-out .3s infinite}
   .dead.hurt .dog-slot{animation:dogZap 1.1s steps(2,end)}
   .dead.hurt .dog-soul{animation-delay:1.6s}
   /* celebration */
@@ -892,7 +892,7 @@
   @keyframes cry{0%{opacity:1;transform:none}100%{opacity:.3;transform:translateY(5px)}}
   /* died: only the soul is left, bobbing with a slight sway */
   .dog-float{position:absolute;inset:0;animation:dogGhost 1.6s ease-in-out infinite alternate,dogSway 1.1s ease-in-out infinite alternate}
-  .dog-ghost{position:absolute;left:4px;top:16px;width:64px;height:48px;opacity:.85;filter:brightness(0) invert(1) drop-shadow(0 0 6px #9ef);-webkit-mask:linear-gradient(#000 55%,#0003);mask:linear-gradient(#000 55%,#0003)}
+  .dog-ghost{position:absolute;left:4px;top:16px;width:64px;height:48px;opacity:.85;filter:grayscale(1) sepia(.4) hue-rotate(160deg) brightness(1.5) drop-shadow(0 0 6px #9ef);-webkit-mask:linear-gradient(#000 55%,#0003);mask:linear-gradient(#000 55%,#0003)}
   .dog-float .dog-ghost{transform-origin:50% 0;animation:dogWisp 1.6s ease-in-out infinite}
   .dog-float>.px-halo{position:absolute;left:36px;top:11px;width:24px;height:7px;filter:drop-shadow(0 0 4px #ffe27a);animation:dogHalo 1.6s ease-in-out infinite}
   .dog-ghost svg{width:100%;height:100%}
@@ -2059,7 +2059,7 @@ function brownieEnd(correct, total){
   const dead = wrong > Math.floor(total * 0.3);   // same rule as the run track
   const state = dead ? 'dead' : correct >= Math.ceil(total * 0.7) ? 'won' : 'lost';
   const bits = { won: ['heart','star','spark'], lost: [], dead: ['spark','spark'] }[state];
-  const ghost = cls => '<div class="dog-ghost ' + cls + '" aria-hidden="true">' + dogSvg(true) + '</div>';
+  const ghost = cls => '<div class="dog-ghost ' + cls + '" aria-hidden="true">' + dogSvg(false) + '</div>';
   const words = dogLine(dead ? 'dead' : state === 'won' ? 'passed' : 'failed').split(' ')
     .map((w, i) => '<span style="--i:' + i + '">' + w + '</span>').join(' ');
   const tag = { won: ['Brownie', 'star'], lost: ['Brownie', 'drop'], dead: ['Ghost Brownie', 'halo'] }[state];
