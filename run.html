@@ -725,9 +725,9 @@
   .hurt .dog-fx b{left:calc(var(--i) * 11px - 6px);top:calc(var(--i) * 13px % 34px - 8px);animation:dogBolt .25s calc(var(--i) * .05s) 4}
   .hurt.dog-track{animation:dogFlash .6s steps(2,end) 2}
   /* death and soul */
-  .dead .dog-slot{transform:rotate(180deg) translateY(-4px);filter:grayscale(1) brightness(.8)}
+  .dead .dog-slot{filter:grayscale(1) brightness(.8)}
   .dog-soul{opacity:0;filter:brightness(0) invert(1) drop-shadow(0 0 5px #9ef);animation:dogSoul 2.6s ease-out .3s infinite}
-  .dead.hurt .dog-slot{animation:dogZap 1.1s steps(2,end),dogFall .5s 1.1s both}
+  .dead.hurt .dog-slot{animation:dogZap 1.1s steps(2,end)}
   .dead.hurt .dog-soul{animation-delay:1.6s}
   /* celebration */
   .party .dog-slot{animation:dogParty .8s ease-in-out 1.3s 5}
@@ -915,9 +915,9 @@
   @keyframes dogWisp{50%{transform:scale(.96,1.07)}}
   @keyframes dogHalo{50%{transform:translateY(-2px)}}
   @keyframes dogHover{to{transform:scaleX(.55);opacity:.35}}
-  /* the run track: the body fades as the soul rises, then only the soul stays */
-  .dead .dog-run .dog-slot{opacity:0}
-  .dead.hurt .dog-run .dog-slot{animation:dogZap 1.1s steps(2,end),dogVanish .6s 1.1s both}
+  /* the run track: the body stays lying there, the soul floats above it */
+  .dead .dog-soul{translate:0 -22px}
+  
   .dead .dog-soul{opacity:.85;animation:dogGhost 1.6s ease-in-out infinite alternate,dogSway 1.1s ease-in-out infinite alternate}
   .dead.hurt .dog-soul{animation:dogArise .9s ease-out 1.3s both,dogGhost 1.6s ease-in-out 2.2s infinite alternate,dogSway 1.1s ease-in-out 2.2s infinite alternate}
   @keyframes dogVanish{to{opacity:0;transform:scale(.6,.2)}}
@@ -2112,6 +2112,10 @@ function pixels(rows){
   return Object.keys(d).map(c => '<path fill="' + DOG_INK[c] + '" d="' + d[c] + '"/>').join('');
 }
 function dogSvg(dead){
+  // dead: the sad dog's lying pose, eyes crossed out, no tears
+  if(dead) return '<svg viewBox="0 0 32 24" shape-rendering="crispEdges" aria-hidden="true">' + pixels(DOG_SAD.tail) + pixels(DOG_SAD.body) +
+    '<path fill="#e8943a" d="M19 15h1v1h-1zM20 16h2v1h-2zM22 15h1v1h-1zM25 15h1v1h-1zM26 16h2v1h-2zM28 15h1v1h-1z"/>' +
+    '<path stroke="#1b1008" stroke-width=".7" d="M19.7 14.7l2.6 2.6m0-2.6l-2.6 2.6M25.7 14.7l2.6 2.6m0-2.6l-2.6 2.6"/></svg>';
   return '<svg viewBox="0 0 32 24" shape-rendering="crispEdges" aria-hidden="true">' +
     '<g class="ground">' + DOG_ART.legs.map((f, i) => '<g class="leg l' + i + '">' + pixels(f) + '</g>').join('') + '</g><g class="up">' +
     DOG_ART.tail.map((f, i) => '<g class="t' + i + '">' + pixels(f) + '</g>').join('') +
@@ -2141,7 +2145,7 @@ function renderDogTrack(){
   const html = '<div class="dog-track' + (party ? ' party' : '') + (happy ? ' happy' : '') + (hurt ? ' hurt' : '') + (dead ? ' dead' : '') + '" style="--from:' + (from / total) + ';--to:' + (n / total) + '">' +
     '<div class="dog-hud">HP <div class="dog-hp"><i style="width:' + hp + '%;background:' + (hp > 50 ? '#46b96b' : hp > 25 ? '#e7a93b' : '#e5484d') + '"></i></div><span role="status">' + msg + '</span>' + (n === total ? pix('trophy') : n >= pass && !dead ? pix('star') : '') + '</div>' +
     '<span class="dog-pass">70%</span><span class="dog-flag"></span>' + say +
-    '<div class="dog-run"><div class="dog-slot">' + dogSvg(dead) + '</div><div class="dog-fx">' + fx + '</div>' + (dead ? '<div class="dog-soul">' + dogSvg(true) + '</div>' : '') + '</div></div>';
+    '<div class="dog-run"><div class="dog-slot">' + dogSvg(dead) + '</div><div class="dog-fx">' + fx + '</div>' + (dead ? '<div class="dog-soul">' + dogSvg(false) + '</div>' : '') + '</div></div>';
   clearTimeout(dogTimer);
   dogNow = { key, html, pos, at: performance.now(), react: happy || hurt };
   return html;
