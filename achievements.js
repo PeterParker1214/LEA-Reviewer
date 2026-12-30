@@ -147,8 +147,6 @@ document.head.insertAdjacentHTML('beforeend', `<style>#ach{position:fixed;inset:
   -webkit-mask:radial-gradient(#000 5%,transparent 45%);mask:radial-gradient(#000 5%,transparent 45%);
   animation:spin 18s linear infinite}
 #ach .box{position:relative;width:min(92vw,max(50vw,340px));min-height:50vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#fff;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
-.medal{color:#12304f;width:min(26vh,200px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:min(12vh,90px);
-  background:radial-gradient(circle at 35% 30%,#fff3b8,#f4b81f 60%,#a96f00);border:6px double #fff6cf;box-shadow:0 0 50px #ffd35c}
 #ach h2{margin:8px 0 0;font-size:clamp(28px,5vw,48px);color:#ffd35c}
 #ach p{margin:0}
 #ach button{margin-top:10px;padding:10px 28px;border:0;border-radius:8px;background:#ffd35c;color:#12304f;font-weight:bold}
@@ -200,47 +198,53 @@ window.lobbyMessage = (user, b, hidden) => b.public && !hidden ? `${user} unlock
 
 // ---- Levels and the pinned profile badge ----
 (() => {
-// rim light, rim dark, face light, face dark
-const METAL = [['#aab3bd','#515b66','#5d6772','#333b45'], ['#ffc493','#8a441c','#c9763f','#6e3414'],
-  ['#f4f9ff','#6c8299','#90a9c2','#465b73'], ['#fff3a8','#a86f00','#e8ae22','#8a5800']];
-const HEX = 'M50 8 93 32V84L50 108 7 84V32Z';
-const grad = (id, a, b) => '<linearGradient id="' + id + '" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' + a + '"/><stop offset=".5" stop-color="' + b + '"/><stop offset=".72" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient>';
-
-document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' +
-  METAL.map((m, i) => grad('bdgR' + i, m[0], m[1]) + grad('bdgF' + i, m[2], m[3])).join('') + '</defs></svg>');
+// rim light, rim dark
+const METAL = [['#aab3bd','#515b66'], ['#ffc493','#8a441c'], ['#f4f9ff','#6c8299'], ['#fff3a8','#a86f00']];
+const COLOR = ['#6b7580', '#c9763f', '#90a9c2', '#e8ae22'];
+const grad = ([a, b], i) => '<linearGradient id="bdgR' + i + '" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' + a + '"/><stop offset=".5" stop-color="' + b + '"/><stop offset=".72" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient>';
+document.body.insertAdjacentHTML('beforeend', '<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>' + METAL.map(grad).join('') + '</defs></svg>');
 
 document.head.insertAdjacentHTML('beforeend', `<style>
-.bdg{position:relative;display:inline-block;flex:none;width:var(--s);height:calc(var(--s) * 1.12);color:#fff;vertical-align:middle;line-height:0}
+.bdg{position:relative;display:inline-block;flex:none;width:var(--s);height:var(--s);line-height:0;vertical-align:middle;color:#fff}
 .bdg>svg{width:100%;height:100%;overflow:visible}
-.bdg .ic{position:absolute;left:0;right:0;top:52%;transform:translateY(-50%);display:flex;justify-content:center;font-size:calc(var(--s) * .42);filter:drop-shadow(0 2px 1px #0008)}
-.bdg .sheen{position:absolute;inset:7% 7% 4%;clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);overflow:hidden}
-.bdg .sheen::after{content:"";position:absolute;top:-20%;bottom:-20%;width:30%;left:-60%;transform:skewX(-20deg);background:linear-gradient(90deg,#fff0,#fff9,#fff0);animation:bdgSheen 3.5s ease-in-out infinite}
 .bdg.l2>svg,.bdg.l3>svg{animation:bdgGlow 2.4s ease-in-out infinite}
-.bdg.l2{--glow:#bcd8f5}.bdg.l3{--glow:#ffd24a}
-.bdg .spark{position:absolute;width:calc(var(--s) * .13);height:calc(var(--s) * .13);left:var(--x);top:var(--y);background:var(--glow);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%);animation:bdgSpark 2s var(--d) ease-in-out infinite both}
-@keyframes bdgSheen{0%,55%{left:-60%}90%,100%{left:140%}}
-@keyframes bdgGlow{0%,100%{filter:drop-shadow(0 0 2px var(--glow))}50%{filter:drop-shadow(0 0 8px var(--glow))}}
-@keyframes bdgSpark{0%,100%{opacity:0;transform:scale(.2)}50%{opacity:1;transform:translateY(-6px) scale(1) rotate(45deg)}}
+.bdg .run{stroke-dasharray:12 88;animation:bdgRun 3s linear infinite}
+.bdg .emb{position:absolute;left:50%;top:9%;transform:translate(-50%,-50%);display:grid;place-items:center;width:28%;height:28%;border-radius:24%;background:#14181f;border:1px solid var(--c);font-size:calc(var(--s) * .18)}
+.bdg .emb.big{top:50%;width:52%;height:52%;border:0;background:none;font-size:calc(var(--s) * .44)}
+.bdg i{position:absolute;left:var(--x);top:var(--y);width:max(2px,5%);height:max(2px,5%);border-radius:50%;background:var(--c);box-shadow:0 0 4px var(--c);animation:bdgRise 2.4s var(--d) ease-out infinite both}
 .lea-pin{position:absolute;z-index:2;pointer-events:none;line-height:0}
-@media (prefers-reduced-motion:reduce){.bdg *,.bdg *::after{animation:none!important}.bdg .spark,.bdg .sheen{display:none}}
+@keyframes bdgRun{to{stroke-dashoffset:-100}}
+@keyframes bdgGlow{0%,100%{filter:drop-shadow(0 0 2px var(--c))}50%{filter:drop-shadow(0 0 7px var(--c))}}
+@keyframes bdgRise{0%{opacity:0;transform:translateY(0) scale(.4)}30%{opacity:1}100%{opacity:0;transform:translateY(calc(var(--s) * -.22)) scale(1)}}
+@media (prefers-reduced-motion:reduce){.bdg *{animation:none!important}.bdg i,.bdg .run{display:none}}
 </style>`);
 
-const SPARKS = [['2%','18%',0], ['84%','10%',.5], ['90%','62%',1.1], ['0%','70%',1.5], ['46%','-4%',.8]];
-window.badgeHtml = (icon, level = 0, size = 62) => {
-  const dots = [[50,15],[86,35],[86,81],[50,101],[14,81],[14,35]];
-  // every level fills the same box; higher ones add ornament, not size
-  return '<span class="bdg l' + level + '" style="--s:' + size + 'px"><svg viewBox="0 0 100 112" aria-hidden="true">' +
-    '<path d="' + HEX + '" fill="url(#bdgR' + level + ')" stroke="url(#bdgR' + level + ')" stroke-width="7" stroke-linejoin="round"/>' +
-    '<path d="M50 19 83 38V78L50 97 17 78V38Z" fill="url(#bdgF' + level + ')" stroke="#0006" stroke-width="2"/>' +
-    '<path d="M50 23 79 40V54Q50 44 21 54V40Z" fill="#fff" opacity=".16"/>' +
-    (level ? dots.map(d => '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="2.4" fill="#fff" opacity=".85"/>').join('') : '') +
-    (level >= 2 ? '<path d="M27 69q3 15 19 20M73 69q-3 15-19 20M28 75l-6 1M33 82l-6 3M40 87l-3 6M72 75l6 1M67 82l6 3M60 87l3 6" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>' : '') +
-    (level === 3 ? '<path d="M31 25 28 4 41 13 50 0 59 13 72 4 69 25Z" fill="url(#bdgR3)" stroke="#6b4500" stroke-width="2" stroke-linejoin="round"/><circle cx="50" cy="16" r="3.5" fill="#e2604a"/>' : '') +
-    '</svg><span class="ic">' + icon + '</span>' +
-    (level ? '<span class="sheen"></span>' : '') +
-    (level >= 2 && size > 30 ? SPARKS.slice(0, level === 3 ? 5 : 2).map(p => '<i class="spark" style="--x:' + p[0] + ';--y:' + p[1] + ';--d:' + p[2] + 's"></i>').join('') : '') +
+// particle x, y, delay. None near the bottom-right corner: that stays clear for the online dot.
+const BITS = [['2%','70%',0], ['92%','30%',.8], ['18%','90%',1.5], ['-2%','36%',1.1], ['94%','52%',1.9], ['40%','96%',.4],
+  ['8%','6%',2.1], ['84%','4%',.2], ['-4%','86%',.6], ['60%','96%',1.7], ['96%','12%',1.3]];
+const RING = 'M91 68V19Q91 9 81 9H19Q9 9 9 19V81Q9 91 19 91H68';   // open at the bottom-right
+
+// Square frame, more ornament per level. big = icon in the middle (no avatar inside).
+function frameHtml(icon, level = 0, size = 62, big = false) {
+  const metal = 'url(#bdgR' + level + ')';
+  const gem = (x, y, r, fill) => '<path d="M' + x + ' ' + (y - r) + 'l' + r + ' ' + r + 'l' + -r + ' ' + r + 'l' + -r + ' ' + -r + 'Z" fill="' + fill + '" stroke="#fff" stroke-width="1"/>';
+  const jewel = level === 3 ? '#4fd1e8' : metal;
+  const half = 'M50 95C43 101 32 100 24 93C33 95 40 93 43 87Q46 93 50 92Z';
+  return '<span class="bdg l' + level + '" style="--s:' + size + 'px;--c:' + COLOR[level] + '"><svg viewBox="0 0 100 100" aria-hidden="true">' +
+    (big ? '<rect x="9" y="9" width="82" height="82" rx="10" fill="#14181f"/>' : '') +
+    '<path d="' + RING + '" fill="none" stroke="' + metal + '" stroke-width="6" stroke-linecap="round"/>' +
+    '<path class="run" d="' + RING + '" pathLength="100" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"/>' +
+    gem(91, 68, 4, metal) + gem(68, 91, 4, metal) +
+    (level >= 1 ? '<path d="M36 9Q30 1 22 5Q29 7 30 13ZM64 9Q70 1 78 5Q71 7 70 13Z" fill="' + metal + '"/>' : '') +
+    (level >= 2 ? '<path d="' + half + '" fill="' + metal + '"/><path d="' + half + '" fill="' + metal + '" transform="matrix(-1 0 0 1 100 0)"/>' + gem(50, 93, 6, jewel) : '') +
+    (level === 3 ? ['', 'matrix(-1 0 0 1 100 0)', 'matrix(1 0 0 -1 0 100)'].map(t => '<path d="M2 2Q18 0 26 9Q14 8 11 11Q8 14 9 26Q0 18 2 2Z" fill="' + metal + '" transform="' + t + '"/>').join('') +
+      gem(9, 9, 4, jewel) + gem(91, 9, 4, jewel) + gem(9, 91, 4, jewel) : '') +
+    '</svg><span class="emb' + (big ? ' big' : '') + '">' + icon + '</span>' +
+    BITS.slice(0, [3, 5, 8, 11][level]).map(p => '<i style="--x:' + p[0] + ';--y:' + p[1] + ';--d:' + p[2] + 's"></i>').join('') +
     '</span>';
-};
+}
+window.frameHtml = frameHtml;
+window.badgeHtml = (icon, level, size) => frameHtml(icon, level, size, true);   // shelf and pop-up
 
 if (!window.leaClient) return;
 const sb = leaClient();
@@ -283,10 +287,10 @@ function decorate() {
       if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
       box.appendChild(pin);
     }
-    const size = Math.max(18, Math.round(face.offsetWidth * .42));
-    if (pin.dataset.v !== value + size) { pin.dataset.v = value + size; pin.innerHTML = badgeHtml(badge.icon, +level, size); pin.title = badge.name; }
-    pin.style.left = face.offsetLeft + face.offsetWidth - size * .7 + 'px';
-    pin.style.top = face.offsetTop + face.offsetHeight - size * .8 + 'px';
+    const size = face.offsetWidth / .76;   // the picture fills the frame's middle 76%
+    if (pin.dataset.v !== value + size) { pin.dataset.v = value + size; pin.innerHTML = frameHtml(badge.icon, +level, size); }
+    pin.style.left = face.offsetLeft - size * .12 + 'px';
+    pin.style.top = face.offsetTop - size * .12 + 'px';
   });
 }
 
