@@ -128,6 +128,7 @@ window.LEAProgress = (function () {
           merged.bestTotal = theirs.bestTotal;
         }
         merged.attempts = Math.max(theirs.attempts || 0, mine.attempts || 0);
+        if (theirs.aced) merged.aced = true;
       }
       row[path[0]][path[1]] = merged;
     });
@@ -292,13 +293,14 @@ window.LEAProgress = (function () {
       const gainedFlags = mergedFlagged.length !== (remote.flagged || []).length;
       const gainedNotes = Object.keys(mergedNotes).length !== Object.keys(remote.notes || {}).length;
 
-      if (mergedMastered.length !== (remote.mastered || []).length || localBetter || gainedFlags || gainedNotes) {
+      if (mergedMastered.length !== (remote.mastered || []).length || localBetter || gainedFlags || gainedNotes || (local.aced && !remote.aced)) {
         const merged = Object.assign({}, remote, {
           mastered: mergedMastered,
           bestCorrect: localBetter ? local.bestCorrect : remote.bestCorrect,
           bestTotal: localBetter ? local.bestTotal : remote.bestTotal,
           attempts: Math.max(remote.attempts || 0, local.attempts || 0)
         });
+        if (local.aced) merged.aced = true;
         if (mergedFlagged.length) merged.flagged = mergedFlagged;
         if (Object.keys(mergedNotes).length) merged.notes = mergedNotes;
         fullData[subjectId][moduleId] = merged;
@@ -453,6 +455,7 @@ window.LEAProgress = (function () {
   function recordRunScore(subjectId, moduleId, correct, total) {
     const p = load(subjectId, moduleId);
     p.attempts = (p.attempts || 0) + 1;
+    if (p.attempts === 1 && total >= 10 && correct === total) p.aced = true;
     if (!p.bestTotal || correct > p.bestCorrect) {
       p.bestCorrect = correct;
       p.bestTotal = total;
