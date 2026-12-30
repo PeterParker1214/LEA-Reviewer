@@ -433,6 +433,8 @@
   /* The title block (.cd-tb), the %-and-tape row (.ready-row, .tape) and the
      home-grow animation are shared with the subject page: assets/blueprint.css. */
   .ready-row{ margin:0 2px 16px; }
+  .pace-line{ margin:-8px 2px 16px; text-align:center; font-family:var(--font-body); font-size:calc(12px * var(--ts,1)); color:var(--muted); }
+  .pace-line b{ color:var(--ink); }
 
   /* ===== daily drill =====
      A quiet card like the rest. Motion does the pointing instead of a gold
@@ -891,6 +893,34 @@ function readinessHeading(pct){
 // ================= Streak =================
 function getStreak(){ return LEAProgress.loadMeta('streak') || { current: 0, best: 0, lastCompletedDate: null }; }
 
+// ================= Daily pace =================
+// Newly mastered today, against what's left spread over the days to the exam.
+// null until loaded (or if the read fails), and then the line is not drawn.
+let pace = null;
+async function loadPace(){
+  const midnight = new Date(); midnight.setHours(0, 0, 0, 0);
+  const weekAgo = new Date(midnight); weekAgo.setDate(weekAgo.getDate() - 7);
+  // RLS limits mastery_events to the reader's own rows.
+  const count = () => sb.from('mastery_events').select('*', { count: 'exact', head: true });
+  const [today, week] = await Promise.all([
+    count().gte('mastered_at', midnight.toISOString()),
+    count().gte('mastered_at', weekAgo.toISOString()).lt('mastered_at', midnight.toISOString())
+  ]);
+  if(today.error || week.error) return;
+  // ponytail: always divides by 7, so it reads low in someone's first week.
+  pace = { today: today.count || 0, avg: Math.round((week.count || 0) / 7) };
+  renderHome();
+}
+function paceHtml(readiness){
+  const daysLeft = Math.ceil(LEACountdown.parts().diff / 86400000);
+  if(!pace || !daysLeft || !readiness.total) return '';
+  // Adding today's back keeps the target still while today's questions are answered.
+  const target = Math.ceil((readiness.total - readiness.mastered + pace.today) / daysLeft);
+  if(target <= 0) return '';
+  return '<div class="pace-line">Today <b>' + pace.today + ' / ' + target + '</b>' +
+    (pace.today >= target ? ' ✓' : '') + ' · 7-day avg <b>' + pace.avg + '</b></div>';
+}
+
 // ================= Daily Drill preview (lightweight — no question fetches) =================
 function computeDailyDrillPreview(){
   let touchedUnmastered = 0, untouchedUnmastered = 0;
@@ -1042,6 +1072,8 @@ function renderHomeNow(){
         '<span class="tape" role="img" aria-label="' + readiness.pct + '% of the way to board-ready"><i style="width:' + readiness.pct + '%"></i><em style="left:' + readiness.pct + '%"></em></span>' +
       '</div>' +
     '</div>' +
+
+    paceHtml(readiness) +
 
     '</div>' +          // /col-left
     '<div class="col-center">' +
@@ -1524,6 +1556,8 @@ async function showSignedIn(user){
   // Not mid page-transition: redrawing Home would cancel it (assets/nav.js).
   LEANav.afterTransition(renderHome);
   window.leaOnProgressReset = renderHome;
+  pace = null;   // never show the previous account's numbers
+  loadPace();
   // Pop-up quiz: once per visit, then each new hour (assets/quiz-pop.js).
   LEAQuizPop.startHome(() => !signedInShell.classList.contains('hidden'));
 }
@@ -1610,6 +1644,9 @@ function stopSignInScreen(){
   if(signInClockStop){ signInClockStop(); signInClockStop = null; }
   if(signInPresenceChannel){ try{ sb.removeChannel(signInPresenceChannel); }catch(e){} signInPresenceChannel = null; }
 }
+
+// Back button restores Home from memory, so count again.
+window.addEventListener('pageshow', e => { if(e.persisted && !signedInShell.classList.contains('hidden')) loadPace(); });
 
 sb.auth.onAuthStateChange((event, session) => {
   if(event === 'SIGNED_IN' && session) showSignedIn(session.user);
