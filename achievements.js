@@ -156,6 +156,26 @@ add('well-rounded', 'Well-Rounded', 'Master 25 questions in several subjects (3/
 add('second-coat', 'Second Coat', 'Finish quiz runs (10/50/150)', 'M4 4h13v6H4zM17 7h3v6h-8v3M11 16h2v5h-2z',
   [10, 50, 150], mods => mods.reduce((t, m) => t + (m.attempts || 0), 0));
 
+add('surveyor', 'Surveyor', 'Try different modules (5/25/75)', 'M12 3v4M12 7l-6 14M12 7l6 14M8 16h8',
+  [5, 25, 75], mods => mods.filter(m => got(m) || m.attempts).length);
+add('deep-dive', 'Deep Dive', 'Master questions in one module (50/150/300)', 'M12 3v16M6 13l6 6 6-6M4 22h16',
+  [50, 150, 300], mods => Math.max(0, ...mods.map(got)));
+add('long-haul', 'Long Haul', 'Finish a 100+ item run in modules (1/5/15)', 'M2 7h12v10H2zM14 10h4l4 4v3h-8M6 17v2M18 17v2',
+  [1, 5, 15], mods => mods.filter(m => m.bestTotal >= 100).length);
+add('heavy-load', 'Heavy Load', 'Master 200 questions in several subjects (1/3/5)', 'M3 9h3v6H3zM18 9h3v6h-3zM6 12h12',
+  [1, 3, 5], (mods, subjects) => subjects.filter(s => s.reduce((t, m) => t + got(m), 0) >= 200).length);
+
+add('honor-roll', 'Honor Roll', 'Score 90% or higher on modules (3/10/25)', 'M12 3a6 6 0 110 12 6 6 0 010-12zM8 14l-2 7 6-3 6 3-2-7',
+  [3, 10, 25], mods => mods.filter(m => scored(m, .9)).length);
+add('sharp-eye', 'Sharp Eye', 'Correct answers across your best runs (100/500/2000)', 'M2 12q10-12 20 0-10 12-20 0zM12 9a3 3 0 100 6 3 3 0 000-6z',
+  [100, 500, 2000], mods => mods.reduce((t, m) => t + (m.bestCorrect || 0), 0));
+add('specialist', 'Specialist', 'Master questions in one subject (250/750/1500)', 'M12 3l3 6 6 1-4.500 4 1 6-5.500-3-5.500 3 1-6L3 10l6-1z',
+  [250, 750, 1500], (mods, subjects) => Math.max(0, ...subjects.map(s => s.reduce((t, m) => t + got(m), 0))));
+add('second-look', 'Second Look', 'Run the same module 3 times (3/10/25 modules)', 'M10 4a6 6 0 110 12 6 6 0 010-12zM15 15l5 5',
+  [3, 10, 25], mods => mods.filter(m => m.attempts >= 3).length);
+add('grand-tour', 'Grand Tour', 'Try different subjects (3/7/12)', 'M3 20l6-14 4 9 3-5 5 10z',
+  [3, 7, 12], (mods, subjects) => subjects.filter(s => s.some(m => got(m) || m.attempts)).length);
+
 Object.assign(BADGES.find(b => b.id === 'perfect-plumb'), {
   how: 'Score 100% on modules (1/5/10)', tiers: [1, 5, 10], count: mods => mods.filter(m => scored(m, 1)).length });
 })();
@@ -248,6 +268,11 @@ const LOOK = {
   'national-artist': ['#fff3a8','#a86f00','crown','star'],  'cornerstone': ['#d8c3a5','#5f5246','column','square'],
   'punch-list': ['#a5f3fc','#1d4ed8','ribbon','star'],      'well-rounded': ['#f9a8f0','#0e9aa7','ring','dot'],
   'second-coat': ['#ff9f9f','#e0523a','heart','leaf'],
+  'surveyor': ['#c8f169','#4d7c0f','crown','gem'],         'deep-dive': ['#5eead4','#134e8a','moon','dot'],
+  'long-haul': ['#fdba74','#7c2d12','bolt','square'],      'heavy-load': ['#cbd5e1','#334155','brick','gem'],
+  'honor-roll': ['#fde68a','#b45309','ribbon','star'],     'sharp-eye': ['#67e8f9','#0e7490','ring','gem'],
+  'specialist': ['#f0abfc','#86198f','gem','star'],         'second-look': ['#bef264','#365314','leaf','dot'],
+  'grand-tour': ['#93c5fd','#1e3a8a','column','bolt'],
   locked: ['#aab3bd','#515b66','gem','dot']
 };
 const grad = ([id, [a, b]]) => '<linearGradient id="bdg-' + id + '" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' + a + '"/><stop offset=".5" stop-color="' + b + '"/><stop offset=".72" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient>';
@@ -261,6 +286,9 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .bdg .emb{position:absolute;left:50%;top:5%;transform:translate(-50%,-50%);display:grid;place-items:center;width:26%;height:26%;border-radius:24%;background:#14181f;border:1px solid var(--c);font-size:calc(var(--s) * .17)}
 .bdg .emb.big{top:50%;width:52%;height:52%;border:0;background:none;font-size:calc(var(--s) * .44)}
 .bdg i{position:absolute;left:var(--x);top:var(--y);width:max(3px,7%);height:max(3px,7%);background:var(--c);animation:bdgRise 2.4s var(--d) ease-out infinite both}
+.bdg.l0{filter:grayscale(1);opacity:.45}
+.bdg.l0 *{animation:none}
+.bdg.l0 .run{display:none}
 .lea-pin{position:absolute;z-index:2;pointer-events:none;line-height:0}
 .lea-face img{border-radius:inherit}
 .lb-step .lb-face.lea-face{margin-bottom:10px}
