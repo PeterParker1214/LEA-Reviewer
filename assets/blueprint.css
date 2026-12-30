@@ -979,8 +979,8 @@ html .cd-tb b { white-space:normal; }
 html .ready-row .rr-cap { flex-wrap:wrap; }
 html .counts-text > span { white-space:nowrap; }
 @media (max-width:600px) {
-  html .counts-row { justify-content:center; text-align:center; }
-  html .counts-text { flex-basis:100%; }
+  html .counts-row { flex-wrap:nowrap; }
+  html .counts-text { flex:1; min-width:0; }   /* Jump stays on the right; counts wrap if tight */
 }
 @media (max-width:420px) {   /* five buttons and the name do not fit on one line */
   html .home-top-bar { flex-wrap:wrap; }

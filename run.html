@@ -100,6 +100,7 @@
   .counts-text .c-wrong{ color:var(--bad); }
   .counts-text .c-skip{ color:var(--blue-bright); }
   .counts-text .c-flag{ color:var(--gold-bright); }
+  @media (max-width:600px){ .counts-text .c-flag{ display:none; } }
   .jump-chip{
     font-family:var(--font-mono); font-size:calc(11px * var(--ts,1)); letter-spacing:.03em; text-transform:uppercase;
     background:var(--bg-panel); border:1px solid var(--line); color:var(--blue-bright);
@@ -683,7 +684,7 @@
   .footer-btn.next{ box-shadow:0 8px 16px -10px rgba(0,0,0,.6), inset 0 1px 0 color-mix(in srgb, #fff 35%, transparent); }
   .footer-btn.skip{ background:none; border:1px solid var(--line); color:var(--muted); flex:0 0 32%; }
 </style>
-<link rel="stylesheet" href="assets/blueprint.css?v=168">
+<link rel="stylesheet" href="assets/blueprint.css?v=170">
 <script src="assets/lea-confirm.js?v=168"></script>
 <script src="assets/quiz-source.js?v=168"></script>
 <script src="assets/see-it.js?v=168"></script>
@@ -1633,7 +1634,7 @@ function examStatusBar(){
   return (
     '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 8px;flex-wrap:wrap;">' +
       '<span class="exam-timer" id="examTimerPill">' + formatDuration(remaining) + '</span>' +
-      '<div class="counts-text" style="white-space:nowrap;">' + answeredCount + ' answered · ' + flaggedSet.size + ' flagged · ' + (order.length - answeredCount) + ' left</div>' +
+      '<div class="counts-text" style="white-space:nowrap;">' + answeredCount + ' answered<span class="c-flag"> · ' + flaggedSet.size + ' flagged</span> · ' + (order.length - answeredCount) + ' left</div>' +
     '</div>' +
     // Frame 3c shows no progress bar during an exam — the clock is the only
     // pacing signal it gives, and that reads as deliberate rather than omitted.
@@ -2228,7 +2229,7 @@ function renderCountsRow(){
   answersLog.forEach(a => { if(a){ if(a.skipped) skipped++; else if(a.isCorrect) correct++; else incorrect++; } });
   return (
     '<div class="counts-row">' +
-      '<div class="counts-text">' + '<span class="c-right">' + correct + ' right</span> · ' + '<span class="c-wrong">' + incorrect + ' wrong</span> · ' + '<span class="c-skip">' + skipped + ' skipped</span> · ' + '<span class="c-flag">' + flaggedSet.size + ' flagged</span>' + '</div>' +
+      '<div class="counts-text">' + '<span class="c-right">' + correct + ' right</span> · ' + '<span class="c-wrong">' + incorrect + ' wrong</span> · ' + '<span class="c-skip">' + skipped + ' skipped</span>' + '<span class="c-flag"> · ' + flaggedSet.size + ' flagged</span>' + '</div>' +
       '<button class="jump-chip" id="jumpChip">⊞ Jump</button>' +
     '</div>'
   );
@@ -3303,7 +3304,7 @@ function renderMultiCountsRow(){
   pool.forEach(c => { if(c.flagged) flagged++; });
   return (
     '<div class="counts-row">' +
-      '<div class="counts-text">' + '<span class="c-right">' + correct + ' right</span> · ' + '<span class="c-wrong">' + incorrect + ' wrong</span> · ' + '<span class="c-skip">' + skipped + ' skipped</span> · ' + '<span class="c-flag">' + flagged + ' flagged</span>' + '</div>' +
+      '<div class="counts-text">' + '<span class="c-right">' + correct + ' right</span> · ' + '<span class="c-wrong">' + incorrect + ' wrong</span> · ' + '<span class="c-skip">' + skipped + ' skipped</span>' + '<span class="c-flag"> · ' + flagged + ' flagged</span>' + '</div>' +
       '<button class="jump-chip" id="jumpChip">⊞ Jump</button>' +
     '</div>'
   );
@@ -3673,7 +3674,7 @@ function examStatusBarFor(total){
   return (
     '<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin:2px 0 8px;flex-wrap:wrap;">' +
       '<span class="exam-timer" id="examTimerPill">' + formatDuration(remaining) + '</span>' +
-      '<div class="counts-text" style="white-space:nowrap;">' + answeredCount + ' answered · ' + flaggedCount + ' flagged · ' + (total - answeredCount) + ' left</div>' +
+      '<div class="counts-text" style="white-space:nowrap;">' + answeredCount + ' answered<span class="c-flag"> · ' + flaggedCount + ' flagged</span> · ' + (total - answeredCount) + ' left</div>' +
     '</div>' +
     // Frame 3c shows no progress bar during an exam — the clock is the only
     // pacing signal it gives, and that looks deliberate rather than omitted.
