@@ -176,6 +176,21 @@ add('second-look', 'Second Look', 'Run the same module 3 times (3/10/25 modules)
 add('grand-tour', 'Grand Tour', 'Try different subjects (3/7/12)', 'M3 20l6-14 4 9 3-5 5 10z',
   [3, 7, 12], (mods, subjects) => subjects.filter(s => s.some(m => got(m) || m.attempts)).length);
 
+// hard ones
+add('titan', 'Titan', 'Master questions in total (20000/30000/40000)', 'M3 21L12 3l9 18zM8 13h8',
+  [20000, 30000, 40000], mods => mods.reduce((t, m) => t + got(m), 0));
+add('thousand-club', 'Thousand Club', 'Master 1000 questions in several subjects (6/8/11)', 'M4 20V10M9 20V4M15 20v-8M20 20V7',
+  [6, 8, 11], (mods, subjects) => subjects.filter(s => s.reduce((t, m) => t + got(m), 0) >= 1000).length);
+add('flawless', 'Flawless', 'Score 100% on 100+ item runs (3/10/25 modules)', 'M6 3h12l4 6-10 12L2 9zM2 9h20',
+  [3, 10, 25], mods => mods.filter(m => m.bestTotal >= 100 && m.bestCorrect >= m.bestTotal).length);
+add('summa', 'Summa Cum Laude', 'Score 95% or higher on 50+ item runs (25/50/100 modules)', 'M2 9l10-5 10 5-10 5zM6 11v6q6 4 12 0v-6',
+  [25, 50, 100], mods => mods.filter(m => m.bestTotal >= 50 && m.bestCorrect / m.bestTotal >= .95).length);
+add('iron-will', 'Iron Will', 'Finish quiz runs (300/600/1000)', 'M12 2s7 6 7 12a7 7 0 11-14 0c0-3 2-5 2-5s1 3 3 3c0-4 2-10 2-10z',
+  [300, 600, 1000], mods => mods.reduce((t, m) => t + (m.attempts || 0), 0));
+
+add('first-try', 'One Take', 'Score 100% on your first run of a module (1/10/25 modules)', 'M12 3a9 9 0 100 18 9 9 0 000-18zM10 9l3-2v10',
+  [1, 10, 25], mods => mods.filter(m => m.aced).length);
+
 Object.assign(BADGES.find(b => b.id === 'perfect-plumb'), {
   how: 'Score 100% on modules (1/5/10)', tiers: [1, 5, 10], count: mods => mods.filter(m => scored(m, 1)).length });
 })();
@@ -273,6 +288,10 @@ const LOOK = {
   'honor-roll': ['#fde68a','#b45309','ribbon','star'],     'sharp-eye': ['#67e8f9','#0e7490','ring','gem'],
   'specialist': ['#f0abfc','#86198f','gem','star'],         'second-look': ['#bef264','#365314','leaf','dot'],
   'grand-tour': ['#93c5fd','#1e3a8a','column','bolt'],
+  'titan': ['#fecaca','#7f1d1d','crown','bolt'],           'thousand-club': ['#e9d5ff','#4c1d95','column','gem'],
+  'flawless': ['#e0f7ff','#0891b2','gem','gem'],           'summa': ['#fef08a','#854d0e','leaf','star'],
+  'iron-will': ['#fca5a5','#44403c','bolt','square'],
+  'first-try': ['#ffffff','#be123c','star','star'],
   locked: ['#aab3bd','#515b66','gem','dot']
 };
 const grad = ([id, [a, b]]) => '<linearGradient id="bdg-' + id + '" x1="0" y1="0" x2="1" y2="1"><stop stop-color="' + a + '"/><stop offset=".5" stop-color="' + b + '"/><stop offset=".72" stop-color="' + a + '"/><stop offset="1" stop-color="' + b + '"/></linearGradient>';
