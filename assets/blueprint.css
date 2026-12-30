@@ -911,3 +911,60 @@ html.lea-settled .lea-stagger > *, html.lea-snap .lea-stagger > * { animation: n
    Chrome's font boosting on long unwrapped lines like the online strip), so
    a line could suddenly render larger than its CSS size. Keep the sizes we set. */
 html{ -webkit-text-size-adjust:100%; text-size-adjust:100%; }
+
+/* Sakura: blossom pinks with falling petals. */
+:root[data-theme="sakura"], :root[data-theme="sakura"] body {
+  color-scheme: light;
+  --ink:#4a1f30; --bg-deep:#fde8ef; --bg-panel:#fff6f9; --bg-panel-2:#fdeef3; --bg-panel-deep:#f8dbe5;
+  --gold:#e0668d; --gold-bright:#a82c58; --blue:#8a5a86; --blue-bright:#6d3d6a;
+  --muted:#805565; --muted-dim:#9c7583; --good:#2f7a4a; --bad:#b3261e;
+  --line:rgba(168,44,88,0.18); --line-soft:rgba(168,44,88,0.10); --grid-line:rgba(168,44,88,0.06);
+  --panel-hover:#ffffff; --clay-bright:#a82c58; --turq-bright:#6d3d6a; --sand:#805565;
+  --body-ink:#5a2b3d; --track:rgba(168,44,88,0.16);
+}
+
+/* Ocean: deep water and seafoam. */
+:root[data-theme="ocean"], :root[data-theme="ocean"] body {
+  color-scheme: light;
+  --ink:#04303f; --bg-deep:#8fe0e6; --bg-panel:#f0fdfd; --bg-panel-2:#ddf6f7; --bg-panel-deep:#c4ecef;
+  --gold:#ff7f66; --gold-bright:#a8321c; --blue:#0a6c8f; --blue-bright:#075470;
+  --muted:#285563; --muted-dim:#4d7480; --good:#1d6b43; --bad:#a62a1c;
+  --line:rgba(4,48,63,0.20); --line-soft:rgba(4,48,63,0.11); --grid-line:transparent;
+  --panel-hover:#ffffff; --clay-bright:#a8321c; --turq-bright:#075470; --sand:#285563;
+  --body-ink:#0d3c4b; --track:rgba(4,48,63,0.16);
+}
+
+/* Matcha: soft tea greens. */
+:root[data-theme="matcha"], :root[data-theme="matcha"] body {
+  color-scheme: light;
+  --ink:#23301c; --bg-deep:#e6edd8; --bg-panel:#f7f9ee; --bg-panel-2:#eef2e0; --bg-panel-deep:#dbe4c8;
+  --gold:#7a9e45; --gold-bright:#46641f; --blue:#8a6a45; --blue-bright:#6a4c2c;
+  --muted:#5b684f; --muted-dim:#7b866f; --good:#2f7a4a; --bad:#a93a2a;
+  --line:rgba(70,100,31,0.18); --line-soft:rgba(70,100,31,0.10); --grid-line:rgba(70,100,31,0.06);
+  --panel-hover:#ffffff; --clay-bright:#46641f; --turq-bright:#6a4c2c; --sand:#5b684f;
+  --body-ink:#2f3d27; --track:rgba(70,100,31,0.16);
+}
+
+/* Sunset: dusk purple with orange light. */
+:root[data-theme="sunset"], :root[data-theme="sunset"] body {
+  color-scheme: light;
+  --ink:#3d1438; --bg-deep:#ffb56b; --bg-panel:#fff6e9; --bg-panel-2:#ffeacf; --bg-panel-deep:#ffdcb4;
+  --gold:#f2622e; --gold-bright:#a3300f; --blue:#8a2f73; --blue-bright:#6e215b;
+  --muted:#6b3553; --muted-dim:#87566f; --good:#21673b; --bad:#a01f2e;
+  --line:rgba(61,20,56,0.20); --line-soft:rgba(61,20,56,0.11); --grid-line:transparent;
+  --panel-hover:#fffdf8; --clay-bright:#a3300f; --turq-bright:#6e215b; --sand:#6b3553;
+  --body-ink:#4c2045; --track:rgba(61,20,56,0.16);
+}
+
+:root[data-theme="sakura"] body { background: transparent; }
+#leaPetals { position: fixed; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+#leaPetals i { position: absolute; top: -24px; background: linear-gradient(135deg, #ffd1df, #f48fb1); border-radius: 100% 0 100% 40%; opacity: .8; animation: leaPetal linear infinite; }
+@keyframes leaPetal { to { transform: translate(var(--drift), calc(100vh + 48px)) rotate(540deg) rotateY(360deg); } }
+:root[data-theme="sakura"] { background: #fde8ef; }
+@media (prefers-reduced-motion: reduce) { #leaPetals { display: none; } }
+
+:root:is([data-theme="ocean"], [data-theme="sunset"]) body { background: transparent; }
+:root[data-theme="ocean"] { background: linear-gradient(#c9f6f4, #7fd6e2 55%, #45b3cf) fixed; }
+:root[data-theme="sunset"] { background: radial-gradient(circle at 50% 82%, #fff3b0 0 9vmin, rgba(255,214,120,.6) 10vmin, transparent 30vmin) fixed, linear-gradient(#ffe29a, #ffb56b 40%, #ff7e8a 70%, #b76bc4) fixed; }
+:root[data-theme="ocean"] #leaPetals i { top: auto; bottom: -24px; background: rgba(255,255,255,.25); border: 2px solid rgba(255,255,255,.9); border-radius: 50%; animation-name: leaBubble; }
+@keyframes leaBubble { to { transform: translate(var(--drift), calc(-100vh - 48px)); } }

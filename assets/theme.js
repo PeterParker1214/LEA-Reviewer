@@ -14,8 +14,8 @@
    palette and light-only rules keep applying underneath the vellum tokens. */
 (function () {
   var KEY = 'leaTheme';
-  var THEMES = ['blueprint', 'vellum', 'lightbox', 'olive', 'concrete', 'narra', 'capiz', 'nightink', 'brick', 'legalpad', 'holo', 'hololight'];
-  var LIGHT = { vellum: true, concrete: true, capiz: true, legalpad: true, hololight: true };
+  var THEMES = ['blueprint', 'vellum', 'lightbox', 'olive', 'concrete', 'narra', 'capiz', 'nightink', 'brick', 'legalpad', 'holo', 'hololight', 'sakura', 'ocean', 'matcha', 'sunset'];
+  var LIGHT = { vellum: true, concrete: true, capiz: true, legalpad: true, hololight: true, sakura: true, matcha: true, ocean: true, sunset: true };
 
   function saved() {
     var v = null;
@@ -32,6 +32,24 @@
     root.setAttribute('data-theme', theme);
     root.classList.toggle('light-mode', !!LIGHT[theme]);
     if (document.body) document.body.classList.toggle('light-mode', !!LIGHT[theme]);
+    petals(theme);
+  }
+
+  // Sakura: petals drifting behind the page. Only exists while that theme is on.
+  function petals(theme) {
+    if (!document.body) { document.addEventListener('DOMContentLoaded', function () { petals(current); }, { once: true }); return; }
+    var box = document.getElementById('leaPetals');
+    if (box && box.dataset.theme !== theme) { box.remove(); box = null; }
+    if (theme !== 'sakura' && theme !== 'ocean') { if (box) box.remove(); return; }
+    if (box) return;
+    box = document.createElement('div'); box.id = 'leaPetals'; box.dataset.theme = theme; box.setAttribute('aria-hidden', 'true');
+    for (var i = 0; i < 22; i++) {
+      var p = document.createElement('i'), size = 9 + Math.random() * 11, secs = 9 + Math.random() * 10;
+      p.style.cssText = 'left:' + Math.random() * 100 + '%;width:' + size + 'px;height:' + size + 'px;animation-duration:' + secs +
+        's;animation-delay:-' + Math.random() * secs + 's;--drift:' + (Math.random() * 160 - 60) + 'px';
+      box.appendChild(p);
+    }
+    document.body.appendChild(box);
   }
 
   var current = saved();
