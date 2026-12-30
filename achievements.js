@@ -142,19 +142,19 @@ const BADGES = [
 (() => {
 document.head.insertAdjacentHTML('beforeend', `<style>#ach{position:fixed;inset:0;z-index:999;display:none;place-items:center;background:rgba(6,18,34,.82);overflow:hidden}
 #ach.on{display:grid}
-.rays{position:absolute;width:200vmax;height:200vmax;left:calc(50% - 100vmax);top:calc(50% - 100vmax);
+#ach .rays{position:absolute;width:200vmax;height:200vmax;left:calc(50% - 100vmax);top:calc(50% - 100vmax);
   background:repeating-conic-gradient(rgba(255,211,92,.28) 0 7deg,transparent 7deg 18deg);
   -webkit-mask:radial-gradient(#000 5%,transparent 45%);mask:radial-gradient(#000 5%,transparent 45%);
   animation:spin 18s linear infinite}
-.box{position:relative;width:min(92vw,max(50vw,340px));min-height:50vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#fff;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
+#ach .box{position:relative;width:min(92vw,max(50vw,340px));min-height:50vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;color:#fff;animation:pop .6s cubic-bezier(.2,1.6,.4,1) both}
 .medal{color:#12304f;width:min(26vh,200px);aspect-ratio:1;border-radius:50%;display:grid;place-items:center;font-size:min(12vh,90px);
   background:radial-gradient(circle at 35% 30%,#fff3b8,#f4b81f 60%,#a96f00);border:6px double #fff6cf;box-shadow:0 0 50px #ffd35c}
-.box h2{margin:8px 0 0;font-size:clamp(28px,5vw,48px);color:#ffd35c}
-.box p{margin:0}
-.box button{margin-top:10px;padding:10px 28px;border:0;border-radius:8px;background:#ffd35c;color:#12304f;font-weight:bold}
+#ach h2{margin:8px 0 0;font-size:clamp(28px,5vw,48px);color:#ffd35c}
+#ach p{margin:0}
+#ach button{margin-top:10px;padding:10px 28px;border:0;border-radius:8px;background:#ffd35c;color:#12304f;font-weight:bold}
 @keyframes spin{to{transform:rotate(360deg)}}
 @keyframes pop{from{transform:scale(.2);opacity:0}}
-@media (prefers-reduced-motion:reduce){.rays,.box{animation:none}}</style>`);
+@media (prefers-reduced-motion:reduce){#ach .rays,#ach .box{animation:none}}</style>`);
 document.body.insertAdjacentHTML('beforeend', `<div id="ach" role="dialog" aria-modal="true" aria-labelledby="achName"><div class="rays"></div><div class="box"><div class="medal" id="achIcon"></div><h2 id="achName"></h2><p id="achDesc"></p><button id="achOk">Claim badge</button></div></div>`);
 const $ = id => document.getElementById(id);
 const close = () => $('ach').classList.remove('on');
@@ -187,13 +187,107 @@ function fanfare(){
     s.start(t+.5+Math.random()*2);
   }
 }
-window.unlockBadge = id => {
+window.unlockBadge = (id, level = 1) => {
   const b = BADGES.find(x => x.id === id);
   if (!b) return;
-  $('achIcon').innerHTML = b.icon; $('achName').textContent = b.name; $('achDesc').textContent = b.how;
+  $('achIcon').className = ''; $('achIcon').innerHTML = badgeHtml(b.icon, level, 150); $('achName').textContent = b.name; $('achDesc').textContent = b.how;
   $('ach').classList.add('on'); $('achOk').focus(); fanfare();
   return b;
 };
 // Returns the lobby text, or null if the badge is private or the user chose "hide me"
 window.lobbyMessage = (user, b, hidden) => b.public && !hidden ? `${user} unlocked ${b.name}!` : null;
+})();
+
+// ---- Levels and the pinned profile badge ----
+(() => {
+const SUBJECTS = { 'historian':'history', 'master-builder':'building-technology',
+  'city-shaper':'theory-of-architecture-and-planning', 'by-the-book':'professional-practice',
+  'visionary':'architectural-design' };
+const COLORS = ['#6b7580', '#b86b32', '#7d93a8', '#d19a2a'];
+const CROWN = '<svg class="crown" viewBox="0 0 24 12" aria-hidden="true"><path d="M2 11L1 2l6 4 5-5 5 5 6-4-1 9z" fill="#f0c268" stroke="#8a5d00"/></svg>';
+
+document.head.insertAdjacentHTML('beforeend', `<style>
+.bdg{position:relative;display:inline-grid;place-items:center;flex:none;width:var(--s);height:calc(var(--s) * 1.1);font-size:calc(var(--s) * .48);color:#fff;vertical-align:middle}
+.bdg b,.bdg i,.bdg.l2::before,.bdg.l3::before{clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%)}
+.bdg b{position:relative;display:grid;place-items:center;width:100%;height:100%;background:var(--c)}
+.bdg i{display:grid;place-items:center;width:84%;height:84%;background:rgba(0,0,0,.25);font-style:normal}
+.bdg.l2::before,.bdg.l3::before{content:"";position:absolute;inset:-9%;background:var(--c);opacity:.45}
+.bdg.l3{filter:drop-shadow(0 0 6px #f0c268)}
+.bdg .crown{position:absolute;z-index:1;width:70%;left:15%;top:-22%}
+.lea-pin{position:absolute;z-index:2;pointer-events:none;line-height:0}
+</style>`);
+
+window.badgeHtml = (icon, level = 0, size = 62) =>
+  '<span class="bdg l' + level + '" style="--s:' + Math.round(size * (1 + Math.max(0, level - 1) * .08)) + 'px;--c:' + COLORS[level] + '"><b><i>' + icon + '</i></b>' + (level === 3 ? CROWN : '') + '</span>';
+
+if (!window.leaClient) return;
+const sb = leaClient();
+const pins = {};          // user id and username -> "historian:2", "!" in front when hand-picked
+let me = null;
+
+async function sync(choice) {   // choice: badge id to equip, null for automatic, undefined to keep
+  const { data: { session } } = await sb.auth.getSession();
+  if (!session) return;
+  const uid = session.user.id;
+  const [prog, mine] = await Promise.all([
+    sb.from('progress').select('data').eq('user_id', uid).maybeSingle(),
+    sb.from('profiles').select('username, pinned_badge').eq('id', uid).maybeSingle()]);
+  if (prog.error || mine.error || !mine.data) return;   // e.g. badges-setup.sql not run yet
+  const all = (prog.data && prog.data.data) || {};
+  const got = Object.entries(SUBJECTS).map(([id, s]) => {
+    const n = Object.values(all[s] || {}).reduce((t, m) => t + (m.mastered || []).length, 0);
+    return { id, n, level: [25, 50, 100].filter(t => n >= t).length };
+  }).filter(x => x.level).sort((a, b) => b.level - a.level || b.n - a.n);
+  const old = mine.data.pinned_badge || '';
+  if (choice === undefined && old[0] === '!') choice = old.slice(1).split(':')[0];
+  const picked = got.find(x => x.id === choice);
+  const best = picked || got[0];
+  // ponytail: written by the browser, so it can be faked. Cosmetic only; compute in SQL if that matters.
+  const value = best ? (picked ? '!' : '') + best.id + ':' + best.level : null;
+  if (value !== (mine.data.pinned_badge || null)) {
+    const r = await sb.from('profiles').update({ pinned_badge: value }).eq('id', uid);
+    if (r.error) return;
+  }
+  me = uid;
+  pins[uid] = pins[mine.data.username] = pins.me = value;
+  decorate();
+}
+
+function decorate() {
+  document.querySelectorAll('.lb-face, .rv-face, #pfAvatar, #openAccountBtn, .face').forEach(face => {
+    const row = face.closest('.lb-row, .lb-step, .rv-side');
+    let key = 'me';
+    if (row) {
+      const name = row.querySelector('.who, .rv-name');
+      key = name ? name.textContent.replace(' (you)', '') : '';
+      if (key === 'You') key = 'me';
+    } else if (face.classList.contains('face')) key = new URLSearchParams(location.search).get('u');
+    const value = pins[key] || '';
+    const box = face.parentElement;
+    let pin = box.querySelector(':scope > .lea-pin');
+    const [id, level] = value.replace('!', '').split(':');
+    const badge = BADGES.find(b => b.id === id);
+    if (!badge || !face.offsetWidth) { if (pin) pin.remove(); return; }
+    if (!pin) {
+      pin = document.createElement('span'); pin.className = 'lea-pin';
+      if (getComputedStyle(box).position === 'static') box.style.position = 'relative';
+      box.appendChild(pin);
+    }
+    const size = Math.max(18, Math.round(face.offsetWidth * .42));
+    if (pin.dataset.v !== value + size) { pin.dataset.v = value + size; pin.innerHTML = badgeHtml(badge.icon, +level, size); pin.title = badge.name; }
+    pin.style.left = face.offsetLeft + face.offsetWidth - size * .7 + 'px';
+    pin.style.top = face.offsetTop + face.offsetHeight - size * .8 + 'px';
+  });
+}
+
+window.LEABadges = { equip: id => sync(id), sync, pinned: () => pins.me || '' };
+
+let queued = false;
+const later = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; decorate(); }); } };
+new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
+addEventListener('resize', later);
+sb.from('profiles').select('id, username, pinned_badge').then(r => {
+  (r.data || []).forEach(p => { pins[p.id] = pins[p.username] = p.pinned_badge; });
+  sync();
+});
 })();
