@@ -200,9 +200,6 @@ window.lobbyMessage = (user, b, hidden) => b.public && !hidden ? `${user} unlock
 
 // ---- Levels and the pinned profile badge ----
 (() => {
-const SUBJECTS = { 'historian':'history', 'master-builder':'building-technology',
-  'city-shaper':'theory-of-architecture-and-planning', 'by-the-book':'professional-practice',
-  'visionary':'architectural-design' };
 // rim light, rim dark, face light, face dark
 const METAL = [['#aab3bd','#515b66','#5d6772','#333b45'], ['#ffc493','#8a441c','#c9763f','#6e3414'],
   ['#f4f9ff','#6c8299','#90a9c2','#465b73'], ['#fff3a8','#a86f00','#e8ae22','#8a5800']];
@@ -248,34 +245,22 @@ window.badgeHtml = (icon, level = 0, size = 62) => {
 if (!window.leaClient) return;
 const sb = leaClient();
 const pins = {};          // user id and username -> "historian:2", "!" in front when hand-picked
-let me = null;
-
-async function sync(choice) {   // choice: badge id to equip, null for automatic, undefined to keep
+// The database works out everyone's pin (badges-setup.sql), so nobody has to open the app first.
+async function sync() {
   const { data: { session } } = await sb.auth.getSession();
   if (!session) return;
-  const uid = session.user.id;
-  const [prog, mine] = await Promise.all([
-    sb.from('progress').select('data').eq('user_id', uid).maybeSingle(),
-    sb.from('profiles').select('username, pinned_badge').eq('id', uid).maybeSingle()]);
-  if (prog.error || mine.error || !mine.data) return;   // e.g. badges-setup.sql not run yet
-  const all = (prog.data && prog.data.data) || {};
-  const got = Object.entries(SUBJECTS).map(([id, s]) => {
-    const n = Object.values(all[s] || {}).reduce((t, m) => t + (m.mastered || []).length, 0);
-    return { id, n, level: [25, 50, 100].filter(t => n >= t).length };
-  }).filter(x => x.level).sort((a, b) => b.level - a.level || b.n - a.n);
-  const old = mine.data.pinned_badge || '';
-  if (choice === undefined && old[0] === '!') choice = old.slice(1).split(':')[0];
-  const picked = got.find(x => x.id === choice);
-  const best = picked || got[0];
-  // ponytail: written by the browser, so it can be faked. Cosmetic only; compute in SQL if that matters.
-  const value = best ? (picked ? '!' : '') + best.id + ':' + best.level : null;
-  if (value !== (mine.data.pinned_badge || null)) {
-    const r = await sb.from('profiles').update({ pinned_badge: value }).eq('id', uid);
-    if (r.error) return;
-  }
-  me = uid;
-  pins[uid] = pins[mine.data.username] = pins.me = value;
+  const { data, error } = await sb.rpc('get_badge_pins');
+  if (error) { console.warn('Badge pins are off. Run badges-setup.sql in Supabase.', error.message); return; }
+  Object.keys(pins).forEach(k => delete pins[k]);
+  (data || []).forEach(p => { pins[p.id] = pins[p.username] = p.pin; if (p.id === session.user.id) pins.me = p.pin; });
   decorate();
+}
+
+async function equip(id) {   // null goes back to the newest badge
+  const { data: { session } } = await sb.auth.getSession();
+  const { error } = await sb.from('profiles').update({ pinned_badge: id ? '!' + id + ':1' : null }).eq('id', session.user.id);
+  if (error) console.warn('Could not pin badge:', error.message);
+  await sync();
 }
 
 function decorate() {
@@ -305,14 +290,11 @@ function decorate() {
   });
 }
 
-window.LEABadges = { equip: id => sync(id), sync, pinned: () => pins.me || '' };
+window.LEABadges = { equip, sync, pinned: () => pins.me || '' };
 
 let queued = false;
 const later = () => { if (!queued) { queued = true; requestAnimationFrame(() => { queued = false; decorate(); }); } };
 new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
 addEventListener('resize', later);
-sb.from('profiles').select('id, username, pinned_badge').then(r => {
-  (r.data || []).forEach(p => { pins[p.id] = pins[p.username] = p.pinned_badge; });
-  sync();
-});
+sync();
 })();
