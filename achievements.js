@@ -308,6 +308,8 @@ document.head.insertAdjacentHTML('beforeend', `<style>
 .bdg.l0{filter:grayscale(1);opacity:.45}
 .bdg.l0 *{animation:none}
 .bdg.l0 .run{display:none}
+.bdg.calm>svg{animation:none}
+.bdg.calm .run{display:none}
 .lea-pin{position:absolute;z-index:2;pointer-events:none;line-height:0}
 .lea-face img{border-radius:inherit}
 .lb-step .lb-face.lea-face{margin-bottom:10px}
@@ -328,7 +330,7 @@ function frameHtml(id, icon, level = 0, size = 62, big = false) {
   const key = level && LOOK[id] ? id : 'locked';
   const [light, , corner, bit] = LOOK[key], metal = 'url(#bdg-' + key + ')', trim = TRIM[level];
   const gem = (x, y, r) => '<path d="M' + x + ' ' + (y - r) + 'l' + r + ' ' + r + 'l' + -r + ' ' + r + 'l' + -r + ' ' + -r + 'Z" fill="' + light + '" stroke="' + trim + '" stroke-width="1.5"/>';
-  return '<span class="bdg l' + level + '" style="--s:' + size + 'px;--c:' + light + '"><svg viewBox="0 0 100 100" aria-hidden="true">' +
+  return '<span class="bdg l' + level + (size < 80 ? ' calm' : '') + '" style="--s:' + size + 'px;--c:' + light + '"><svg viewBox="0 0 100 100" aria-hidden="true">' +
     (big ? '<rect x="5" y="5" width="90" height="90" rx="10" fill="#14181f"/>' : '') +
     '<rect x="5" y="5" width="90" height="90" rx="9" fill="none" stroke="' + metal + '" stroke-width="7"/>' +
     '<rect x="8.5" y="8.5" width="83" height="83" rx="6" fill="none" stroke="' + trim + '" stroke-width="1.5"/>' +
@@ -337,7 +339,7 @@ function frameHtml(id, icon, level = 0, size = 62, big = false) {
     (level >= 2 ? '<path d="M50 99Q40 100 30 95H70Q60 100 50 99Z" fill="' + metal + '"/>' + gem(50, 94, 6) : '') +
     (level === 3 ? gem(5, 50, 5) + gem(95, 50, 5) : '') +
     '</svg><span class="emb' + (big ? ' big' : '') + '">' + icon + '</span>' +
-    BITS.slice(0, [0, 4, 7, 11][level]).map(p => '<i style="clip-path:' + BIT[bit] + ';--x:' + p[0] + ';--y:' + p[1] + ';--d:' + p[2] + 's"></i>').join('') +
+    BITS.slice(0, size < 50 ? 0 : [0, 4, 7, 11][level]).map(p => '<i style="clip-path:' + BIT[bit] + ';--x:' + p[0] + ';--y:' + p[1] + ';--d:' + p[2] + 's"></i>').join('') +
     '</span>';
 }
 window.frameHtml = frameHtml;
@@ -347,13 +349,20 @@ if (!window.leaClient) return;
 const sb = leaClient();
 const pins = {};          // user id and username -> "historian:2", "!" in front when hand-picked
 // The database works out everyone's pin (badges-setup.sql), so nobody has to open the app first.
-async function sync() {
+async function sync(fresh) {
   const { data: { session } } = await sb.auth.getSession();
   if (!session) return;
-  const { data, error } = await sb.rpc('get_badge_pins');
-  if (error) { console.warn('Badge pins are off. Run badges-setup.sql in Supabase.', error.message); return; }
+  const key = 'lea_pins_' + session.user.id;
+  let data;
+  try { const c = JSON.parse(sessionStorage.getItem(key)); if (!fresh && Date.now() - c.at < 3e5) data = c.data; } catch (e) {}
+  if (!data) {
+    const r = await sb.rpc('get_badge_pins');
+    if (r.error) { console.warn('Badge pins are off. Run badges-setup.sql in Supabase.', r.error.message); return; }
+    data = r.data || [];
+    try { sessionStorage.setItem(key, JSON.stringify({ at: Date.now(), data })); } catch (e) {}
+  }
   Object.keys(pins).forEach(k => delete pins[k]);
-  (data || []).forEach(p => { pins[p.id] = pins[p.username] = p.pin; if (p.id === session.user.id) pins.me = p.pin; });
+  data.forEach(p => { pins[p.id] = pins[p.username] = p.pin; if (p.id === session.user.id) pins.me = p.pin; });
   decorate();
 }
 
@@ -364,7 +373,7 @@ async function equip(id) {   // null goes back to the newest badge. Returns '' o
   const { data, error } = await sb.from('profiles').update({ pinned_badge: id ? '!' + id + ':1' : null }).eq('id', session.user.id).select('id');
   if (error) return 'Could not save: ' + error.message;
   if (!data.length) return 'Could not save: the database blocked the change';
-  await sync();
+  await sync(true);
   if (id && !(pins.me || '').startsWith('!' + id + ':')) return 'Saved, but run badges-setup.sql in Supabase to show it';
   return '';
 }
@@ -403,4 +412,100 @@ const later = () => { if (!queued) { queued = true; requestAnimationFrame(() => 
 new MutationObserver(later).observe(document.body, { childList: true, subtree: true });
 addEventListener('resize', later);
 sync();
+})();
+
+// ---- Event badges: run.html reports answers and finished runs, saved under the 'badges' progress key ----
+(() => {
+const load = () => Object.assign({ got: {}, wrong: {}, fails: {}, night: 0, days: 0, day: '', alive: 0, dead: 0 }, LEAProgress.loadMeta('badges'));
+const day = ago => { const d = new Date(); d.setDate(d.getDate() - ago); return d.toDateString(); };
+let start = 0, answered = 0;
+function pop(id, level) {
+  if (document.querySelector('#ach.on')) setTimeout(pop, 500, id, level);   // one pop-up at a time
+  else unlockBadge(id, level);
+}
+// Posts to the lobby. Badges with public: false (Dog Reaper and friends) stay private.
+async function announce(id, level) {
+  try {
+    const sb = leaClient(), { data: { session } } = await sb.auth.getSession();
+    if (!session) return;
+    const { data } = await sb.from('profiles').select('username').eq('id', session.user.id).single();
+    const b = BADGES.find(x => x.id === id);
+    let body = data && lobbyMessage(data.username, b, false);
+    if (!body) return;
+    if (level) body = body.replace(/!$/, ' (Level ' + level + ')!');
+    const { error } = await sb.from('chat_messages').insert({ body, user_id: session.user.id, to_user: null });
+    if (error) console.warn('Badge not posted to the lobby:', error.message);
+  } catch (e) { console.warn('Badge not posted to the lobby:', e.message); }
+}
+function give(s, id) { if (!s.got[id]) { s.got[id] = 1; pop(id); announce(id); } }
+
+// The badges counted from saved progress. Same subjects and tiers as the Standings shelf.
+const SUBJECT_OF = { historian: 'history', 'master-builder': 'building-technology',
+  'city-shaper': 'theory-of-architecture-and-planning', 'by-the-book': 'professional-practice', visionary: 'architectural-design' };
+function levels(bySubject) {   // { subjectId: [module records] }
+  const subjects = Object.values(bySubject), mods = subjects.flat();
+  return Object.fromEntries(BADGES.filter(b => b.count || SUBJECT_OF[b.id]).map(b => {
+    const n = b.count ? b.count(mods, subjects)
+      : (bySubject[SUBJECT_OF[b.id]] || []).reduce((t, m) => t + m.mastered.length, 0);
+    return [b.id, (b.tiers || [25, 50, 100]).filter(t => n >= t).length];
+  }));
+}
+const save = s => LEAProgress.saveMeta('badges', s);
+
+function answer(ref, ok) {
+  const s = load();
+  start = start || Date.now(); answered++;
+  if (new Date().getHours() < 5 && ++s.night >= 50) give(s, 'plate-night');
+  if (s.day !== day(0)) { s.days = s.day === day(1) ? s.days + 1 : 1; s.day = day(0); }
+  if (s.days >= 7) give(s, 'site-regular');
+  if (!ok) s.wrong[ref] = (s.wrong[ref] || 0) + 1;
+  else { if (s.wrong[ref] >= 3) give(s, 'retrofit'); delete s.wrong[ref]; }
+  save(s);
+}
+
+// dog: true = survived, false = died, undefined = dog off. timed: answers were given one by one.
+function run(ref, correct, total, { dog, timed } = {}) {
+  const s = load(), pct = correct / total;
+  if (total >= 10) {
+    if (pct >= .9 && new Date().getHours() === 3) give(s, '3am-architect');
+    if (pct < .7) s.fails[ref] = (s.fails[ref] || 0) + 1;
+    else { if (s.fails[ref] >= 3) give(s, 'back-from-dead'); delete s.fails[ref]; }
+    if (dog !== undefined) {
+      if (dog && s.dead) give(s, 'second-chance');
+      s.alive = dog ? s.alive + 1 : 0;
+      s.dead = dog ? 0 : s.dead + 1;
+      if (s.alive >= 10) give(s, 'john-wick');
+      if (s.dead >= 5) give(s, 'dog-reaper');
+    }
+  }
+  // ponytail: "record time" = 30s per item on average; no per-module records are kept
+  if (timed && total >= 20 && answered >= total && pct >= .8 && Date.now() - start <= total * 3e4) give(s, 'fast-track');
+  start = answered = 0;
+  save(s);
+  mastery();
+}
+
+async function mastery() {
+  try {
+    const subs = (await (await fetch('data/subjects.json')).json()).filter(x => x.ready);
+    const bySubject = {}; let all = subs.length > 0;
+    subs.forEach(x => bySubject[x.id] = x.modules.filter(m => m.total > 0).map(m => {
+      const p = LEAProgress.load(x.id, m.id);
+      if (p.mastered.length < m.total) all = false;
+      return p;
+    }));
+    const s = load(), now = levels(bySubject);
+    const first = !s.lv;   // first check only records what is already earned, so old badges don't flood the lobby
+    s.lv = s.lv || {};
+    Object.entries(now).forEach(([id, level]) => {
+      if (level <= (s.lv[id] || 0)) return;
+      s.lv[id] = level;
+      if (!first) { pop(id, level); announce(id, level); }
+    });
+    if (all) give(s, 'national-artist');
+    save(s);
+  } catch (e) { console.warn('Badge check failed:', e.message); }
+}
+
+window.badgeEvents = { answer, run, switched: () => { const s = load(); give(s, 'change-order'); save(s); } };
 })();

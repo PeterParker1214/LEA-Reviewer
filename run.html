@@ -682,6 +682,7 @@
 <script src="assets/duel.js?v=157"></script>
 <script src="assets/etymology.js?v=157"></script>
 <script src="assets/module-progress.js?v=157"></script>
+<script src="achievements.js?v=4"></script>
 <script src="assets/offline.js?v=157"></script>
 <script src="assets/presence.js?v=157"></script>
 <script>if(window.LEAPresence) LEAPresence.init({});</script>
@@ -1576,7 +1577,8 @@ function renderExamCardUngraded(){
 }
 
 function selectExamAnswer(origIdx){
-  answersLog[pos] = { selected: origIdx };
+  const prev = answersLog[pos];
+  answersLog[pos] = { selected: origIdx, switched: !!prev && !prev.skipped && (prev.switched || prev.selected !== origIdx) };
   saveExamResumeState();
   renderExamRun();
 }
@@ -1627,13 +1629,18 @@ function submitExam(auto){
   // stats. Skipped/blank questions carry no real "selected" option, so they
   // are left out rather than logged as a fake answer.
   answersLog.forEach((a, p) => {
-    if(!a.skipped) logQuestionAnswer(SUBJECT.id + '/' + MODULE.id + '/' + order[p], a.selected, a.isCorrect);
+    if(!a.skipped){
+      logQuestionAnswer(SUBJECT.id + '/' + MODULE.id + '/' + order[p], a.selected, a.isCorrect);
+      window.badgeEvents?.answer(SUBJECT.id + '/' + MODULE.id + '/' + order[p], a.isCorrect);
+      if(a.switched && a.isCorrect) window.badgeEvents?.switched();
+    }
   });
   const correct = answersLog.filter(a => a.isCorrect).length;
   // Read the standing best BEFORE recordRunScore replaces it, or the results
   // screen has nothing to compare this attempt against.
   examPrevBestPct = previousBestPct(order.length);
   LEAProgress.recordRunScore(SUBJECT.id, MODULE.id, correct, order.length);
+  window.badgeEvents?.run(SUBJECT.id + '/' + MODULE.id, correct, order.length);
   LEAResume.clear(SUBJECT.id, resumeKey());
   frontier = order.length - 1;
   pos = 0;
@@ -2184,6 +2191,7 @@ function selectAnswer(item, origIdx, conf){
   else if(pos === frontier) frontier = pos;
   saveResumeState();
   logQuestionAnswer(SUBJECT.id + '/' + MODULE.id + '/' + order[pos], origIdx, isCorrect);
+  window.badgeEvents?.answer(SUBJECT.id + '/' + MODULE.id + '/' + order[pos], isCorrect);
   renderRun();
 }
 
@@ -2315,6 +2323,8 @@ function finishRun(){
   // handful of misses is not a score for the module, so it records none.
   const prevBest = isRetake ? null : previousBestPct(order.length);
   if(!isRetake) LEAProgress.recordRunScore(SUBJECT.id, MODULE.id, correct, order.length);
+  if(!isRetake) window.badgeEvents?.run(SUBJECT.id + '/' + MODULE.id, correct, order.length,
+    { timed: true, dog: studyOn('dog') ? answeredWrong <= Math.floor(order.length * 0.3) : undefined });
 
   const body = document.getElementById('pageBody');
   body.innerHTML = renderResultsCard({
@@ -3210,6 +3220,7 @@ function selectMultiAnswer(item, origIdx, conf){
   recordStudyOutcome(cell.subjectId, cell.moduleId, cell.qIndex, isCorrect, conf || null, cell.moduleAttempts === 0);
   if(pos === frontier && frontier < pool.length - 1) frontier = pos + 1;
   logQuestionAnswer(cell.subjectId + '/' + cell.moduleId + '/' + cell.qIndex, origIdx, isCorrect);
+  window.badgeEvents?.answer(cell.subjectId + '/' + cell.moduleId + '/' + cell.qIndex, isCorrect);
   renderMultiRun();
 }
 

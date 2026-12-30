@@ -158,7 +158,7 @@
   <div class="sh-top"><h2 style="margin:8px 0 16px"><svg viewBox="0 0 24 24" width="1em" height="1em" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 4h8v6a4 4 0 01-8 0zM8 6H4v1a4 4 0 004 4M16 6h4v1a4 4 0 01-4 4M12 14v4M8 21h8M10 18h4"/></svg> Trophy shelf</h2><form method="dialog"><button class="icon-btn-44" aria-label="Close"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></form></div>
   <div id="shelfBody"></div>
 </dialog>
-<script src="achievements.js?v=3"></script>
+<script src="achievements.js?v=4"></script>
 <script>
 // Badge id -> subject id in data/subjects.json
 const SHELF_SUBJECTS = { 'historian':'history', 'master-builder':'building-technology',
@@ -175,8 +175,9 @@ function shelfItem(b, all){
   const subject = SHELF_SUBJECTS[b.id];
   const subjects = Object.values(all).map(s => Object.values(s || {}).filter(m => m && Array.isArray(m.mastered))).filter(s => s.length);
   const n = b.count ? b.count(subjects.flat(), subjects)
-    : subject ? Object.values(all[subject] || {}).reduce((t, m) => t + (m.mastered || []).length, 0) : 0;
-  const tiers = b.tiers || (subject ? SHELF_TIERS : []);
+    : subject ? Object.values(all[subject] || {}).reduce((t, m) => t + (m.mastered || []).length, 0)
+    : all.badges && all.badges.got[b.id] ? 1 : 0;
+  const tiers = b.tiers || (subject ? SHELF_TIERS : [1]);
   const level = tiers.filter(t => n >= t).length;
   const hide = b.secret && !level;
   return { id: b.id, n, level,
