@@ -1212,7 +1212,11 @@ function openAccountSheet(){
     sec('Quiz settings') +
     sw('data-study="confidence"', 'Ask how sure I am', 'Guess, Unsure or Sure after picking. Confident misses come back first.') +
     sw('data-study="recall"', 'Type my answer first', 'Recall it before the choices show. Harder, and it sticks better.') +
-    sw('data-study="dog"', 'Study dog', 'Brownie the corgi runs as you answer. Miss more than 30% and it fails.') +
+    sw('data-study="dog"', 'Study pet', 'Your pet runs as you answer. Miss more than 30% and it fails.') +
+    '<style>.pet-pick summary{cursor:pointer;padding:10px 0;font-weight:700}.pet-pick .theme-swatches{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.pet-pick .pet-sw{flex-direction:column;justify-content:center;gap:6px;width:100%;min-width:0;margin:0;padding:10px 4px}.pet-pick img{width:100%;max-width:128px;height:auto;aspect-ratio:4/3;image-rendering:pixelated}</style>' +
+    '<details class="pet-pick"><summary>Choose your pet</summary><div class="theme-swatches" role="radiogroup" aria-label="Study pet">' +
+      [['brownie','Brownie'],['oreo','Oreo'],['paul','Paul']].map(p => '<button type="button" class="theme-sw pet-sw" role="radio" data-pet="' + p[0] + '" aria-checked="' + (LEATheme.pet() === p[0]) + '" onclick="LEATheme.setPet(this.dataset.pet);this.parentNode.querySelectorAll(\'button\').forEach(b => b.setAttribute(\'aria-checked\', b === this))"><img src="assets/pet-' + p[0] + '.svg" alt="">' + p[1] + '</button>').join('') +
+    '</div></details>' +
     '<div class="account-sfx">' + sw('id="sfxMuteBtn"', 'Sound effects', '') +
       '<label class="sfx-volume"><span class="sr-only">SFX volume</span><input id="sfxVolume" type="range" min="0" max="100" step="1" value="70" aria-label="SFX volume"><output id="sfxVolumeOut">70%</output></label>' +
     '</div>' +
@@ -1231,10 +1235,6 @@ function openAccountSheet(){
     '</div>' +
     '<div class="account-row theme-row"><div><div class="ar-label">Text size</div></div></div>' +
     '<style>.tz{padding:4px 0 16px;border-bottom:1px solid var(--line,#8884)}.tz-row{display:flex;align-items:center;gap:12px}.tz-row>span{font-weight:700;font-size:calc(13px * var(--ts,1))}.tz-row>span:last-child{font-size:calc(24px * var(--ts,1))}.tz input{flex:1;-webkit-appearance:none;appearance:none;height:40px;background:transparent;margin:0;cursor:pointer;--p:50%}.tz input::-webkit-slider-runnable-track{height:12px;border-radius:8px;background:radial-gradient(circle,#fff9 2px,transparent 3px) 8px 0/calc((100% - 16px)/4) 100% repeat-x,linear-gradient(90deg,var(--gold) var(--p),#8884 var(--p));background-position:calc(8px - (100% - 16px)/8) 0,0 0}.tz input::-webkit-slider-thumb{-webkit-appearance:none;width:30px;height:30px;margin-top:-9px;border-radius:50%;border:4px solid var(--gold);background:#fff;box-shadow:0 2px 8px #0006;transition:transform .15s}.tz input:active::-webkit-slider-thumb{transform:scale(1.25)}.tz input::-moz-range-track{height:12px;border-radius:8px;background:#8884}.tz input::-moz-range-progress{height:12px;border-radius:8px;background:var(--gold)}.tz input::-moz-range-thumb{width:22px;height:22px;border-radius:50%;border:4px solid var(--gold);background:#fff}</style><div class="tz"><div class="tz-row"><span aria-hidden="true">A</span><input type="range" id="sizeSlider" min="0" max="4" step="1" value="2" aria-label="Text size"><span aria-hidden="true">A</span></div></div>' +
-    '<div class="account-row theme-row"><div><div class="ar-label">Study pet</div></div></div>' +
-    '<div class="theme-swatches" role="radiogroup" aria-label="Study pet">' +
-      [['brownie','Brownie'],['oreo','Oreo'],['paul','Paul']].map(p => '<button type="button" class="theme-sw pet-sw" role="radio" data-pet="' + p[0] + '" aria-checked="' + (LEATheme.pet() === p[0]) + '" onclick="LEATheme.setPet(this.dataset.pet);this.parentNode.querySelectorAll(\'button\').forEach(b => b.setAttribute(\'aria-checked\', b === this))">' + p[1] + '</button>').join('') +
-    '</div>' +
     sec('More') +
     '<a class="account-row" href="about.html"><div><div class="ar-label">About &amp; contact</div><div class="ar-sub">Who made this, and how to reach me</div></div><span>→</span></a>' +
     '<button class="account-row danger" id="logoutBtn2" type="button"><div class="ar-label">Log out</div></button>';

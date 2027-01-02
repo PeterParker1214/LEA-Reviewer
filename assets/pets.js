@@ -75,7 +75,7 @@ const penguinBody = mood => {
 };
 
 /* ---- the three poses the app asks for ---- */
-const frames = (cls, list) => list.map((f, i) => g(cls + ' ' + cls[0] + i, f)).join('');
+const frames = (cls, list) => list.map((f, i) => g(cls + ' tf' + i, f)).join('');
 const lying = (mood, tears) => oreo
   ? g('tail', art([['o', stroke(Array.from({ length: 30 }, (_, i) => [2 + i * .35, 21 - 2 * Math.sin(i / 9)]), 1.2)]])) +
     g('sob', art([['o', oval(13, 18.5, 8.5, 4.5)]]) + catHead(0, 7, mood) + art([['w', box(16, 21, 5, 2)], ['w', box(25, 21, 5, 2)]]) + tears)
@@ -117,18 +117,20 @@ Object.assign(PIX, oreo ? {
 
 /* motions: Brownie's walk, jump and party are reused. Nothing mirrors or tips the body over. */
 const P = 'html[data-pet=' + id + '] .pet ';
+// tail frames are switched by one attribute, so exactly one shows even where CSS animation is turned off
+const root = document.documentElement;
+root.dataset.tail = 1;
+if (!matchMedia('(prefers-reduced-motion: reduce)').matches) { let t = 1; setInterval(() => { root.dataset.tail = ++t % 4; }, 400); }
 const css = [
-  '.frame{visibility:hidden;animation:petFrame 1.6s steps(1) infinite}',
-  '.f0{animation-delay:0s}', '.f1{animation-delay:-1.2s}', '.f2{animation-delay:-.8s}', '.f3{animation-delay:-.4s}',
+  '.frame{visibility:hidden}',
   '.waddle,' + P + '.wing{transform-box:view-box}', '.waddle{transform-origin:16px 22px}', '.w0{transform-origin:10px 12px}', '.w1{transform-origin:22px 12px}'
 ].map(r => P + r).join('') + (oreo ? '' :
   '.happy .pet .waddle{animation:petWaddle .35s ease-in-out 4}' +
   '.happy .pet .w0,.dog-end.won .pet .w0{animation:petFlapL .25s ease-in-out infinite alternate}' +
   '.happy .pet .w1,.dog-end.won .pet .w1{animation:petFlapR .25s ease-in-out infinite alternate}') +
-  '@keyframes petFrame{0%{visibility:visible}25%,100%{visibility:hidden}}' +
   '@keyframes petWaddle{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}' +
   '@keyframes petFlapL{to{transform:rotate(30deg)}}@keyframes petFlapR{to{transform:rotate(-30deg)}}';
-document.head.insertAdjacentHTML('beforeend', '<style>' + css + '</style>');
+document.head.insertAdjacentHTML('beforeend', '<style>' + css + [0, 1, 2, 3].map(i => 'html[data-pet=' + id + '][data-tail="' + i + '"] .pet .tf' + i + '{visibility:visible}').join('') + '</style>');
 const track = renderDogTrack; renderDogTrack = () => rename(track());
 const end = brownieEnd; brownieEnd = (...a) => rename(end(...a));
 })();
